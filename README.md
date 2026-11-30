@@ -37,9 +37,9 @@ makes the live site better.
 
 | Person | Role | Owns |
 | --- | --- | --- |
-| [YOUR NAME] | Data and network lead | Data pipeline, data contract, network analysis, network explorer page, personal network graph, deployment |
-| [TEAMMATE A] | Map lead | District boundaries, interactive map (home page), district profile page |
-| [TEAMMATE B] | Design lead | Site shell, design and styles, legislator profile page, About page, slide deck design |
+| Liam Peterson | Data and network lead | Data pipeline, data contract, network analysis, network explorer page, personal network graph, deployment |
+| Angel Aragon | Map lead | District boundaries, interactive map (home page), district profile page |
+| Yousef Alharbi | Design lead | Site shell, design and styles, legislator profile page, About page, slide deck design |
 
 ## Repository layout
 
