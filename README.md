@@ -49,21 +49,21 @@ olympia-money-map/
 ├── requirements.txt          Python packages for the pipeline
 ├── .github/                  CODEOWNERS, templates, deploy workflow
 ├── docs/                     plan, data contract, workflow, decisions, design
-├── pipeline/                 Python scripts, run in number order      → [YOUR NAME]
+├── pipeline/                 Python scripts, run in number order      → Liam Peterson
 ├── data/
 │   ├── raw/                  downloads (never committed)
 │   ├── interim/              cleaned tables with individual names (never committed)
 │   └── reference/            small hand-made lookup tables (committed)
 ├── scripts/                  one-time helpers (create GitHub issues)
 ├── site/                     the published website
-│   ├── index.html            map (home)                               → [TEAMMATE A]
-│   ├── district.html         district profile                         → [TEAMMATE A]
-│   ├── legislator.html       legislator profile                       → [TEAMMATE B]
-│   ├── network.html          network explorer                         → [YOUR NAME]
-│   ├── about.html            about                                    → [TEAMMATE B]
-│   ├── css/                  shared styles                            → [TEAMMATE B]
+│   ├── index.html            map (home)                               → Angel Aragon
+│   ├── district.html         district profile                         → Angel Aragon
+│   ├── legislator.html       legislator profile                       → Yousef Alharbi
+│   ├── network.html          network explorer                         → Liam Peterson
+│   ├── about.html            about                                    → Yousef Alharbi
+│   ├── css/                  shared styles                            → Yousef Alharbi
 │   ├── js/                   one script per page + common.js
-│   └── data/                 JSON from the pipeline                   → [YOUR NAME]
+│   └── data/                 JSON from the pipeline                   → Liam Peterson
 └── presentation/             slide deck link and exported images
 ```
 
