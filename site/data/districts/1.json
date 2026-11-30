@@ -1,0 +1,77 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "SAMPLE DATA",
+  "district": 1,
+  "legislators": [
+    {
+      "id": "leg-1001",
+      "name": "Sample Senator A",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2022
+    },
+    {
+      "id": "leg-1002",
+      "name": "Sample Representative B",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-1003",
+      "name": "Sample Representative C",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 98000,
+  "top_donors": [
+    {
+      "donor_id": "org-0003",
+      "name": "Sample Caucus Committee",
+      "type": "Party/caucus",
+      "amount": 5000,
+      "funded": [
+        "leg-1001"
+      ]
+    },
+    {
+      "donor_id": "org-0001",
+      "name": "Sample Labor Council",
+      "type": "Labor",
+      "amount": 4800,
+      "funded": [
+        "leg-1001",
+        "leg-1002"
+      ]
+    },
+    {
+      "donor_id": "org-0004",
+      "name": "Sample Industry PAC",
+      "type": "PACs",
+      "amount": 3600,
+      "funded": [
+        "leg-1001",
+        "leg-1003"
+      ]
+    },
+    {
+      "donor_id": "org-0002",
+      "name": "Sample Business Association",
+      "type": "Business",
+      "amount": 3600,
+      "funded": [
+        "leg-1002",
+        "leg-1003"
+      ]
+    }
+  ],
+  "by_type": {
+    "Business": 3600,
+    "Labor": 4800,
+    "Party/caucus": 5000,
+    "PACs": 3600,
+    "Individuals": 81000
+  }
+}

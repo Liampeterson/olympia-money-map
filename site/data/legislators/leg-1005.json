@@ -1,0 +1,90 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "SAMPLE DATA",
+  "id": "leg-1005",
+  "name": "Sample Representative E",
+  "party": "D",
+  "chamber": "House",
+  "district": 36,
+  "cycle": 2024,
+  "appointed": false,
+  "total_raised": 20200,
+  "self_funding": 0,
+  "top_donors": [
+    {
+      "donor_id": "org-0003",
+      "name": "Sample Caucus Committee",
+      "type": "Party/caucus",
+      "amount": 4000
+    },
+    {
+      "donor_id": "org-0001",
+      "name": "Sample Labor Council",
+      "type": "Labor",
+      "amount": 1200
+    }
+  ],
+  "by_type": {
+    "Business": 0,
+    "Labor": 1200,
+    "Party/caucus": 4000,
+    "PACs": 0,
+    "Individuals": 15000
+  },
+  "individuals": {
+    "count": 100,
+    "total": 15000
+  },
+  "connected": [
+    {
+      "id": "leg-1001",
+      "name": "Sample Senator A",
+      "party": "D",
+      "score": 2,
+      "shared_donors": 2,
+      "cross_party": false
+    },
+    {
+      "id": "leg-1002",
+      "name": "Sample Representative B",
+      "party": "D",
+      "score": 1,
+      "shared_donors": 1,
+      "cross_party": false
+    }
+  ],
+  "personal_network": {
+    "nodes": [
+      {
+        "id": "leg-1005",
+        "label": "Sample Representative E",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "org-0003",
+        "label": "Sample Caucus Committee",
+        "kind": "donor",
+        "type": "Party/caucus"
+      },
+      {
+        "id": "org-0001",
+        "label": "Sample Labor Council",
+        "kind": "donor",
+        "type": "Labor"
+      }
+    ],
+    "edges": [
+      {
+        "source": "org-0003",
+        "target": "leg-1005",
+        "amount": 4000
+      },
+      {
+        "source": "org-0001",
+        "target": "leg-1005",
+        "amount": 1200
+      }
+    ]
+  }
+}

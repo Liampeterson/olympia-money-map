@@ -1,0 +1,34 @@
+# Who must approve changes to each part of the repo.
+# Replace the placeholder usernames with your real GitHub usernames before committing.
+# Later lines win when patterns overlap.
+
+# Default: anyone on the team can approve
+*                               @YOUR-USERNAME @TEAMMATE-A-USERNAME @TEAMMATE-B-USERNAME
+
+# Data and network lead
+/pipeline/                      @YOUR-USERNAME
+/data/                          @YOUR-USERNAME
+/site/data/                     @YOUR-USERNAME
+/docs/data_contract.md          @YOUR-USERNAME
+/.github/workflows/             @YOUR-USERNAME
+/requirements.txt               @YOUR-USERNAME
+/site/network.html              @YOUR-USERNAME
+/site/js/network.js             @YOUR-USERNAME
+/site/js/personal-network.js    @YOUR-USERNAME
+
+# Map lead
+/site/index.html                @TEAMMATE-A-USERNAME
+/site/district.html             @TEAMMATE-A-USERNAME
+/site/js/map.js                 @TEAMMATE-A-USERNAME
+/site/js/district.js            @TEAMMATE-A-USERNAME
+/site/data/districts.geojson    @TEAMMATE-A-USERNAME
+
+# Design lead
+/site/legislator.html           @TEAMMATE-B-USERNAME
+/site/about.html                @TEAMMATE-B-USERNAME
+/site/css/                      @TEAMMATE-B-USERNAME
+/site/js/common.js              @TEAMMATE-B-USERNAME
+/site/js/legislator.js          @TEAMMATE-B-USERNAME
+/site/js/charts.js              @TEAMMATE-B-USERNAME
+/docs/design/                   @TEAMMATE-B-USERNAME
+/presentation/                  @TEAMMATE-B-USERNAME

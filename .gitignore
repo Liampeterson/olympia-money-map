@@ -1,0 +1,25 @@
+# Data that must never be committed (large files, and files with individual donors' names)
+data/raw/*
+data/interim/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Editors and OS
+.vscode/settings.json
+.DS_Store
+Thumbs.db

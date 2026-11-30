@@ -1,0 +1,302 @@
+/* Olympia Money Map — "public map" design. Owner: design lead.
+   Washington civic vernacular: highway-sign type for district numbers and headlines,
+   topographic-map paper and evergreen for everything else. */
+
+:root {
+  --paper: #f2f4f0;
+  --surface: #ffffff;
+  --ink: #18252b;
+  --muted: #55636b;
+  --rule: #cbd3cc;
+  --evergreen: #2f5d46;
+  --evergreen-dark: #1f4232;
+  --evergreen-light: #9cc8b0;
+  --note: #e3e9e1;
+  --dem: #2b5da8;
+  --rep: #b8392e;
+  --other: #6b6f73;
+
+  --font: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+
+  --measure: 68ch;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+a { color: var(--evergreen); text-underline-offset: 0.18em; }
+a:hover { color: var(--evergreen-dark); }
+:focus-visible { outline: 3px solid var(--evergreen); outline-offset: 2px; border-radius: 2px; }
+
+/* ---------- Header, banner, footer ---------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) clamp(1rem, 4vw, 2.5rem);
+  background: var(--ink);
+  color: #fff;
+}
+.site-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-decoration: none;
+}
+.site-title:hover { color: var(--evergreen-light); }
+.site-header nav { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+.site-header nav a {
+  color: #dfe7e2;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.25rem 0;
+  border-bottom: 3px solid transparent;
+}
+.site-header nav a:hover { color: #fff; }
+.site-header nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--evergreen-light); }
+.site-header :focus-visible { outline-color: var(--evergreen-light); }
+
+.banner {
+  margin: 0;
+  padding: 0.6rem clamp(1rem, 4vw, 2.5rem);
+  max-width: none;
+  background: var(--note);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-4) clamp(1rem, 4vw, 2.5rem) var(--space-5);
+}
+
+.site-footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-3) clamp(1rem, 4vw, 2.5rem) var(--space-4);
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Type ---------- */
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; }
+h1 { font-size: clamp(2.6rem, 6.5vw, 4.5rem); font-weight: 700; letter-spacing: -0.005em; }
+h2 { font-size: 1.75rem; font-weight: 600; margin-bottom: var(--space-2); }
+h3 { font-size: 1.3rem; font-weight: 600; }
+p { margin: 0 0 var(--space-2); max-width: var(--measure); }
+.lede { font-size: 1.25rem; color: var(--muted); max-width: 56ch; margin-top: var(--space-2); }
+
+section { margin-top: var(--space-5); }
+section > h2 + p:not(.figure) { color: var(--muted); }
+
+/* ---------- Home: district tiles (until the map replaces them) ---------- */
+
+.map-slot {
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border: 2px dashed var(--rule);
+  border-radius: 6px;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.district-grid {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-2);
+}
+.district-tile a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.district-tile a:hover { border-color: var(--evergreen); }
+.district-tile .number {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 3.25rem;
+  line-height: 1;
+  color: var(--evergreen);
+  min-width: 2ch;
+  text-align: center;
+}
+.district-tile .members { font-size: 0.95rem; color: var(--muted); line-height: 1.4; }
+
+/* ---------- District hero: the route-marker number ---------- */
+
+.district-hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-4);
+  align-items: end;
+}
+.route-number {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(7rem, 20vw, 12rem);
+  line-height: 0.8;
+  color: var(--evergreen);
+  font-variant-numeric: lining-nums;
+}
+.district-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+.district-hero p { margin: var(--space-1) 0 0; color: var(--muted); }
+
+/* ---------- People ---------- */
+
+.people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-2);
+}
+.person {
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
+  border-top: 4px solid var(--other);
+}
+.person.party-D { border-top-color: var(--dem); }
+.person.party-R { border-top-color: var(--rep); }
+.person .name { font-family: var(--display); font-weight: 600; font-size: 1.5rem; display: block; margin-top: var(--space-1); }
+.person .detail { color: var(--muted); font-size: 0.95rem; display: block; }
+
+.party {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: 500;
+}
+.party::before {
+  content: "";
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 2px;
+  background: var(--other);
+}
+.party.party-D::before { background: var(--dem); }
+.party.party-R::before { background: var(--rep); }
+
+.tag {
+  display: inline-block;
+  margin-left: var(--space-1);
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--note);
+  font-size: 0.85rem;
+  color: var(--evergreen-dark);
+}
+
+/* ---------- Money ---------- */
+
+.figure {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 6vw, 3.75rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  margin: 0 0 var(--space-1);
+}
+
+table { border-collapse: collapse; width: 100%; max-width: 760px; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+th { text-align: left; font-weight: 600; color: var(--muted); font-size: 0.9rem; }
+td.amount, th.amount { text-align: right; padding-right: 0; white-space: nowrap; }
+td.rank { color: var(--muted); width: 2.5rem; }
+
+.bars { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+.bars li {
+  display: grid;
+  grid-template-columns: 9rem 1fr 7rem;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 0.4rem 0;
+}
+.bars .track { display: block; height: 0.9rem; background: var(--note); border-radius: 2px; overflow: hidden; }
+.bars .fill { display: block; height: 100%; background: var(--evergreen); }
+.bars .amount { text-align: right; font-variant-numeric: tabular-nums; }
+
+.connected { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+.connected li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.connected .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.back { display: inline-block; margin-bottom: var(--space-3); font-weight: 500; }
+.meta { font-size: 1.15rem; color: var(--muted); margin-top: var(--space-1); }
+.meta > * + *::before { content: ", "; color: var(--muted); }
+
+/* ---------- Placeholders and states ---------- */
+
+.placeholder {
+  padding: var(--space-2) var(--space-3);
+  border: 2px dashed var(--rule);
+  border-radius: 6px;
+  color: var(--muted);
+  background: var(--surface);
+  max-width: 760px;
+}
+.error { color: var(--rep); font-weight: 500; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- About ---------- */
+
+.prose h2 { margin-top: var(--space-4); }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 560px) {
+  .district-hero { grid-template-columns: 1fr; }
+  .bars li { grid-template-columns: 1fr 6rem; }
+  .bars .track { grid-column: 1 / -1; grid-row: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

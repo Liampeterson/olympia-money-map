@@ -1,0 +1,158 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "SAMPLE DATA",
+  "nodes": [
+    {
+      "id": "leg-1001",
+      "name": "Sample Senator A",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 1,
+      "degree": 5,
+      "betweenness": 0.0,
+      "eigenvector": 0.0,
+      "community": 0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": "leg-1002",
+      "name": "Sample Representative B",
+      "party": "D",
+      "chamber": "House",
+      "district": 1,
+      "degree": 5,
+      "betweenness": 0.0,
+      "eigenvector": 0.0,
+      "community": 0,
+      "x": 10.0,
+      "y": 0.0
+    },
+    {
+      "id": "leg-1003",
+      "name": "Sample Representative C",
+      "party": "R",
+      "chamber": "House",
+      "district": 1,
+      "degree": 4,
+      "betweenness": 0.0,
+      "eigenvector": 0.0,
+      "community": 1,
+      "x": 20.0,
+      "y": 0.0
+    },
+    {
+      "id": "leg-1004",
+      "name": "Sample Senator D",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 36,
+      "degree": 4,
+      "betweenness": 0.0,
+      "eigenvector": 0.0,
+      "community": 1,
+      "x": 30.0,
+      "y": 0.0
+    },
+    {
+      "id": "leg-1005",
+      "name": "Sample Representative E",
+      "party": "D",
+      "chamber": "House",
+      "district": 36,
+      "degree": 2,
+      "betweenness": 0.0,
+      "eigenvector": 0.0,
+      "community": 0,
+      "x": 40.0,
+      "y": 0.0
+    },
+    {
+      "id": "leg-1006",
+      "name": "Sample Representative F",
+      "party": "R",
+      "chamber": "House",
+      "district": 36,
+      "degree": 4,
+      "betweenness": 0.0,
+      "eigenvector": 0.0,
+      "community": 1,
+      "x": 50.0,
+      "y": 0.0
+    }
+  ],
+  "edges": [
+    {
+      "source": "leg-1001",
+      "target": "leg-1002",
+      "score": 1,
+      "shared_donors": 1
+    },
+    {
+      "source": "leg-1001",
+      "target": "leg-1003",
+      "score": 1,
+      "shared_donors": 1
+    },
+    {
+      "source": "leg-1001",
+      "target": "leg-1004",
+      "score": 1,
+      "shared_donors": 1
+    },
+    {
+      "source": "leg-1001",
+      "target": "leg-1005",
+      "score": 2,
+      "shared_donors": 2
+    },
+    {
+      "source": "leg-1001",
+      "target": "leg-1006",
+      "score": 1,
+      "shared_donors": 1
+    },
+    {
+      "source": "leg-1002",
+      "target": "leg-1003",
+      "score": 1,
+      "shared_donors": 1
+    },
+    {
+      "source": "leg-1002",
+      "target": "leg-1004",
+      "score": 1,
+      "shared_donors": 1
+    },
+    {
+      "source": "leg-1002",
+      "target": "leg-1005",
+      "score": 1,
+      "shared_donors": 1
+    },
+    {
+      "source": "leg-1002",
+      "target": "leg-1006",
+      "score": 1,
+      "shared_donors": 1
+    },
+    {
+      "source": "leg-1003",
+      "target": "leg-1004",
+      "score": 2,
+      "shared_donors": 2
+    },
+    {
+      "source": "leg-1003",
+      "target": "leg-1006",
+      "score": 2,
+      "shared_donors": 2
+    },
+    {
+      "source": "leg-1004",
+      "target": "leg-1006",
+      "score": 2,
+      "shared_donors": 2
+    }
+  ]
+}

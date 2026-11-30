@@ -1,0 +1,114 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "SAMPLE DATA",
+  "id": "leg-1002",
+  "name": "Sample Representative B",
+  "party": "D",
+  "chamber": "House",
+  "district": 1,
+  "cycle": 2024,
+  "appointed": false,
+  "total_raised": 25600,
+  "self_funding": 0,
+  "top_donors": [
+    {
+      "donor_id": "org-0001",
+      "name": "Sample Labor Council",
+      "type": "Labor",
+      "amount": 2400
+    },
+    {
+      "donor_id": "org-0002",
+      "name": "Sample Business Association",
+      "type": "Business",
+      "amount": 1200
+    }
+  ],
+  "by_type": {
+    "Business": 1200,
+    "Labor": 2400,
+    "Party/caucus": 0,
+    "PACs": 0,
+    "Individuals": 22000
+  },
+  "individuals": {
+    "count": 146,
+    "total": 22000
+  },
+  "connected": [
+    {
+      "id": "leg-1001",
+      "name": "Sample Senator A",
+      "party": "D",
+      "score": 1,
+      "shared_donors": 1,
+      "cross_party": false
+    },
+    {
+      "id": "leg-1003",
+      "name": "Sample Representative C",
+      "party": "R",
+      "score": 1,
+      "shared_donors": 1,
+      "cross_party": true
+    },
+    {
+      "id": "leg-1004",
+      "name": "Sample Senator D",
+      "party": "R",
+      "score": 1,
+      "shared_donors": 1,
+      "cross_party": true
+    },
+    {
+      "id": "leg-1005",
+      "name": "Sample Representative E",
+      "party": "D",
+      "score": 1,
+      "shared_donors": 1,
+      "cross_party": false
+    },
+    {
+      "id": "leg-1006",
+      "name": "Sample Representative F",
+      "party": "R",
+      "score": 1,
+      "shared_donors": 1,
+      "cross_party": true
+    }
+  ],
+  "personal_network": {
+    "nodes": [
+      {
+        "id": "leg-1002",
+        "label": "Sample Representative B",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "org-0001",
+        "label": "Sample Labor Council",
+        "kind": "donor",
+        "type": "Labor"
+      },
+      {
+        "id": "org-0002",
+        "label": "Sample Business Association",
+        "kind": "donor",
+        "type": "Business"
+      }
+    ],
+    "edges": [
+      {
+        "source": "org-0001",
+        "target": "leg-1002",
+        "amount": 2400
+      },
+      {
+        "source": "org-0002",
+        "target": "leg-1002",
+        "amount": 1200
+      }
+    ]
+  }
+}
