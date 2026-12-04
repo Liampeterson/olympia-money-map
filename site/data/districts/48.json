@@ -1,0 +1,146 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 48,
+  "legislators": [
+    {
+      "id": "leg-25512",
+      "name": "Patricia Kuderer",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2022
+    },
+    {
+      "id": "leg-30311",
+      "name": "Vandana Slatter",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-861",
+      "name": "Amy Walen",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 754834,
+  "top_donors": [
+    {
+      "donor_id": "org-01671",
+      "name": "Puget Sound Pilots PAC",
+      "type": "PACs",
+      "amount": 6800,
+      "funded": [
+        "leg-25512",
+        "leg-30311",
+        "leg-861"
+      ]
+    },
+    {
+      "donor_id": "org-01219",
+      "name": "Microsoft",
+      "type": "Business",
+      "amount": 6400,
+      "funded": [
+        "leg-25512",
+        "leg-30311",
+        "leg-861"
+      ]
+    },
+    {
+      "donor_id": "org-02118",
+      "name": "UnitedHealth Group Inc",
+      "type": "Business",
+      "amount": 5900,
+      "funded": [
+        "leg-25512",
+        "leg-30311",
+        "leg-861"
+      ]
+    },
+    {
+      "donor_id": "org-00529",
+      "name": "Credit Union Legislative Action Fund",
+      "type": "PACs",
+      "amount": 5600,
+      "funded": [
+        "leg-25512",
+        "leg-30311",
+        "leg-861"
+      ]
+    },
+    {
+      "donor_id": "org-00558",
+      "name": "Davita",
+      "type": "Business",
+      "amount": 5000,
+      "funded": [
+        "leg-25512",
+        "leg-30311",
+        "leg-861"
+      ]
+    },
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 5000,
+      "funded": [
+        "leg-25512",
+        "leg-30311",
+        "leg-861"
+      ]
+    },
+    {
+      "donor_id": "org-00291",
+      "name": "The Boeing Company Pac",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30311",
+        "leg-861"
+      ]
+    },
+    {
+      "donor_id": "org-02022",
+      "name": "T-Mobile USA Inc",
+      "type": "Business",
+      "amount": 4800,
+      "funded": [
+        "leg-30311",
+        "leg-861"
+      ]
+    },
+    {
+      "donor_id": "org-00356",
+      "name": "Campaign for Tribal Self-Reliance by WA Indian Gaming Assn",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-25512",
+        "leg-30311"
+      ]
+    },
+    {
+      "donor_id": "org-02342",
+      "name": "WA Health Care Association PAC",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-25512",
+        "leg-30311"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 212422,
+    "Business": 271708,
+    "PACs": 191066,
+    "Labor": 1800,
+    "Party/caucus": 1853,
+    "Other": 73474,
+    "Candidate's own money": 2513
+  }
+}

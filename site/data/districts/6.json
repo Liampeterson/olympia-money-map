@@ -1,0 +1,145 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 6,
+  "legislators": [
+    {
+      "id": "leg-35520",
+      "name": "Jeff Holy",
+      "party": "R",
+      "chamber": "Senate",
+      "cycle": 2022
+    },
+    {
+      "id": "leg-25020",
+      "name": "Mike Volz",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-32643",
+      "name": "Jenny Graham",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 380916,
+  "top_donors": [
+    {
+      "donor_id": "org-01678",
+      "name": "Puyallup Tribe of Indians",
+      "type": "PACs",
+      "amount": 6800,
+      "funded": [
+        "leg-25020",
+        "leg-32643",
+        "leg-35520"
+      ]
+    },
+    {
+      "donor_id": "org-01004",
+      "name": "Kaiser Aluminum",
+      "type": "Business",
+      "amount": 6800,
+      "funded": [
+        "leg-25020",
+        "leg-32643",
+        "leg-35520"
+      ]
+    },
+    {
+      "donor_id": "org-00564",
+      "name": "Delta Dental",
+      "type": "Business",
+      "amount": 6800,
+      "funded": [
+        "leg-25020",
+        "leg-32643",
+        "leg-35520"
+      ]
+    },
+    {
+      "donor_id": "org-01240",
+      "name": "Muckleshoot Indian Tribe",
+      "type": "PACs",
+      "amount": 5600,
+      "funded": [
+        "leg-25020",
+        "leg-32643",
+        "leg-35520"
+      ]
+    },
+    {
+      "donor_id": "org-02735",
+      "name": "Washington State Auto Dealers Pac",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-25020",
+        "leg-32643"
+      ]
+    },
+    {
+      "donor_id": "org-02486",
+      "name": "Washington Affordable Housing Council",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-25020",
+        "leg-32643"
+      ]
+    },
+    {
+      "donor_id": "org-00242",
+      "name": "Avista Corp",
+      "type": "Business",
+      "amount": 4600,
+      "funded": [
+        "leg-25020",
+        "leg-32643",
+        "leg-35520"
+      ]
+    },
+    {
+      "donor_id": "org-01668",
+      "name": "Puget Sound Energy",
+      "type": "Business",
+      "amount": 4600,
+      "funded": [
+        "leg-25020",
+        "leg-32643",
+        "leg-35520"
+      ]
+    },
+    {
+      "donor_id": "org-01667",
+      "name": "Puget Sound Chapter - Neca Pac",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-32643",
+        "leg-35520"
+      ]
+    },
+    {
+      "donor_id": "org-00331",
+      "name": "Build East Pac",
+      "type": "PACs",
+      "amount": 3650,
+      "funded": [
+        "leg-25020",
+        "leg-35520"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 67676,
+    "Business": 63288,
+    "PACs": 236200,
+    "Labor": 12250,
+    "Party/caucus": 637,
+    "Other": 864
+  }
+}

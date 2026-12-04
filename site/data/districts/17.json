@@ -1,0 +1,145 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 17,
+  "legislators": [
+    {
+      "id": "leg-32216",
+      "name": "Paul Harris",
+      "party": "R",
+      "chamber": "Senate",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-16723",
+      "name": "Kevin Waters",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-31136",
+      "name": "David Stuebe",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 852873,
+  "top_donors": [
+    {
+      "donor_id": "org-01838",
+      "name": "Senate Republican Campaign Committee",
+      "type": "Party/caucus",
+      "amount": 124091,
+      "funded": [
+        "leg-32216"
+      ]
+    },
+    {
+      "donor_id": "org-00810",
+      "name": "House Republican Organizational Committee",
+      "type": "Party/caucus",
+      "amount": 123352,
+      "funded": [
+        "leg-31136"
+      ]
+    },
+    {
+      "donor_id": "org-01667",
+      "name": "Puget Sound Chapter - Neca Pac",
+      "type": "PACs",
+      "amount": 8400,
+      "funded": [
+        "leg-16723",
+        "leg-31136",
+        "leg-32216"
+      ]
+    },
+    {
+      "donor_id": "org-02486",
+      "name": "Washington Affordable Housing Council",
+      "type": "PACs",
+      "amount": 7200,
+      "funded": [
+        "leg-16723",
+        "leg-31136",
+        "leg-32216"
+      ]
+    },
+    {
+      "donor_id": "org-02816",
+      "name": "Washington Wheat Pac",
+      "type": "PACs",
+      "amount": 6600,
+      "funded": [
+        "leg-16723",
+        "leg-31136",
+        "leg-32216"
+      ]
+    },
+    {
+      "donor_id": "org-01731",
+      "name": "Retail Action Council",
+      "type": "PACs",
+      "amount": 6000,
+      "funded": [
+        "leg-31136",
+        "leg-32216"
+      ]
+    },
+    {
+      "donor_id": "org-02532",
+      "name": "Washington Beer & Wine Distributors Association",
+      "type": "PACs",
+      "amount": 6000,
+      "funded": [
+        "leg-16723",
+        "leg-31136",
+        "leg-32216"
+      ]
+    },
+    {
+      "donor_id": "org-00242",
+      "name": "Avista Corp",
+      "type": "Business",
+      "amount": 6000,
+      "funded": [
+        "leg-16723",
+        "leg-31136",
+        "leg-32216"
+      ]
+    },
+    {
+      "donor_id": "org-02238",
+      "name": "Wa Beverage Association Pac",
+      "type": "PACs",
+      "amount": 6000,
+      "funded": [
+        "leg-16723",
+        "leg-31136",
+        "leg-32216"
+      ]
+    },
+    {
+      "donor_id": "org-01590",
+      "name": "Potato Pac",
+      "type": "PACs",
+      "amount": 5400,
+      "funded": [
+        "leg-16723",
+        "leg-31136",
+        "leg-32216"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 58356,
+    "Business": 218080,
+    "PACs": 229150,
+    "Labor": 8200,
+    "Party/caucus": 248443,
+    "Other": 90321,
+    "Candidate's own money": 324
+  }
+}

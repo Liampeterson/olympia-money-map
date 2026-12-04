@@ -1,0 +1,142 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 47,
+  "legislators": [
+    {
+      "id": "leg-1963",
+      "name": "Claudia Kauffman",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2022
+    },
+    {
+      "id": "leg-1083",
+      "name": "Debra Jean Entenman",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-32620",
+      "name": "Chris Stearns",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 620796,
+  "top_donors": [
+    {
+      "donor_id": "org-02465",
+      "name": "WA Senate Democratic Campaign",
+      "type": "Party/caucus",
+      "amount": 91430,
+      "funded": [
+        "leg-1963",
+        "leg-32620"
+      ]
+    },
+    {
+      "donor_id": "org-02879",
+      "name": "WA State Democrats",
+      "type": "Party/caucus",
+      "amount": 85429,
+      "funded": [
+        "leg-1963",
+        "leg-32620"
+      ]
+    },
+    {
+      "donor_id": "org-00807",
+      "name": "House Democratic Campaign Committee",
+      "type": "Party/caucus",
+      "amount": 85188,
+      "funded": [
+        "leg-1083",
+        "leg-1963",
+        "leg-32620"
+      ]
+    },
+    {
+      "donor_id": "org-00024",
+      "name": "47Th District Democrats",
+      "type": "Party/caucus",
+      "amount": 8000,
+      "funded": [
+        "leg-1963"
+      ]
+    },
+    {
+      "donor_id": "org-01240",
+      "name": "Muckleshoot Indian Tribe",
+      "type": "PACs",
+      "amount": 6800,
+      "funded": [
+        "leg-1083",
+        "leg-1963",
+        "leg-32620"
+      ]
+    },
+    {
+      "donor_id": "org-01678",
+      "name": "Puyallup Tribe of Indians",
+      "type": "PACs",
+      "amount": 5800,
+      "funded": [
+        "leg-1083",
+        "leg-1963",
+        "leg-32620"
+      ]
+    },
+    {
+      "donor_id": "org-01668",
+      "name": "Puget Sound Energy",
+      "type": "Business",
+      "amount": 4800,
+      "funded": [
+        "leg-1083",
+        "leg-32620"
+      ]
+    },
+    {
+      "donor_id": "org-02229",
+      "name": "WA Beer & Wine Distributors Assn",
+      "type": "Other",
+      "amount": 4800,
+      "funded": [
+        "leg-1083",
+        "leg-32620"
+      ]
+    },
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-1083",
+        "leg-32620"
+      ]
+    },
+    {
+      "donor_id": "org-00529",
+      "name": "Credit Union Legislative Action Fund",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-1083",
+        "leg-32620"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 118296,
+    "Business": 24600,
+    "PACs": 182497,
+    "Labor": 2400,
+    "Party/caucus": 275366,
+    "Other": 15984,
+    "Candidate's own money": 1653
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 41,
+  "legislators": [
+    {
+      "id": "leg-30266",
+      "name": "Lisa Wellman",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-514",
+      "name": "Tana Senn",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-30272",
+      "name": "My-Linh Thai",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 389886,
+  "top_donors": [
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 7200,
+      "funded": [
+        "leg-30266",
+        "leg-30272",
+        "leg-514"
+      ]
+    },
+    {
+      "donor_id": "org-01668",
+      "name": "Puget Sound Energy",
+      "type": "Business",
+      "amount": 4800,
+      "funded": [
+        "leg-30266",
+        "leg-30272"
+      ]
+    },
+    {
+      "donor_id": "org-00401",
+      "name": "Centene Management Company LLC",
+      "type": "Business",
+      "amount": 4800,
+      "funded": [
+        "leg-30272",
+        "leg-514"
+      ]
+    },
+    {
+      "donor_id": "org-00529",
+      "name": "Credit Union Legislative Action Fund",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30272",
+        "leg-514"
+      ]
+    },
+    {
+      "donor_id": "org-02847",
+      "name": "WA State Auto Dealers PAC",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30272",
+        "leg-514"
+      ]
+    },
+    {
+      "donor_id": "org-00565",
+      "name": "Delta Dental of WA",
+      "type": "Other",
+      "amount": 4800,
+      "funded": [
+        "leg-30272",
+        "leg-514"
+      ]
+    },
+    {
+      "donor_id": "org-02238",
+      "name": "Wa Beverage Association Pac",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30266",
+        "leg-30272"
+      ]
+    },
+    {
+      "donor_id": "org-01823",
+      "name": "SEIU 775 Quality Care Committee",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30266",
+        "leg-30272",
+        "leg-514"
+      ]
+    },
+    {
+      "donor_id": "org-01829",
+      "name": "SEIU Healthcare 1199 NW",
+      "type": "Labor",
+      "amount": 4800,
+      "funded": [
+        "leg-30266",
+        "leg-30272",
+        "leg-514"
+      ]
+    },
+    {
+      "donor_id": "org-01240",
+      "name": "Muckleshoot Indian Tribe",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30266",
+        "leg-30272",
+        "leg-514"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 59172,
+    "Business": 97950,
+    "PACs": 142412,
+    "Labor": 8300,
+    "Party/caucus": 1629,
+    "Other": 78974,
+    "Candidate's own money": 1450
+  }
+}

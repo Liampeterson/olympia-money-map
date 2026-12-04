@@ -1,0 +1,145 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 24,
+  "legislators": [
+    {
+      "id": "leg-30363",
+      "name": "Mike Chapman",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-43279",
+      "name": "Adam Bernbaum",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-774",
+      "name": "Steve Tharinger",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 719418,
+  "top_donors": [
+    {
+      "donor_id": "org-00807",
+      "name": "House Democratic Campaign Committee",
+      "type": "Party/caucus",
+      "amount": 20063,
+      "funded": [
+        "leg-43279",
+        "leg-774"
+      ]
+    },
+    {
+      "donor_id": "org-00843",
+      "name": "IBEW Local 77 PAC",
+      "type": "PACs",
+      "amount": 7200,
+      "funded": [
+        "leg-30363",
+        "leg-43279",
+        "leg-774"
+      ]
+    },
+    {
+      "donor_id": "org-01671",
+      "name": "Puget Sound Pilots PAC",
+      "type": "PACs",
+      "amount": 6500,
+      "funded": [
+        "leg-30363",
+        "leg-43279",
+        "leg-774"
+      ]
+    },
+    {
+      "donor_id": "org-00964",
+      "name": "Jackson Legacy Fund",
+      "type": "PACs",
+      "amount": 6000,
+      "funded": [
+        "leg-30363",
+        "leg-43279",
+        "leg-774"
+      ]
+    },
+    {
+      "donor_id": "org-01690",
+      "name": "Rayonier Operating Company LLC",
+      "type": "Business",
+      "amount": 6000,
+      "funded": [
+        "leg-30363",
+        "leg-43279",
+        "leg-774"
+      ]
+    },
+    {
+      "donor_id": "org-02468",
+      "name": "Washbankpac State",
+      "type": "PACs",
+      "amount": 6000,
+      "funded": [
+        "leg-30363",
+        "leg-43279",
+        "leg-774"
+      ]
+    },
+    {
+      "donor_id": "org-00977",
+      "name": "Jefferson County Democrats & Central Committee",
+      "type": "Party/caucus",
+      "amount": 5373,
+      "funded": [
+        "leg-43279"
+      ]
+    },
+    {
+      "donor_id": "org-01308",
+      "name": "Nisqually Indian Tribe",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30363",
+        "leg-43279",
+        "leg-774"
+      ]
+    },
+    {
+      "donor_id": "org-02847",
+      "name": "WA State Auto Dealers PAC",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30363",
+        "leg-774"
+      ]
+    },
+    {
+      "donor_id": "org-00970",
+      "name": "Jamestown S'Klallam Tribe",
+      "type": "Other",
+      "amount": 4800,
+      "funded": [
+        "leg-30363",
+        "leg-774"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 103507,
+    "Business": 27250,
+    "PACs": 161008,
+    "Labor": 9812,
+    "Party/caucus": 27110,
+    "Other": 368528,
+    "Candidate's own money": 22202
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 28,
+  "legislators": [
+    {
+      "id": "leg-11450",
+      "name": "T'wina Nobles",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-25649",
+      "name": "Mari Leavitt",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-29831",
+      "name": "Dan Bronoske",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 863762,
+  "top_donors": [
+    {
+      "donor_id": "org-02464",
+      "name": "WA Senate Demo Camp / WSDC",
+      "type": "PACs",
+      "amount": 16662,
+      "funded": [
+        "leg-11450"
+      ]
+    },
+    {
+      "donor_id": "org-01668",
+      "name": "Puget Sound Energy",
+      "type": "Business",
+      "amount": 7200,
+      "funded": [
+        "leg-11450",
+        "leg-25649",
+        "leg-29831"
+      ]
+    },
+    {
+      "donor_id": "org-01823",
+      "name": "SEIU 775 Quality Care Committee",
+      "type": "PACs",
+      "amount": 7200,
+      "funded": [
+        "leg-11450",
+        "leg-25649",
+        "leg-29831"
+      ]
+    },
+    {
+      "donor_id": "org-01671",
+      "name": "Puget Sound Pilots PAC",
+      "type": "PACs",
+      "amount": 7200,
+      "funded": [
+        "leg-11450",
+        "leg-25649",
+        "leg-29831"
+      ]
+    },
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 7200,
+      "funded": [
+        "leg-11450",
+        "leg-25649",
+        "leg-29831"
+      ]
+    },
+    {
+      "donor_id": "org-00014",
+      "name": "28th Legislative District Democratic Central Comm",
+      "type": "Party/caucus",
+      "amount": 7000,
+      "funded": [
+        "leg-11450"
+      ]
+    },
+    {
+      "donor_id": "org-01829",
+      "name": "SEIU Healthcare 1199 NW",
+      "type": "Labor",
+      "amount": 6000,
+      "funded": [
+        "leg-11450",
+        "leg-25649",
+        "leg-29831"
+      ]
+    },
+    {
+      "donor_id": "org-02118",
+      "name": "UnitedHealth Group Inc",
+      "type": "Business",
+      "amount": 5500,
+      "funded": [
+        "leg-11450",
+        "leg-25649",
+        "leg-29831"
+      ]
+    },
+    {
+      "donor_id": "org-00747",
+      "name": "Harry Truman Fund",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-11450",
+        "leg-25649",
+        "leg-29831"
+      ]
+    },
+    {
+      "donor_id": "org-02847",
+      "name": "WA State Auto Dealers PAC",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-11450",
+        "leg-29831"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 240284,
+    "Business": 154790,
+    "PACs": 257536,
+    "Labor": 41022,
+    "Party/caucus": 25977,
+    "Other": 136440,
+    "Candidate's own money": 7713
+  }
+}

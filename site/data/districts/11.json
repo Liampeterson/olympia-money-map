@@ -1,0 +1,143 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 11,
+  "legislators": [
+    {
+      "id": "leg-1066",
+      "name": "Bob Hasegawa",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-25401",
+      "name": "David Hackney",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-30328",
+      "name": "Steve Bergquist",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 354774,
+  "top_donors": [
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 6600,
+      "funded": [
+        "leg-1066",
+        "leg-25401",
+        "leg-30328"
+      ]
+    },
+    {
+      "donor_id": "org-02136",
+      "name": "Usaa",
+      "type": "Business",
+      "amount": 6000,
+      "funded": [
+        "leg-1066",
+        "leg-25401",
+        "leg-30328"
+      ]
+    },
+    {
+      "donor_id": "org-01671",
+      "name": "Puget Sound Pilots PAC",
+      "type": "PACs",
+      "amount": 5550,
+      "funded": [
+        "leg-1066",
+        "leg-25401",
+        "leg-30328"
+      ]
+    },
+    {
+      "donor_id": "org-00590",
+      "name": "Electrical Workers 46 PAC",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-1066",
+        "leg-25401"
+      ]
+    },
+    {
+      "donor_id": "org-02847",
+      "name": "WA State Auto Dealers PAC",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-1066",
+        "leg-25401"
+      ]
+    },
+    {
+      "donor_id": "org-00964",
+      "name": "Jackson Legacy Fund",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-25401",
+        "leg-30328"
+      ]
+    },
+    {
+      "donor_id": "org-02642",
+      "name": "Washington Indian Gaming Association",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-1066",
+        "leg-30328"
+      ]
+    },
+    {
+      "donor_id": "org-01668",
+      "name": "Puget Sound Energy",
+      "type": "Business",
+      "amount": 4800,
+      "funded": [
+        "leg-25401",
+        "leg-30328"
+      ]
+    },
+    {
+      "donor_id": "org-00104",
+      "name": "Amazon.com Services LLC",
+      "type": "Business",
+      "amount": 4800,
+      "funded": [
+        "leg-25401",
+        "leg-30328"
+      ]
+    },
+    {
+      "donor_id": "org-00529",
+      "name": "Credit Union Legislative Action Fund",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-1066",
+        "leg-25401"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 28743,
+    "Business": 91890,
+    "PACs": 178170,
+    "Labor": 34000,
+    "Party/caucus": 0,
+    "Other": 21946,
+    "Candidate's own money": 25
+  }
+}

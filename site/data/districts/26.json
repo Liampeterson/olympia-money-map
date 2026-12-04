@@ -1,0 +1,135 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 26,
+  "legislators": [
+    {
+      "id": "leg-1026",
+      "name": "Emily Randall",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2022
+    },
+    {
+      "id": "leg-32322",
+      "name": "Adison Richards",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-585",
+      "name": "Michelle Caldier",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 1811752,
+  "top_donors": [
+    {
+      "donor_id": "org-00807",
+      "name": "House Democratic Campaign Committee",
+      "type": "Party/caucus",
+      "amount": 220057,
+      "funded": [
+        "leg-1026",
+        "leg-32322"
+      ]
+    },
+    {
+      "donor_id": "org-02758",
+      "name": "Washington State Democrats",
+      "type": "Party/caucus",
+      "amount": 121948,
+      "funded": [
+        "leg-32322"
+      ]
+    },
+    {
+      "donor_id": "org-02879",
+      "name": "WA State Democrats",
+      "type": "Party/caucus",
+      "amount": 112293,
+      "funded": [
+        "leg-1026"
+      ]
+    },
+    {
+      "donor_id": "org-02465",
+      "name": "WA Senate Democratic Campaign",
+      "type": "Party/caucus",
+      "amount": 107417,
+      "funded": [
+        "leg-1026"
+      ]
+    },
+    {
+      "donor_id": "org-02716",
+      "name": "Washington Senate Democratic Campaign",
+      "type": "Party/caucus",
+      "amount": 75803,
+      "funded": [
+        "leg-32322"
+      ]
+    },
+    {
+      "donor_id": "org-00810",
+      "name": "House Republican Organizational Committee",
+      "type": "Party/caucus",
+      "amount": 42500,
+      "funded": [
+        "leg-585"
+      ]
+    },
+    {
+      "donor_id": "org-00012",
+      "name": "26th District Democrats",
+      "type": "Party/caucus",
+      "amount": 19300,
+      "funded": [
+        "leg-1026"
+      ]
+    },
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 5000,
+      "funded": [
+        "leg-1026",
+        "leg-32322",
+        "leg-585"
+      ]
+    },
+    {
+      "donor_id": "org-02759",
+      "name": "Washington State Dental Pac",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-32322",
+        "leg-585"
+      ]
+    },
+    {
+      "donor_id": "org-01774",
+      "name": "Rpec-Pac",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-1026",
+        "leg-32322"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 667529,
+    "Business": 349657,
+    "PACs": 225849,
+    "Labor": 6100,
+    "Party/caucus": 489860,
+    "Other": 71283,
+    "Candidate's own money": 1474
+  }
+}

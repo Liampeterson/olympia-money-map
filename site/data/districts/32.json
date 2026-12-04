@@ -1,0 +1,144 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 32,
+  "legislators": [
+    {
+      "id": "leg-877",
+      "name": "Jesse Salomon",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2022
+    },
+    {
+      "id": "leg-30421",
+      "name": "Cindy Ryu",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-30396",
+      "name": "Lauren Davis",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 387284,
+  "top_donors": [
+    {
+      "donor_id": "org-01678",
+      "name": "Puyallup Tribe of Indians",
+      "type": "PACs",
+      "amount": 6800,
+      "funded": [
+        "leg-30396",
+        "leg-30421",
+        "leg-877"
+      ]
+    },
+    {
+      "donor_id": "org-02118",
+      "name": "UnitedHealth Group Inc",
+      "type": "Business",
+      "amount": 5700,
+      "funded": [
+        "leg-30396",
+        "leg-30421",
+        "leg-877"
+      ]
+    },
+    {
+      "donor_id": "org-01240",
+      "name": "Muckleshoot Indian Tribe",
+      "type": "PACs",
+      "amount": 5600,
+      "funded": [
+        "leg-30396",
+        "leg-30421",
+        "leg-877"
+      ]
+    },
+    {
+      "donor_id": "org-02847",
+      "name": "WA State Auto Dealers PAC",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30396",
+        "leg-30421"
+      ]
+    },
+    {
+      "donor_id": "org-02286",
+      "name": "WA Education Assn PAC / WEA PAC",
+      "type": "Other",
+      "amount": 4800,
+      "funded": [
+        "leg-30396",
+        "leg-30421"
+      ]
+    },
+    {
+      "donor_id": "org-01829",
+      "name": "SEIU Healthcare 1199 NW",
+      "type": "Labor",
+      "amount": 4400,
+      "funded": [
+        "leg-30396",
+        "leg-30421",
+        "leg-877"
+      ]
+    },
+    {
+      "donor_id": "org-00964",
+      "name": "Jackson Legacy Fund",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-30421",
+        "leg-877"
+      ]
+    },
+    {
+      "donor_id": "org-02468",
+      "name": "Washbankpac State",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-30421",
+        "leg-877"
+      ]
+    },
+    {
+      "donor_id": "org-02303",
+      "name": "WA Federation of State Employees SSF (WFSE)",
+      "type": "Other",
+      "amount": 4200,
+      "funded": [
+        "leg-30396",
+        "leg-30421"
+      ]
+    },
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 3800,
+      "funded": [
+        "leg-30421",
+        "leg-877"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 69479,
+    "Business": 43000,
+    "PACs": 83437,
+    "Labor": 4750,
+    "Party/caucus": 2343,
+    "Other": 169558,
+    "Candidate's own money": 14717
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 25,
+  "legislators": [
+    {
+      "id": "leg-25639",
+      "name": "Chris Gildon",
+      "party": "R",
+      "chamber": "Senate",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-1347",
+      "name": "Michael Keaton",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-2195",
+      "name": "Cyndy Jacobsen",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 408828,
+  "top_donors": [
+    {
+      "donor_id": "org-00810",
+      "name": "House Republican Organizational Committee",
+      "type": "Party/caucus",
+      "amount": 22000,
+      "funded": [
+        "leg-1347"
+      ]
+    },
+    {
+      "donor_id": "org-01667",
+      "name": "Puget Sound Chapter - Neca Pac",
+      "type": "PACs",
+      "amount": 7200,
+      "funded": [
+        "leg-1347",
+        "leg-2195",
+        "leg-25639"
+      ]
+    },
+    {
+      "donor_id": "org-00242",
+      "name": "Avista Corp",
+      "type": "Business",
+      "amount": 6000,
+      "funded": [
+        "leg-1347",
+        "leg-2195",
+        "leg-25639"
+      ]
+    },
+    {
+      "donor_id": "org-02735",
+      "name": "Washington State Auto Dealers Pac",
+      "type": "PACs",
+      "amount": 6000,
+      "funded": [
+        "leg-1347",
+        "leg-2195",
+        "leg-25639"
+      ]
+    },
+    {
+      "donor_id": "org-02510",
+      "name": "Washington Association of Realtors PAC",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-1347",
+        "leg-2195",
+        "leg-25639"
+      ]
+    },
+    {
+      "donor_id": "org-00104",
+      "name": "Amazon.com Services LLC",
+      "type": "Business",
+      "amount": 4800,
+      "funded": [
+        "leg-1347",
+        "leg-2195",
+        "leg-25639"
+      ]
+    },
+    {
+      "donor_id": "org-01266",
+      "name": "Nash Cascadia Verde, Llc",
+      "type": "Business",
+      "amount": 4800,
+      "funded": [
+        "leg-1347",
+        "leg-2195",
+        "leg-25639"
+      ]
+    },
+    {
+      "donor_id": "org-00566",
+      "name": "Delta Dental Of Washington",
+      "type": "Business",
+      "amount": 4800,
+      "funded": [
+        "leg-1347",
+        "leg-25639"
+      ]
+    },
+    {
+      "donor_id": "org-02486",
+      "name": "Washington Affordable Housing Council",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-2195",
+        "leg-25639"
+      ]
+    },
+    {
+      "donor_id": "org-01668",
+      "name": "Puget Sound Energy",
+      "type": "Business",
+      "amount": 4800,
+      "funded": [
+        "leg-1347",
+        "leg-2195",
+        "leg-25639"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 71365,
+    "Business": 127200,
+    "PACs": 179900,
+    "Labor": 4800,
+    "Party/caucus": 23586,
+    "Other": 1977
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 49,
+  "legislators": [
+    {
+      "id": "leg-1105",
+      "name": "Annette Cleveland",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-433",
+      "name": "Sharon Wylie",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-452",
+      "name": "Monica Jurado Stonier",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 833144,
+  "top_donors": [
+    {
+      "donor_id": "org-02754",
+      "name": "Washington State Democratic Campaign",
+      "type": "Party/caucus",
+      "amount": 25061,
+      "funded": [
+        "leg-1105"
+      ]
+    },
+    {
+      "donor_id": "org-00150",
+      "name": "Anheuser Busch",
+      "type": "Business",
+      "amount": 7200,
+      "funded": [
+        "leg-1105",
+        "leg-433",
+        "leg-452"
+      ]
+    },
+    {
+      "donor_id": "org-00529",
+      "name": "Credit Union Legislative Action Fund",
+      "type": "PACs",
+      "amount": 7200,
+      "funded": [
+        "leg-1105",
+        "leg-433",
+        "leg-452"
+      ]
+    },
+    {
+      "donor_id": "org-01240",
+      "name": "Muckleshoot Indian Tribe",
+      "type": "PACs",
+      "amount": 7200,
+      "funded": [
+        "leg-1105",
+        "leg-433",
+        "leg-452"
+      ]
+    },
+    {
+      "donor_id": "org-00578",
+      "name": "DoorDash Inc",
+      "type": "Business",
+      "amount": 7200,
+      "funded": [
+        "leg-1105",
+        "leg-433",
+        "leg-452"
+      ]
+    },
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 6600,
+      "funded": [
+        "leg-1105",
+        "leg-433",
+        "leg-452"
+      ]
+    },
+    {
+      "donor_id": "org-00558",
+      "name": "Davita",
+      "type": "Business",
+      "amount": 6000,
+      "funded": [
+        "leg-1105",
+        "leg-433",
+        "leg-452"
+      ]
+    },
+    {
+      "donor_id": "org-01823",
+      "name": "SEIU 775 Quality Care Committee",
+      "type": "PACs",
+      "amount": 6000,
+      "funded": [
+        "leg-1105",
+        "leg-433",
+        "leg-452"
+      ]
+    },
+    {
+      "donor_id": "org-00510",
+      "name": "Cowlitz Indian Tribe",
+      "type": "PACs",
+      "amount": 6000,
+      "funded": [
+        "leg-1105",
+        "leg-433",
+        "leg-452"
+      ]
+    },
+    {
+      "donor_id": "org-01678",
+      "name": "Puyallup Tribe of Indians",
+      "type": "PACs",
+      "amount": 5800,
+      "funded": [
+        "leg-1105",
+        "leg-433",
+        "leg-452"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 164396,
+    "Business": 282870,
+    "PACs": 294900,
+    "Labor": 28450,
+    "Party/caucus": 29110,
+    "Other": 33398,
+    "Candidate's own money": 20
+  }
+}

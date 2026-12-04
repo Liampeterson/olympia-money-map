@@ -1,0 +1,145 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 30,
+  "legislators": [
+    {
+      "id": "leg-508",
+      "name": "Claire Wilson",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2022
+    },
+    {
+      "id": "leg-1288",
+      "name": "Jamila E. Taylor",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-636",
+      "name": "Kristine M. Reeves",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 814992,
+  "top_donors": [
+    {
+      "donor_id": "org-02758",
+      "name": "Washington State Democrats",
+      "type": "Party/caucus",
+      "amount": 47698,
+      "funded": [
+        "leg-508"
+      ]
+    },
+    {
+      "donor_id": "org-02716",
+      "name": "Washington Senate Democratic Campaign",
+      "type": "Party/caucus",
+      "amount": 45346,
+      "funded": [
+        "leg-508"
+      ]
+    },
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 6800,
+      "funded": [
+        "leg-1288",
+        "leg-508",
+        "leg-636"
+      ]
+    },
+    {
+      "donor_id": "org-00529",
+      "name": "Credit Union Legislative Action Fund",
+      "type": "PACs",
+      "amount": 6800,
+      "funded": [
+        "leg-1288",
+        "leg-508",
+        "leg-636"
+      ]
+    },
+    {
+      "donor_id": "org-01240",
+      "name": "Muckleshoot Indian Tribe",
+      "type": "PACs",
+      "amount": 6800,
+      "funded": [
+        "leg-1288",
+        "leg-508",
+        "leg-636"
+      ]
+    },
+    {
+      "donor_id": "org-01668",
+      "name": "Puget Sound Energy",
+      "type": "Business",
+      "amount": 6300,
+      "funded": [
+        "leg-1288",
+        "leg-508",
+        "leg-636"
+      ]
+    },
+    {
+      "donor_id": "org-01700",
+      "name": "Regence",
+      "type": "Business",
+      "amount": 5800,
+      "funded": [
+        "leg-1288",
+        "leg-508",
+        "leg-636"
+      ]
+    },
+    {
+      "donor_id": "org-01678",
+      "name": "Puyallup Tribe of Indians",
+      "type": "PACs",
+      "amount": 5800,
+      "funded": [
+        "leg-1288",
+        "leg-508",
+        "leg-636"
+      ]
+    },
+    {
+      "donor_id": "org-01829",
+      "name": "SEIU Healthcare 1199 NW",
+      "type": "Labor",
+      "amount": 5600,
+      "funded": [
+        "leg-1288",
+        "leg-508",
+        "leg-636"
+      ]
+    },
+    {
+      "donor_id": "org-02393",
+      "name": "WA Medical PAC",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-1288",
+        "leg-636"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 226305,
+    "Business": 89713,
+    "PACs": 143887,
+    "Labor": 26250,
+    "Party/caucus": 100028,
+    "Other": 218684,
+    "Candidate's own money": 10124
+  }
+}

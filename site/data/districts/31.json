@@ -1,0 +1,146 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 31,
+  "legislators": [
+    {
+      "id": "leg-25019",
+      "name": "Philip D Fortunato",
+      "party": "R",
+      "chamber": "Senate",
+      "cycle": 2022
+    },
+    {
+      "id": "leg-25525",
+      "name": "Drew Stokesbary",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-26484",
+      "name": "Joshua Penner",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 697481,
+  "top_donors": [
+    {
+      "donor_id": "org-00811",
+      "name": "House Republican Organization Committee",
+      "type": "Party/caucus",
+      "amount": 25000,
+      "funded": [
+        "leg-26484"
+      ]
+    },
+    {
+      "donor_id": "org-02782",
+      "name": "Washington State Republican Party",
+      "type": "Party/caucus",
+      "amount": 7025,
+      "funded": [
+        "leg-25019"
+      ]
+    },
+    {
+      "donor_id": "org-01667",
+      "name": "Puget Sound Chapter - Neca Pac",
+      "type": "PACs",
+      "amount": 6800,
+      "funded": [
+        "leg-25019",
+        "leg-25525",
+        "leg-26484"
+      ]
+    },
+    {
+      "donor_id": "org-01240",
+      "name": "Muckleshoot Indian Tribe",
+      "type": "PACs",
+      "amount": 5600,
+      "funded": [
+        "leg-25019",
+        "leg-25525",
+        "leg-26484"
+      ]
+    },
+    {
+      "donor_id": "org-02532",
+      "name": "Washington Beer & Wine Distributors Association",
+      "type": "PACs",
+      "amount": 5600,
+      "funded": [
+        "leg-25019",
+        "leg-25525",
+        "leg-26484"
+      ]
+    },
+    {
+      "donor_id": "org-02597",
+      "name": "Washington Food Industry Association Pac",
+      "type": "PACs",
+      "amount": 5600,
+      "funded": [
+        "leg-25019",
+        "leg-25525",
+        "leg-26484"
+      ]
+    },
+    {
+      "donor_id": "org-02511",
+      "name": "Washington Association Of Realtors Political Affairs Council",
+      "type": "PACs",
+      "amount": 5600,
+      "funded": [
+        "leg-25019",
+        "leg-25525",
+        "leg-26484"
+      ]
+    },
+    {
+      "donor_id": "org-02627",
+      "name": "Washington Hospitality Association Pac",
+      "type": "PACs",
+      "amount": 5600,
+      "funded": [
+        "leg-25019",
+        "leg-25525",
+        "leg-26484"
+      ]
+    },
+    {
+      "donor_id": "org-02486",
+      "name": "Washington Affordable Housing Council",
+      "type": "PACs",
+      "amount": 5600,
+      "funded": [
+        "leg-25019",
+        "leg-25525",
+        "leg-26484"
+      ]
+    },
+    {
+      "donor_id": "org-03047",
+      "name": "Weyerhaeuser",
+      "type": "Business",
+      "amount": 5600,
+      "funded": [
+        "leg-25019",
+        "leg-25525",
+        "leg-26484"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 159179,
+    "Business": 233386,
+    "PACs": 252794,
+    "Labor": 7200,
+    "Party/caucus": 33318,
+    "Other": 9604,
+    "Candidate's own money": 2002
+  }
+}

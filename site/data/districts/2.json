@@ -1,0 +1,137 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 2,
+  "legislators": [
+    {
+      "id": "leg-27193",
+      "name": "Jim McCune",
+      "party": "R",
+      "chamber": "Senate",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-64",
+      "name": "Andrew Barkis",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-11436",
+      "name": "Matt Marshall",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 316738,
+  "top_donors": [
+    {
+      "donor_id": "org-01533",
+      "name": "Pierce County Republican Party",
+      "type": "Party/caucus",
+      "amount": 4000,
+      "funded": [
+        "leg-11436"
+      ]
+    },
+    {
+      "donor_id": "org-01266",
+      "name": "Nash Cascadia Verde, Llc",
+      "type": "Business",
+      "amount": 3800,
+      "funded": [
+        "leg-27193",
+        "leg-64"
+      ]
+    },
+    {
+      "donor_id": "org-01240",
+      "name": "Muckleshoot Indian Tribe",
+      "type": "PACs",
+      "amount": 3600,
+      "funded": [
+        "leg-27193",
+        "leg-64"
+      ]
+    },
+    {
+      "donor_id": "org-00015",
+      "name": "2nd Legislative District Republican Committee",
+      "type": "Party/caucus",
+      "amount": 3400,
+      "funded": [
+        "leg-11436",
+        "leg-27193"
+      ]
+    },
+    {
+      "donor_id": "org-01778",
+      "name": "Sabey Corporation",
+      "type": "Business",
+      "amount": 3400,
+      "funded": [
+        "leg-27193",
+        "leg-64"
+      ]
+    },
+    {
+      "donor_id": "org-00150",
+      "name": "Anheuser Busch",
+      "type": "Business",
+      "amount": 3400,
+      "funded": [
+        "leg-27193",
+        "leg-64"
+      ]
+    },
+    {
+      "donor_id": "org-02486",
+      "name": "Washington Affordable Housing Council",
+      "type": "PACs",
+      "amount": 2600,
+      "funded": [
+        "leg-27193",
+        "leg-64"
+      ]
+    },
+    {
+      "donor_id": "org-01145",
+      "name": "Manufactured Housing Communities of Washington, Inc. PAC",
+      "type": "PACs",
+      "amount": 2400,
+      "funded": [
+        "leg-64"
+      ]
+    },
+    {
+      "donor_id": "org-01094",
+      "name": "Leewens Corporation",
+      "type": "Business",
+      "amount": 2400,
+      "funded": [
+        "leg-11436"
+      ]
+    },
+    {
+      "donor_id": "org-01308",
+      "name": "Nisqually Indian Tribe",
+      "type": "PACs",
+      "amount": 2400,
+      "funded": [
+        "leg-27193",
+        "leg-64"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 65540,
+    "Business": 112225,
+    "PACs": 111200,
+    "Labor": 2400,
+    "Party/caucus": 7650,
+    "Other": 13844,
+    "Candidate's own money": 3879
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 46,
+  "legislators": [
+    {
+      "id": "leg-502",
+      "name": "Javier Valdez",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2022
+    },
+    {
+      "id": "leg-25519",
+      "name": "Gerry Pollet",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-32316",
+      "name": "Darya Farivar",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 360873,
+  "top_donors": [
+    {
+      "donor_id": "org-00971",
+      "name": "Javier Valdez For State Representative",
+      "type": "Other",
+      "amount": 27192,
+      "funded": [
+        "leg-502"
+      ]
+    },
+    {
+      "donor_id": "org-01240",
+      "name": "Muckleshoot Indian Tribe",
+      "type": "PACs",
+      "amount": 6800,
+      "funded": [
+        "leg-25519",
+        "leg-32316",
+        "leg-502"
+      ]
+    },
+    {
+      "donor_id": "org-00972",
+      "name": "Javier Valdez Surplus Funds Account",
+      "type": "Other",
+      "amount": 5000,
+      "funded": [
+        "leg-502"
+      ]
+    },
+    {
+      "donor_id": "org-01678",
+      "name": "Puyallup Tribe of Indians",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-25519",
+        "leg-32316"
+      ]
+    },
+    {
+      "donor_id": "org-02287",
+      "name": "Wa Education Association",
+      "type": "Labor",
+      "amount": 4400,
+      "funded": [
+        "leg-25519",
+        "leg-502"
+      ]
+    },
+    {
+      "donor_id": "org-00564",
+      "name": "Delta Dental",
+      "type": "Business",
+      "amount": 4400,
+      "funded": [
+        "leg-25519",
+        "leg-502"
+      ]
+    },
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-32316",
+        "leg-502"
+      ]
+    },
+    {
+      "donor_id": "org-02883",
+      "name": "WA State Dental PAC",
+      "type": "PACs",
+      "amount": 3400,
+      "funded": [
+        "leg-25519",
+        "leg-32316",
+        "leg-502"
+      ]
+    },
+    {
+      "donor_id": "org-02847",
+      "name": "WA State Auto Dealers PAC",
+      "type": "PACs",
+      "amount": 3200,
+      "funded": [
+        "leg-25519",
+        "leg-502"
+      ]
+    },
+    {
+      "donor_id": "org-01823",
+      "name": "SEIU 775 Quality Care Committee",
+      "type": "PACs",
+      "amount": 3200,
+      "funded": [
+        "leg-32316",
+        "leg-502"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 149064,
+    "Business": 27232,
+    "PACs": 93599,
+    "Labor": 36487,
+    "Party/caucus": 3092,
+    "Other": 50776,
+    "Candidate's own money": 624
+  }
+}

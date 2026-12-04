@@ -1,0 +1,146 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 40,
+  "legislators": [
+    {
+      "id": "leg-30265",
+      "name": "Lovelett, Elizabeth P",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-919",
+      "name": "Debra Lekanoff",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-30420",
+      "name": "Alex Ramel",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 377999,
+  "top_donors": [
+    {
+      "donor_id": "org-01671",
+      "name": "Puget Sound Pilots PAC",
+      "type": "PACs",
+      "amount": 7200,
+      "funded": [
+        "leg-30265",
+        "leg-30420",
+        "leg-919"
+      ]
+    },
+    {
+      "donor_id": "org-01668",
+      "name": "Puget Sound Energy",
+      "type": "Business",
+      "amount": 6000,
+      "funded": [
+        "leg-30265",
+        "leg-30420",
+        "leg-919"
+      ]
+    },
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30265",
+        "leg-30420",
+        "leg-919"
+      ]
+    },
+    {
+      "donor_id": "org-00565",
+      "name": "Delta Dental of WA",
+      "type": "Other",
+      "amount": 4800,
+      "funded": [
+        "leg-30420",
+        "leg-919"
+      ]
+    },
+    {
+      "donor_id": "org-02294",
+      "name": "WA Electric Cooperative PAC",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30265",
+        "leg-30420",
+        "leg-919"
+      ]
+    },
+    {
+      "donor_id": "org-01829",
+      "name": "SEIU Healthcare 1199 NW",
+      "type": "Labor",
+      "amount": 4600,
+      "funded": [
+        "leg-30265",
+        "leg-30420",
+        "leg-919"
+      ]
+    },
+    {
+      "donor_id": "org-00453",
+      "name": "Climate Solutions Action Fund",
+      "type": "PACs",
+      "amount": 4398,
+      "funded": [
+        "leg-30265",
+        "leg-30420"
+      ]
+    },
+    {
+      "donor_id": "org-00546",
+      "name": "Cypress Creek Renewables LLC",
+      "type": "Business",
+      "amount": 4300,
+      "funded": [
+        "leg-30265",
+        "leg-30420"
+      ]
+    },
+    {
+      "donor_id": "org-00578",
+      "name": "DoorDash Inc",
+      "type": "Business",
+      "amount": 3900,
+      "funded": [
+        "leg-30265",
+        "leg-30420",
+        "leg-919"
+      ]
+    },
+    {
+      "donor_id": "org-01240",
+      "name": "Muckleshoot Indian Tribe",
+      "type": "PACs",
+      "amount": 3600,
+      "funded": [
+        "leg-30265",
+        "leg-30420"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 68120,
+    "Business": 56202,
+    "PACs": 140361,
+    "Labor": 7000,
+    "Party/caucus": 7314,
+    "Other": 87150,
+    "Candidate's own money": 11852
+  }
+}

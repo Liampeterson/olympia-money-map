@@ -23,3 +23,6 @@ venv/
 .vscode/settings.json
 .DS_Store
 Thumbs.db
+
+# Hand-kept lists with private names (read by the pipeline, never committed)
+data/private/

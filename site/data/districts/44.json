@@ -1,0 +1,147 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 44,
+  "legislators": [
+    {
+      "id": "leg-26449",
+      "name": "John Lovick",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2022
+    },
+    {
+      "id": "leg-1142",
+      "name": "Brandy Donaghy",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-30386",
+      "name": "April Berg",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 668443,
+  "top_donors": [
+    {
+      "donor_id": "org-00808",
+      "name": "House Democratic Campaign Committee (HDCC)",
+      "type": "Party/caucus",
+      "amount": 8000,
+      "funded": [
+        "leg-26449"
+      ]
+    },
+    {
+      "donor_id": "org-00285",
+      "name": "Bnsf Railway Company",
+      "type": "Business",
+      "amount": 6800,
+      "funded": [
+        "leg-1142",
+        "leg-26449",
+        "leg-30386"
+      ]
+    },
+    {
+      "donor_id": "org-01829",
+      "name": "SEIU Healthcare 1199 NW",
+      "type": "Labor",
+      "amount": 6800,
+      "funded": [
+        "leg-1142",
+        "leg-26449",
+        "leg-30386"
+      ]
+    },
+    {
+      "donor_id": "org-02847",
+      "name": "WA State Auto Dealers PAC",
+      "type": "PACs",
+      "amount": 5800,
+      "funded": [
+        "leg-1142",
+        "leg-26449",
+        "leg-30386"
+      ]
+    },
+    {
+      "donor_id": "org-02136",
+      "name": "Usaa",
+      "type": "Business",
+      "amount": 5800,
+      "funded": [
+        "leg-1142",
+        "leg-26449",
+        "leg-30386"
+      ]
+    },
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 5600,
+      "funded": [
+        "leg-1142",
+        "leg-26449",
+        "leg-30386"
+      ]
+    },
+    {
+      "donor_id": "org-00104",
+      "name": "Amazon.com Services LLC",
+      "type": "Business",
+      "amount": 5600,
+      "funded": [
+        "leg-1142",
+        "leg-26449",
+        "leg-30386"
+      ]
+    },
+    {
+      "donor_id": "org-01668",
+      "name": "Puget Sound Energy",
+      "type": "Business",
+      "amount": 5300,
+      "funded": [
+        "leg-1142",
+        "leg-26449",
+        "leg-30386"
+      ]
+    },
+    {
+      "donor_id": "org-02118",
+      "name": "UnitedHealth Group Inc",
+      "type": "Business",
+      "amount": 4900,
+      "funded": [
+        "leg-1142",
+        "leg-26449",
+        "leg-30386"
+      ]
+    },
+    {
+      "donor_id": "org-00529",
+      "name": "Credit Union Legislative Action Fund",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-1142",
+        "leg-30386"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 148746,
+    "Business": 105600,
+    "PACs": 186946,
+    "Labor": 23150,
+    "Party/caucus": 4609,
+    "Other": 163507,
+    "Candidate's own money": 35886
+  }
+}
