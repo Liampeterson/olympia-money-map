@@ -1,77 +1,142 @@
 {
   "snapshot": "2025–26 Legislature",
-  "pulled": "SAMPLE DATA",
+  "pulled": "2026-11-27",
   "district": 1,
   "legislators": [
     {
-      "id": "leg-1001",
-      "name": "Sample Senator A",
+      "id": "leg-897",
+      "name": "Derek Stanford",
       "party": "D",
       "chamber": "Senate",
-      "cycle": 2022
+      "cycle": 2024
     },
     {
-      "id": "leg-1002",
-      "name": "Sample Representative B",
+      "id": "leg-30267",
+      "name": "Davina Duerr",
       "party": "D",
       "chamber": "House",
       "cycle": 2024
     },
     {
-      "id": "leg-1003",
-      "name": "Sample Representative C",
-      "party": "R",
+      "id": "leg-566",
+      "name": "Shelley Kloba",
+      "party": "D",
       "chamber": "House",
       "cycle": 2024
     }
   ],
-  "total_raised": 98000,
+  "total_raised": 471119,
   "top_donors": [
     {
-      "donor_id": "org-0003",
-      "name": "Sample Caucus Committee",
-      "type": "Party/caucus",
-      "amount": 5000,
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 6600,
       "funded": [
-        "leg-1001"
+        "leg-30267",
+        "leg-566",
+        "leg-897"
       ]
     },
     {
-      "donor_id": "org-0001",
-      "name": "Sample Labor Council",
-      "type": "Labor",
+      "donor_id": "org-00529",
+      "name": "Credit Union Legislative Action Fund",
+      "type": "PACs",
+      "amount": 6000,
+      "funded": [
+        "leg-30267",
+        "leg-566",
+        "leg-897"
+      ]
+    },
+    {
+      "donor_id": "org-00578",
+      "name": "DoorDash Inc",
+      "type": "Business",
+      "amount": 6000,
+      "funded": [
+        "leg-30267",
+        "leg-566",
+        "leg-897"
+      ]
+    },
+    {
+      "donor_id": "org-00564",
+      "name": "Delta Dental",
+      "type": "Business",
       "amount": 4800,
       "funded": [
-        "leg-1001",
-        "leg-1002"
+        "leg-30267",
+        "leg-897"
       ]
     },
     {
-      "donor_id": "org-0004",
-      "name": "Sample Industry PAC",
+      "donor_id": "org-01678",
+      "name": "Puyallup Tribe of Indians",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30267",
+        "leg-897"
+      ]
+    },
+    {
+      "donor_id": "org-02532",
+      "name": "Washington Beer & Wine Distributors Association",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-566",
+        "leg-897"
+      ]
+    },
+    {
+      "donor_id": "org-00150",
+      "name": "Anheuser Busch",
+      "type": "Business",
+      "amount": 4800,
+      "funded": [
+        "leg-566",
+        "leg-897"
+      ]
+    },
+    {
+      "donor_id": "org-01700",
+      "name": "Regence",
+      "type": "Business",
+      "amount": 4800,
+      "funded": [
+        "leg-30267",
+        "leg-897"
+      ]
+    },
+    {
+      "donor_id": "org-00453",
+      "name": "Climate Solutions Action Fund",
+      "type": "PACs",
+      "amount": 4398,
+      "funded": [
+        "leg-30267",
+        "leg-897"
+      ]
+    },
+    {
+      "donor_id": "org-02759",
+      "name": "Washington State Dental Pac",
       "type": "PACs",
       "amount": 3600,
       "funded": [
-        "leg-1001",
-        "leg-1003"
-      ]
-    },
-    {
-      "donor_id": "org-0002",
-      "name": "Sample Business Association",
-      "type": "Business",
-      "amount": 3600,
-      "funded": [
-        "leg-1002",
-        "leg-1003"
+        "leg-566",
+        "leg-897"
       ]
     }
   ],
   "by_type": {
-    "Business": 3600,
-    "Labor": 4800,
-    "Party/caucus": 5000,
-    "PACs": 3600,
-    "Individuals": 81000
+    "Individuals": 163499,
+    "Business": 110550,
+    "PACs": 141398,
+    "Labor": 23000,
+    "Party/caucus": 4017,
+    "Other": 28655
   }
 }

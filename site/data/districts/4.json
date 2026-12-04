@@ -1,0 +1,139 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 4,
+  "legislators": [
+    {
+      "id": "leg-52",
+      "name": "Leonard Christian",
+      "party": "R",
+      "chamber": "Senate",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-32369",
+      "name": "Suzanne Schmidt",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-35985",
+      "name": "Rob Chase",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 216108,
+  "top_donors": [
+    {
+      "donor_id": "org-00242",
+      "name": "Avista Corp",
+      "type": "Business",
+      "amount": 4800,
+      "funded": [
+        "leg-32369",
+        "leg-52"
+      ]
+    },
+    {
+      "donor_id": "org-02486",
+      "name": "Washington Affordable Housing Council",
+      "type": "PACs",
+      "amount": 3850,
+      "funded": [
+        "leg-32369",
+        "leg-52"
+      ]
+    },
+    {
+      "donor_id": "org-00564",
+      "name": "Delta Dental",
+      "type": "Business",
+      "amount": 3600,
+      "funded": [
+        "leg-32369",
+        "leg-35985"
+      ]
+    },
+    {
+      "donor_id": "org-02535",
+      "name": "Washington Beverage Association",
+      "type": "PACs",
+      "amount": 3600,
+      "funded": [
+        "leg-32369",
+        "leg-35985"
+      ]
+    },
+    {
+      "donor_id": "org-02759",
+      "name": "Washington State Dental Pac",
+      "type": "PACs",
+      "amount": 3600,
+      "funded": [
+        "leg-32369",
+        "leg-35985",
+        "leg-52"
+      ]
+    },
+    {
+      "donor_id": "org-00578",
+      "name": "DoorDash Inc",
+      "type": "Business",
+      "amount": 3300,
+      "funded": [
+        "leg-32369",
+        "leg-52"
+      ]
+    },
+    {
+      "donor_id": "org-01778",
+      "name": "Sabey Corporation",
+      "type": "Business",
+      "amount": 2500,
+      "funded": [
+        "leg-32369",
+        "leg-35985",
+        "leg-52"
+      ]
+    },
+    {
+      "donor_id": "org-00797",
+      "name": "Hospitals For A Healthy Future",
+      "type": "PACs",
+      "amount": 2400,
+      "funded": [
+        "leg-32369"
+      ]
+    },
+    {
+      "donor_id": "org-01004",
+      "name": "Kaiser Aluminum",
+      "type": "Business",
+      "amount": 2400,
+      "funded": [
+        "leg-32369"
+      ]
+    },
+    {
+      "donor_id": "org-01006",
+      "name": "Kaiser Aluminum Warrick LLC",
+      "type": "Business",
+      "amount": 2400,
+      "funded": [
+        "leg-52"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 51300,
+    "Business": 42422,
+    "PACs": 113614,
+    "Labor": 400,
+    "Party/caucus": 0,
+    "Other": 6117,
+    "Candidate's own money": 2255
+  }
+}

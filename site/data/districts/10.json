@@ -1,0 +1,135 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 10,
+  "legislators": [
+    {
+      "id": "leg-29571",
+      "name": "Ron Muzzall",
+      "party": "R",
+      "chamber": "Senate",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-32327",
+      "name": "Clyde Shavers",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-30388",
+      "name": "Dave Paul",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 1688920,
+  "top_donors": [
+    {
+      "donor_id": "org-00807",
+      "name": "House Democratic Campaign Committee",
+      "type": "Party/caucus",
+      "amount": 177022,
+      "funded": [
+        "leg-30388",
+        "leg-32327"
+      ]
+    },
+    {
+      "donor_id": "org-00810",
+      "name": "House Republican Organizational Committee",
+      "type": "Party/caucus",
+      "amount": 133000,
+      "funded": [
+        "leg-29571"
+      ]
+    },
+    {
+      "donor_id": "org-02782",
+      "name": "Washington State Republican Party",
+      "type": "Party/caucus",
+      "amount": 130000,
+      "funded": [
+        "leg-29571"
+      ]
+    },
+    {
+      "donor_id": "org-01838",
+      "name": "Senate Republican Campaign Committee",
+      "type": "Party/caucus",
+      "amount": 125471,
+      "funded": [
+        "leg-29571"
+      ]
+    },
+    {
+      "donor_id": "org-02876",
+      "name": "WA State Democratic Central Committee",
+      "type": "Party/caucus",
+      "amount": 92940,
+      "funded": [
+        "leg-32327"
+      ]
+    },
+    {
+      "donor_id": "org-01884",
+      "name": "Skagit County Republicans",
+      "type": "Other",
+      "amount": 64000,
+      "funded": [
+        "leg-29571"
+      ]
+    },
+    {
+      "donor_id": "org-02755",
+      "name": "Washington State Democratic Central Committee",
+      "type": "Party/caucus",
+      "amount": 35017,
+      "funded": [
+        "leg-30388"
+      ]
+    },
+    {
+      "donor_id": "org-01678",
+      "name": "Puyallup Tribe of Indians",
+      "type": "PACs",
+      "amount": 6000,
+      "funded": [
+        "leg-29571",
+        "leg-30388",
+        "leg-32327"
+      ]
+    },
+    {
+      "donor_id": "org-02466",
+      "name": "WA Senate Democratic Campaign / WSDC",
+      "type": "PACs",
+      "amount": 5971,
+      "funded": [
+        "leg-32327"
+      ]
+    },
+    {
+      "donor_id": "org-00578",
+      "name": "DoorDash Inc",
+      "type": "Business",
+      "amount": 5700,
+      "funded": [
+        "leg-29571",
+        "leg-30388",
+        "leg-32327"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 274999,
+    "Business": 107475,
+    "PACs": 235150,
+    "Labor": 6400,
+    "Party/caucus": 349013,
+    "Other": 710706,
+    "Candidate's own money": 5177
+  }
+}

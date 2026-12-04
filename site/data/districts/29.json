@@ -1,0 +1,144 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 29,
+  "legislators": [
+    {
+      "id": "leg-27399",
+      "name": "Steve Conway",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2022
+    },
+    {
+      "id": "leg-30274",
+      "name": "Melanie Morgan",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-26031",
+      "name": "Sharlett Mena",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 370046,
+  "top_donors": [
+    {
+      "donor_id": "org-00441",
+      "name": "Citizens To Elect Steve Conway (Surplus Account)",
+      "type": "Other",
+      "amount": 40000,
+      "funded": [
+        "leg-27399"
+      ]
+    },
+    {
+      "donor_id": "org-00529",
+      "name": "Credit Union Legislative Action Fund",
+      "type": "PACs",
+      "amount": 6800,
+      "funded": [
+        "leg-26031",
+        "leg-27399",
+        "leg-30274"
+      ]
+    },
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 5800,
+      "funded": [
+        "leg-26031",
+        "leg-27399",
+        "leg-30274"
+      ]
+    },
+    {
+      "donor_id": "org-01240",
+      "name": "Muckleshoot Indian Tribe",
+      "type": "PACs",
+      "amount": 5600,
+      "funded": [
+        "leg-26031",
+        "leg-27399",
+        "leg-30274"
+      ]
+    },
+    {
+      "donor_id": "org-01678",
+      "name": "Puyallup Tribe of Indians",
+      "type": "PACs",
+      "amount": 5600,
+      "funded": [
+        "leg-26031",
+        "leg-27399",
+        "leg-30274"
+      ]
+    },
+    {
+      "donor_id": "org-01823",
+      "name": "SEIU 775 Quality Care Committee",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-26031",
+        "leg-27399"
+      ]
+    },
+    {
+      "donor_id": "org-01671",
+      "name": "Puget Sound Pilots PAC",
+      "type": "PACs",
+      "amount": 3600,
+      "funded": [
+        "leg-26031",
+        "leg-30274"
+      ]
+    },
+    {
+      "donor_id": "org-02435",
+      "name": "WA Refuse & Recycling Assn",
+      "type": "PACs",
+      "amount": 3600,
+      "funded": [
+        "leg-26031",
+        "leg-30274"
+      ]
+    },
+    {
+      "donor_id": "org-01829",
+      "name": "SEIU Healthcare 1199 NW",
+      "type": "Labor",
+      "amount": 3400,
+      "funded": [
+        "leg-26031",
+        "leg-27399",
+        "leg-30274"
+      ]
+    },
+    {
+      "donor_id": "org-01668",
+      "name": "Puget Sound Energy",
+      "type": "Business",
+      "amount": 3400,
+      "funded": [
+        "leg-26031",
+        "leg-27399"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 39680,
+    "Business": 50100,
+    "PACs": 140649,
+    "Labor": 21400,
+    "Party/caucus": 3492,
+    "Other": 110375,
+    "Candidate's own money": 4350
+  }
+}

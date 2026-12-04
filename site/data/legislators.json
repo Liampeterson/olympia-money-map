@@ -1,48 +1,1035 @@
 {
   "snapshot": "2025–26 Legislature",
-  "pulled": "SAMPLE DATA",
+  "pulled": "2026-11-27",
   "legislators": [
     {
-      "id": "leg-1001",
-      "name": "Sample Senator A",
+      "id": "leg-897",
+      "name": "Derek Stanford",
       "party": "D",
       "chamber": "Senate",
       "district": 1
     },
     {
-      "id": "leg-1002",
-      "name": "Sample Representative B",
+      "id": "leg-30267",
+      "name": "Davina Duerr",
       "party": "D",
       "chamber": "House",
       "district": 1
     },
     {
-      "id": "leg-1003",
-      "name": "Sample Representative C",
-      "party": "R",
+      "id": "leg-566",
+      "name": "Shelley Kloba",
+      "party": "D",
       "chamber": "House",
       "district": 1
     },
     {
-      "id": "leg-1004",
-      "name": "Sample Senator D",
+      "id": "leg-27193",
+      "name": "Jim McCune",
       "party": "R",
+      "chamber": "Senate",
+      "district": 2
+    },
+    {
+      "id": "leg-64",
+      "name": "Andrew Barkis",
+      "party": "R",
+      "chamber": "House",
+      "district": 2
+    },
+    {
+      "id": "leg-11436",
+      "name": "Matt Marshall",
+      "party": "R",
+      "chamber": "House",
+      "district": 2
+    },
+    {
+      "id": "leg-841",
+      "name": "Marcus Riccelli",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 3
+    },
+    {
+      "id": "leg-45033",
+      "name": "Natasha Hill",
+      "party": "D",
+      "chamber": "House",
+      "district": 3
+    },
+    {
+      "id": "leg-230",
+      "name": "Timm Ormsby",
+      "party": "D",
+      "chamber": "House",
+      "district": 3
+    },
+    {
+      "id": "leg-52",
+      "name": "Leonard Christian",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 4
+    },
+    {
+      "id": "leg-32369",
+      "name": "Suzanne Schmidt",
+      "party": "R",
+      "chamber": "House",
+      "district": 4
+    },
+    {
+      "id": "leg-35985",
+      "name": "Rob Chase",
+      "party": "R",
+      "chamber": "House",
+      "district": 4
+    },
+    {
+      "id": "leg-30263",
+      "name": "Bill Ramos",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 5
+    },
+    {
+      "id": "leg-1305",
+      "name": "Victoria Hunt",
+      "party": "D",
+      "chamber": "House",
+      "district": 5
+    },
+    {
+      "id": "leg-30264",
+      "name": "Lisa Callan",
+      "party": "D",
+      "chamber": "House",
+      "district": 5
+    },
+    {
+      "id": "leg-35520",
+      "name": "Jeff Holy",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 6
+    },
+    {
+      "id": "leg-25020",
+      "name": "Mike Volz",
+      "party": "R",
+      "chamber": "House",
+      "district": 6
+    },
+    {
+      "id": "leg-32643",
+      "name": "Jenny Graham",
+      "party": "R",
+      "chamber": "House",
+      "district": 6
+    },
+    {
+      "id": "leg-616",
+      "name": "Shelly Short",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 7
+    },
+    {
+      "id": "leg-45050",
+      "name": "Andrew Engell",
+      "party": "R",
+      "chamber": "House",
+      "district": 7
+    },
+    {
+      "id": "leg-45083",
+      "name": "Hunter Abell",
+      "party": "R",
+      "chamber": "House",
+      "district": 7
+    },
+    {
+      "id": "leg-365",
+      "name": "Matt Boehnke",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 8
+    },
+    {
+      "id": "leg-32614",
+      "name": "Stephanie Barnard",
+      "party": "R",
+      "chamber": "House",
+      "district": 8
+    },
+    {
+      "id": "leg-32309",
+      "name": "April Connors",
+      "party": "R",
+      "chamber": "House",
+      "district": 8
+    },
+    {
+      "id": "leg-1093",
+      "name": "Mark G. Schoesler",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 9
+    },
+    {
+      "id": "leg-25635",
+      "name": "Mary Dye",
+      "party": "R",
+      "chamber": "House",
+      "district": 9
+    },
+    {
+      "id": "leg-30414",
+      "name": "Joe Schmick",
+      "party": "R",
+      "chamber": "House",
+      "district": 9
+    },
+    {
+      "id": "leg-29571",
+      "name": "Ron Muzzall",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 10
+    },
+    {
+      "id": "leg-32327",
+      "name": "Clyde Shavers",
+      "party": "D",
+      "chamber": "House",
+      "district": 10
+    },
+    {
+      "id": "leg-30388",
+      "name": "Dave Paul",
+      "party": "D",
+      "chamber": "House",
+      "district": 10
+    },
+    {
+      "id": "leg-1066",
+      "name": "Bob Hasegawa",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 11
+    },
+    {
+      "id": "leg-25401",
+      "name": "David Hackney",
+      "party": "D",
+      "chamber": "House",
+      "district": 11
+    },
+    {
+      "id": "leg-30328",
+      "name": "Steve Bergquist",
+      "party": "D",
+      "chamber": "House",
+      "district": 11
+    },
+    {
+      "id": "leg-45524",
+      "name": "Keith W. Goehner",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 12
+    },
+    {
+      "id": "leg-900",
+      "name": "Brian Burnett",
+      "party": "R",
+      "chamber": "House",
+      "district": 12
+    },
+    {
+      "id": "leg-30580",
+      "name": "Mike Steele",
+      "party": "R",
+      "chamber": "House",
+      "district": 12
+    },
+    {
+      "id": "leg-26539",
+      "name": "Judith Warnick",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 13
+    },
+    {
+      "id": "leg-11467",
+      "name": "Tom Dent",
+      "party": "R",
+      "chamber": "House",
+      "district": 13
+    },
+    {
+      "id": "leg-1138",
+      "name": "Alex Ybarra",
+      "party": "R",
+      "chamber": "House",
+      "district": 13
+    },
+    {
+      "id": "leg-1123",
+      "name": "Curtis King",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 14
+    },
+    {
+      "id": "leg-24049",
+      "name": "Gloria Mendoza",
+      "party": "R",
+      "chamber": "House",
+      "district": 14
+    },
+    {
+      "id": "leg-3708",
+      "name": "Deb Manjarrez",
+      "party": "R",
+      "chamber": "House",
+      "district": 14
+    },
+    {
+      "id": "leg-31599",
+      "name": "Nikki Torres",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 15
+    },
+    {
+      "id": "leg-967",
+      "name": "Chris Corry",
+      "party": "R",
+      "chamber": "House",
+      "district": 15
+    },
+    {
+      "id": "leg-324",
+      "name": "Jeremie Dufault",
+      "party": "R",
+      "chamber": "House",
+      "district": 15
+    },
+    {
+      "id": "leg-7744",
+      "name": "Perry Dozier",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 16
+    },
+    {
+      "id": "leg-30516",
+      "name": "Mark Klicker",
+      "party": "R",
+      "chamber": "House",
+      "district": 16
+    },
+    {
+      "id": "leg-25246",
+      "name": "Skyler Rude",
+      "party": "R",
+      "chamber": "House",
+      "district": 16
+    },
+    {
+      "id": "leg-32216",
+      "name": "Paul Harris",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 17
+    },
+    {
+      "id": "leg-16723",
+      "name": "Kevin Waters",
+      "party": "R",
+      "chamber": "House",
+      "district": 17
+    },
+    {
+      "id": "leg-31136",
+      "name": "David Stuebe",
+      "party": "R",
+      "chamber": "House",
+      "district": 17
+    },
+    {
+      "id": "leg-1518",
+      "name": "Adrian Cortes",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 18
+    },
+    {
+      "id": "leg-7195",
+      "name": "Stephanie McClintock",
+      "party": "R",
+      "chamber": "House",
+      "district": 18
+    },
+    {
+      "id": "leg-1748",
+      "name": "John Ley",
+      "party": "R",
+      "chamber": "House",
+      "district": 18
+    },
+    {
+      "id": "leg-30745",
+      "name": "Jeff Wilson",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 19
+    },
+    {
+      "id": "leg-885",
+      "name": "Jim Walsh",
+      "party": "R",
+      "chamber": "House",
+      "district": 19
+    },
+    {
+      "id": "leg-829",
+      "name": "Joel McEntire",
+      "party": "R",
+      "chamber": "House",
+      "district": 19
+    },
+    {
+      "id": "leg-1080",
+      "name": "John Braun",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 20
+    },
+    {
+      "id": "leg-1688",
+      "name": "Peter Abbarno",
+      "party": "R",
+      "chamber": "House",
+      "district": 20
+    },
+    {
+      "id": "leg-23902",
+      "name": "Ed Orcutt",
+      "party": "R",
+      "chamber": "House",
+      "district": 20
+    },
+    {
+      "id": "leg-26669",
+      "name": "Marko Liias",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 21
+    },
+    {
+      "id": "leg-159",
+      "name": "Strom Peterson",
+      "party": "D",
+      "chamber": "House",
+      "district": 21
+    },
+    {
+      "id": "leg-170",
+      "name": "Lillian Ortiz-Self",
+      "party": "D",
+      "chamber": "House",
+      "district": 21
+    },
+    {
+      "id": "leg-30382",
+      "name": "Jessica Bateman",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 22
+    },
+    {
+      "id": "leg-30353",
+      "name": "Beth Doglio",
+      "party": "D",
+      "chamber": "House",
+      "district": 22
+    },
+    {
+      "id": "leg-1977",
+      "name": "Lisa Parshley",
+      "party": "D",
+      "chamber": "House",
+      "district": 22
+    },
+    {
+      "id": "leg-30401",
+      "name": "Drew Hansen",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 23
+    },
+    {
+      "id": "leg-29559",
+      "name": "Tarra Simmons",
+      "party": "D",
+      "chamber": "House",
+      "district": 23
+    },
+    {
+      "id": "leg-38327",
+      "name": "Greg Nance",
+      "party": "D",
+      "chamber": "House",
+      "district": 23
+    },
+    {
+      "id": "leg-30363",
+      "name": "Mike Chapman",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 24
+    },
+    {
+      "id": "leg-43279",
+      "name": "Adam Bernbaum",
+      "party": "D",
+      "chamber": "House",
+      "district": 24
+    },
+    {
+      "id": "leg-774",
+      "name": "Steve Tharinger",
+      "party": "D",
+      "chamber": "House",
+      "district": 24
+    },
+    {
+      "id": "leg-25639",
+      "name": "Chris Gildon",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 25
+    },
+    {
+      "id": "leg-1347",
+      "name": "Michael Keaton",
+      "party": "R",
+      "chamber": "House",
+      "district": 25
+    },
+    {
+      "id": "leg-2195",
+      "name": "Cyndy Jacobsen",
+      "party": "R",
+      "chamber": "House",
+      "district": 25
+    },
+    {
+      "id": "leg-1026",
+      "name": "Emily Randall",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 26
+    },
+    {
+      "id": "leg-32322",
+      "name": "Adison Richards",
+      "party": "D",
+      "chamber": "House",
+      "district": 26
+    },
+    {
+      "id": "leg-585",
+      "name": "Michelle Caldier",
+      "party": "R",
+      "chamber": "House",
+      "district": 26
+    },
+    {
+      "id": "leg-25964",
+      "name": "Yasmin Trudeau",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 27
+    },
+    {
+      "id": "leg-22",
+      "name": "Laurie Jinkins",
+      "party": "D",
+      "chamber": "House",
+      "district": 27
+    },
+    {
+      "id": "leg-30397",
+      "name": "Jake Fey",
+      "party": "D",
+      "chamber": "House",
+      "district": 27
+    },
+    {
+      "id": "leg-11450",
+      "name": "T'wina Nobles",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 28
+    },
+    {
+      "id": "leg-25649",
+      "name": "Mari Leavitt",
+      "party": "D",
+      "chamber": "House",
+      "district": 28
+    },
+    {
+      "id": "leg-29831",
+      "name": "Dan Bronoske",
+      "party": "D",
+      "chamber": "House",
+      "district": 28
+    },
+    {
+      "id": "leg-27399",
+      "name": "Steve Conway",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 29
+    },
+    {
+      "id": "leg-30274",
+      "name": "Melanie Morgan",
+      "party": "D",
+      "chamber": "House",
+      "district": 29
+    },
+    {
+      "id": "leg-26031",
+      "name": "Sharlett Mena",
+      "party": "D",
+      "chamber": "House",
+      "district": 29
+    },
+    {
+      "id": "leg-508",
+      "name": "Claire Wilson",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 30
+    },
+    {
+      "id": "leg-1288",
+      "name": "Jamila E. Taylor",
+      "party": "D",
+      "chamber": "House",
+      "district": 30
+    },
+    {
+      "id": "leg-636",
+      "name": "Kristine M. Reeves",
+      "party": "D",
+      "chamber": "House",
+      "district": 30
+    },
+    {
+      "id": "leg-25019",
+      "name": "Philip D Fortunato",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 31
+    },
+    {
+      "id": "leg-25525",
+      "name": "Drew Stokesbary",
+      "party": "R",
+      "chamber": "House",
+      "district": 31
+    },
+    {
+      "id": "leg-26484",
+      "name": "Joshua Penner",
+      "party": "R",
+      "chamber": "House",
+      "district": 31
+    },
+    {
+      "id": "leg-877",
+      "name": "Jesse Salomon",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 32
+    },
+    {
+      "id": "leg-30421",
+      "name": "Cindy Ryu",
+      "party": "D",
+      "chamber": "House",
+      "district": 32
+    },
+    {
+      "id": "leg-30396",
+      "name": "Lauren Davis",
+      "party": "D",
+      "chamber": "House",
+      "district": 32
+    },
+    {
+      "id": "leg-512",
+      "name": "Senator Karen Keiser",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 33
+    },
+    {
+      "id": "leg-523",
+      "name": "Tina L. Orwall",
+      "party": "D",
+      "chamber": "House",
+      "district": 33
+    },
+    {
+      "id": "leg-520",
+      "name": "Mia Su-Ling Gregerson",
+      "party": "D",
+      "chamber": "House",
+      "district": 33
+    },
+    {
+      "id": "leg-522",
+      "name": "Joseph-Thanh Tan Nguyen",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 34
+    },
+    {
+      "id": "leg-32641",
+      "name": "Emily Alvarado",
+      "party": "D",
+      "chamber": "House",
+      "district": 34
+    },
+    {
+      "id": "leg-519",
+      "name": "Joe Fitzgibbon",
+      "party": "D",
+      "chamber": "House",
+      "district": 34
+    },
+    {
+      "id": "leg-821",
+      "name": "Drew C. MacEwen",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 35
+    },
+    {
+      "id": "leg-30310",
+      "name": "Dan Griffey",
+      "party": "R",
+      "chamber": "House",
+      "district": 35
+    },
+    {
+      "id": "leg-4477",
+      "name": "Travis Couture",
+      "party": "R",
+      "chamber": "House",
+      "district": 35
+    },
+    {
+      "id": "leg-449",
+      "name": "Noel Frame",
+      "party": "D",
       "chamber": "Senate",
       "district": 36
     },
     {
-      "id": "leg-1005",
-      "name": "Sample Representative E",
+      "id": "leg-32436",
+      "name": "Julia Reed",
       "party": "D",
       "chamber": "House",
       "district": 36
     },
     {
-      "id": "leg-1006",
-      "name": "Sample Representative F",
-      "party": "R",
+      "id": "leg-30399",
+      "name": "Liz Berry",
+      "party": "D",
       "chamber": "House",
       "district": 36
+    },
+    {
+      "id": "leg-542",
+      "name": "Rebecca J. Saldana",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 37
+    },
+    {
+      "id": "leg-476",
+      "name": "Sharon Tomiko Santos",
+      "party": "D",
+      "chamber": "House",
+      "district": 37
+    },
+    {
+      "id": "leg-32715",
+      "name": "Chipalo Street",
+      "party": "D",
+      "chamber": "House",
+      "district": 37
+    },
+    {
+      "id": "leg-48586",
+      "name": "June Robinson",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 38
+    },
+    {
+      "id": "leg-32501",
+      "name": "Julio Cortes",
+      "party": "D",
+      "chamber": "House",
+      "district": 38
+    },
+    {
+      "id": "leg-30709",
+      "name": "Mary Fosse",
+      "party": "D",
+      "chamber": "House",
+      "district": 38
+    },
+    {
+      "id": "leg-25532",
+      "name": "Keith L. Wagoner",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 39
+    },
+    {
+      "id": "leg-1062",
+      "name": "Sam Low",
+      "party": "R",
+      "chamber": "House",
+      "district": 39
+    },
+    {
+      "id": "leg-30374",
+      "name": "Carolyn Eslick",
+      "party": "R",
+      "chamber": "House",
+      "district": 39
+    },
+    {
+      "id": "leg-30265",
+      "name": "Lovelett, Elizabeth P",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 40
+    },
+    {
+      "id": "leg-919",
+      "name": "Debra Lekanoff",
+      "party": "D",
+      "chamber": "House",
+      "district": 40
+    },
+    {
+      "id": "leg-30420",
+      "name": "Alex Ramel",
+      "party": "D",
+      "chamber": "House",
+      "district": 40
+    },
+    {
+      "id": "leg-30266",
+      "name": "Lisa Wellman",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 41
+    },
+    {
+      "id": "leg-514",
+      "name": "Tana Senn",
+      "party": "D",
+      "chamber": "House",
+      "district": 41
+    },
+    {
+      "id": "leg-30272",
+      "name": "My-Linh Thai",
+      "party": "D",
+      "chamber": "House",
+      "district": 41
+    },
+    {
+      "id": "leg-977",
+      "name": "Sharon Shewmake",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 42
+    },
+    {
+      "id": "leg-48810",
+      "name": "Alicia Rule",
+      "party": "D",
+      "chamber": "House",
+      "district": 42
+    },
+    {
+      "id": "leg-32291",
+      "name": "Joe Timmons",
+      "party": "D",
+      "chamber": "House",
+      "district": 42
+    },
+    {
+      "id": "leg-26712",
+      "name": "Jamie Pedersen",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 43
+    },
+    {
+      "id": "leg-30402",
+      "name": "Nicole Macri",
+      "party": "D",
+      "chamber": "House",
+      "district": 43
+    },
+    {
+      "id": "leg-1418",
+      "name": "Shaun Scott",
+      "party": "D",
+      "chamber": "House",
+      "district": 43
+    },
+    {
+      "id": "leg-26449",
+      "name": "John Lovick",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 44
+    },
+    {
+      "id": "leg-1142",
+      "name": "Brandy Donaghy",
+      "party": "D",
+      "chamber": "House",
+      "district": 44
+    },
+    {
+      "id": "leg-30386",
+      "name": "April Berg",
+      "party": "D",
+      "chamber": "House",
+      "district": 44
+    },
+    {
+      "id": "leg-572",
+      "name": "Manka Dhingra",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 45
+    },
+    {
+      "id": "leg-570",
+      "name": "Roger Goodman",
+      "party": "D",
+      "chamber": "House",
+      "district": 45
+    },
+    {
+      "id": "leg-569",
+      "name": "Larry Springer",
+      "party": "D",
+      "chamber": "House",
+      "district": 45
+    },
+    {
+      "id": "leg-502",
+      "name": "Javier Valdez",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 46
+    },
+    {
+      "id": "leg-25519",
+      "name": "Gerry Pollet",
+      "party": "D",
+      "chamber": "House",
+      "district": 46
+    },
+    {
+      "id": "leg-32316",
+      "name": "Darya Farivar",
+      "party": "D",
+      "chamber": "House",
+      "district": 46
+    },
+    {
+      "id": "leg-1963",
+      "name": "Claudia Kauffman",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 47
+    },
+    {
+      "id": "leg-1083",
+      "name": "Debra Jean Entenman",
+      "party": "D",
+      "chamber": "House",
+      "district": 47
+    },
+    {
+      "id": "leg-32620",
+      "name": "Chris Stearns",
+      "party": "D",
+      "chamber": "House",
+      "district": 47
+    },
+    {
+      "id": "leg-25512",
+      "name": "Patricia Kuderer",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 48
+    },
+    {
+      "id": "leg-30311",
+      "name": "Vandana Slatter",
+      "party": "D",
+      "chamber": "House",
+      "district": 48
+    },
+    {
+      "id": "leg-861",
+      "name": "Amy Walen",
+      "party": "D",
+      "chamber": "House",
+      "district": 48
+    },
+    {
+      "id": "leg-1105",
+      "name": "Annette Cleveland",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 49
+    },
+    {
+      "id": "leg-433",
+      "name": "Sharon Wylie",
+      "party": "D",
+      "chamber": "House",
+      "district": 49
+    },
+    {
+      "id": "leg-452",
+      "name": "Monica Jurado Stonier",
+      "party": "D",
+      "chamber": "House",
+      "district": 49
     }
   ]
 }

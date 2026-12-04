@@ -1,0 +1,143 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 3,
+  "legislators": [
+    {
+      "id": "leg-841",
+      "name": "Marcus Riccelli",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-45033",
+      "name": "Natasha Hill",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-230",
+      "name": "Timm Ormsby",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 490233,
+  "top_donors": [
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 6000,
+      "funded": [
+        "leg-230",
+        "leg-45033",
+        "leg-841"
+      ]
+    },
+    {
+      "donor_id": "org-01823",
+      "name": "SEIU 775 Quality Care Committee",
+      "type": "PACs",
+      "amount": 5400,
+      "funded": [
+        "leg-230",
+        "leg-45033",
+        "leg-841"
+      ]
+    },
+    {
+      "donor_id": "org-01004",
+      "name": "Kaiser Aluminum",
+      "type": "Business",
+      "amount": 4800,
+      "funded": [
+        "leg-230",
+        "leg-841"
+      ]
+    },
+    {
+      "donor_id": "org-02759",
+      "name": "Washington State Dental Pac",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-230",
+        "leg-45033",
+        "leg-841"
+      ]
+    },
+    {
+      "donor_id": "org-02136",
+      "name": "Usaa",
+      "type": "Business",
+      "amount": 4800,
+      "funded": [
+        "leg-230",
+        "leg-841"
+      ]
+    },
+    {
+      "donor_id": "org-02468",
+      "name": "Washbankpac State",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-230",
+        "leg-841"
+      ]
+    },
+    {
+      "donor_id": "org-01829",
+      "name": "SEIU Healthcare 1199 NW",
+      "type": "Labor",
+      "amount": 4800,
+      "funded": [
+        "leg-45033",
+        "leg-841"
+      ]
+    },
+    {
+      "donor_id": "org-00529",
+      "name": "Credit Union Legislative Action Fund",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-230",
+        "leg-841"
+      ]
+    },
+    {
+      "donor_id": "org-02118",
+      "name": "UnitedHealth Group Inc",
+      "type": "Business",
+      "amount": 4200,
+      "funded": [
+        "leg-230",
+        "leg-841"
+      ]
+    },
+    {
+      "donor_id": "org-01700",
+      "name": "Regence",
+      "type": "Business",
+      "amount": 3600,
+      "funded": [
+        "leg-230",
+        "leg-841"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 102641,
+    "Business": 139595,
+    "PACs": 181298,
+    "Labor": 39600,
+    "Party/caucus": 899,
+    "Other": 21728,
+    "Candidate's own money": 4472
+  }
+}

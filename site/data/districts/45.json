@@ -1,0 +1,142 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 45,
+  "legislators": [
+    {
+      "id": "leg-572",
+      "name": "Manka Dhingra",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2022
+    },
+    {
+      "id": "leg-570",
+      "name": "Roger Goodman",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-569",
+      "name": "Larry Springer",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 928701,
+  "top_donors": [
+    {
+      "donor_id": "org-00807",
+      "name": "House Democratic Campaign Committee",
+      "type": "Party/caucus",
+      "amount": 24700,
+      "funded": [
+        "leg-569"
+      ]
+    },
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 6800,
+      "funded": [
+        "leg-569",
+        "leg-570",
+        "leg-572"
+      ]
+    },
+    {
+      "donor_id": "org-01668",
+      "name": "Puget Sound Energy",
+      "type": "Business",
+      "amount": 5800,
+      "funded": [
+        "leg-569",
+        "leg-570",
+        "leg-572"
+      ]
+    },
+    {
+      "donor_id": "org-01219",
+      "name": "Microsoft",
+      "type": "Business",
+      "amount": 5200,
+      "funded": [
+        "leg-569",
+        "leg-570",
+        "leg-572"
+      ]
+    },
+    {
+      "donor_id": "org-00529",
+      "name": "Credit Union Legislative Action Fund",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-569",
+        "leg-570"
+      ]
+    },
+    {
+      "donor_id": "org-01671",
+      "name": "Puget Sound Pilots PAC",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-569",
+        "leg-570"
+      ]
+    },
+    {
+      "donor_id": "org-02847",
+      "name": "WA State Auto Dealers PAC",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-569",
+        "leg-572"
+      ]
+    },
+    {
+      "donor_id": "org-01678",
+      "name": "Puyallup Tribe of Indians",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-569",
+        "leg-572"
+      ]
+    },
+    {
+      "donor_id": "org-00090",
+      "name": "Altria Client Services Llc",
+      "type": "Business",
+      "amount": 4200,
+      "funded": [
+        "leg-569",
+        "leg-570"
+      ]
+    },
+    {
+      "donor_id": "org-02118",
+      "name": "UnitedHealth Group Inc",
+      "type": "Business",
+      "amount": 4200,
+      "funded": [
+        "leg-569",
+        "leg-572"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 263226,
+    "Business": 88562,
+    "PACs": 165389,
+    "Labor": 31850,
+    "Party/caucus": 1173,
+    "Other": 316805,
+    "Candidate's own money": 61695
+  }
+}

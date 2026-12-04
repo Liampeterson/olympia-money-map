@@ -1,0 +1,142 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 35,
+  "legislators": [
+    {
+      "id": "leg-821",
+      "name": "Drew C. MacEwen",
+      "party": "R",
+      "chamber": "Senate",
+      "cycle": 2022
+    },
+    {
+      "id": "leg-30310",
+      "name": "Dan Griffey",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-4477",
+      "name": "Travis Couture",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 492981,
+  "top_donors": [
+    {
+      "donor_id": "org-02174",
+      "name": "WA Affordable Housing Council",
+      "type": "Other",
+      "amount": 6800,
+      "funded": [
+        "leg-30310",
+        "leg-4477",
+        "leg-821"
+      ]
+    },
+    {
+      "donor_id": "org-02012",
+      "name": "Thurston County Republican  Party",
+      "type": "Party/caucus",
+      "amount": 6000,
+      "funded": [
+        "leg-4477"
+      ]
+    },
+    {
+      "donor_id": "org-01678",
+      "name": "Puyallup Tribe of Indians",
+      "type": "PACs",
+      "amount": 5800,
+      "funded": [
+        "leg-30310",
+        "leg-4477",
+        "leg-821"
+      ]
+    },
+    {
+      "donor_id": "org-02871",
+      "name": "Wa State Council Of Firefighters",
+      "type": "PACs",
+      "amount": 5600,
+      "funded": [
+        "leg-30310",
+        "leg-4477",
+        "leg-821"
+      ]
+    },
+    {
+      "donor_id": "org-02232",
+      "name": "Wa Beer & Wine Distributors Association",
+      "type": "Other",
+      "amount": 4400,
+      "funded": [
+        "leg-30310",
+        "leg-821"
+      ]
+    },
+    {
+      "donor_id": "org-00291",
+      "name": "The Boeing Company Pac",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-30310",
+        "leg-821"
+      ]
+    },
+    {
+      "donor_id": "org-02209",
+      "name": "Wa Association Of Realtors",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-30310",
+        "leg-821"
+      ]
+    },
+    {
+      "donor_id": "org-00104",
+      "name": "Amazon.com Services LLC",
+      "type": "Business",
+      "amount": 4400,
+      "funded": [
+        "leg-30310",
+        "leg-821"
+      ]
+    },
+    {
+      "donor_id": "org-02353",
+      "name": "Wa Hospitality Association",
+      "type": "Other",
+      "amount": 4400,
+      "funded": [
+        "leg-30310",
+        "leg-821"
+      ]
+    },
+    {
+      "donor_id": "org-00090",
+      "name": "Altria Client Services Llc",
+      "type": "Business",
+      "amount": 4000,
+      "funded": [
+        "leg-30310",
+        "leg-4477",
+        "leg-821"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 87505,
+    "Business": 134599,
+    "PACs": 157150,
+    "Labor": 5550,
+    "Party/caucus": 9838,
+    "Other": 98338
+  }
+}

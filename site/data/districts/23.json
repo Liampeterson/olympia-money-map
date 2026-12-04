@@ -1,0 +1,143 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 23,
+  "legislators": [
+    {
+      "id": "leg-30401",
+      "name": "Drew Hansen",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-29559",
+      "name": "Tarra Simmons",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-38327",
+      "name": "Greg Nance",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 551732,
+  "top_donors": [
+    {
+      "donor_id": "org-00529",
+      "name": "Credit Union Legislative Action Fund",
+      "type": "PACs",
+      "amount": 6000,
+      "funded": [
+        "leg-29559",
+        "leg-30401",
+        "leg-38327"
+      ]
+    },
+    {
+      "donor_id": "org-01668",
+      "name": "Puget Sound Energy",
+      "type": "Business",
+      "amount": 6000,
+      "funded": [
+        "leg-29559",
+        "leg-30401",
+        "leg-38327"
+      ]
+    },
+    {
+      "donor_id": "org-00565",
+      "name": "Delta Dental of WA",
+      "type": "Other",
+      "amount": 4800,
+      "funded": [
+        "leg-29559",
+        "leg-30401"
+      ]
+    },
+    {
+      "donor_id": "org-01970",
+      "name": "Suquamish Indian Tribe",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30401",
+        "leg-38327"
+      ]
+    },
+    {
+      "donor_id": "org-01240",
+      "name": "Muckleshoot Indian Tribe",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30401",
+        "leg-38327"
+      ]
+    },
+    {
+      "donor_id": "org-01581",
+      "name": "Port Gamble S'Klallam Tribe",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30401",
+        "leg-38327"
+      ]
+    },
+    {
+      "donor_id": "org-01671",
+      "name": "Puget Sound Pilots PAC",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-29559",
+        "leg-38327"
+      ]
+    },
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 4200,
+      "funded": [
+        "leg-29559",
+        "leg-38327"
+      ]
+    },
+    {
+      "donor_id": "org-01823",
+      "name": "SEIU 775 Quality Care Committee",
+      "type": "PACs",
+      "amount": 3600,
+      "funded": [
+        "leg-29559",
+        "leg-30401",
+        "leg-38327"
+      ]
+    },
+    {
+      "donor_id": "org-01690",
+      "name": "Rayonier Operating Company LLC",
+      "type": "Business",
+      "amount": 3600,
+      "funded": [
+        "leg-29559",
+        "leg-30401"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 285720,
+    "Business": 28532,
+    "PACs": 100325,
+    "Labor": 6002,
+    "Party/caucus": 15935,
+    "Other": 109028,
+    "Candidate's own money": 6190
+  }
+}

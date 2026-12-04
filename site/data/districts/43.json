@@ -1,0 +1,142 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 43,
+  "legislators": [
+    {
+      "id": "leg-26712",
+      "name": "Jamie Pedersen",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2022
+    },
+    {
+      "id": "leg-30402",
+      "name": "Nicole Macri",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-1418",
+      "name": "Shaun Scott",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 533195,
+  "top_donors": [
+    {
+      "donor_id": "org-01829",
+      "name": "SEIU Healthcare 1199 NW",
+      "type": "Labor",
+      "amount": 6800,
+      "funded": [
+        "leg-1418",
+        "leg-26712",
+        "leg-30402"
+      ]
+    },
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 5600,
+      "funded": [
+        "leg-1418",
+        "leg-26712",
+        "leg-30402"
+      ]
+    },
+    {
+      "donor_id": "org-00558",
+      "name": "Davita",
+      "type": "Business",
+      "amount": 4400,
+      "funded": [
+        "leg-26712",
+        "leg-30402"
+      ]
+    },
+    {
+      "donor_id": "org-00401",
+      "name": "Centene Management Company LLC",
+      "type": "Business",
+      "amount": 4400,
+      "funded": [
+        "leg-26712",
+        "leg-30402"
+      ]
+    },
+    {
+      "donor_id": "org-00104",
+      "name": "Amazon.com Services LLC",
+      "type": "Business",
+      "amount": 4400,
+      "funded": [
+        "leg-26712",
+        "leg-30402"
+      ]
+    },
+    {
+      "donor_id": "org-01668",
+      "name": "Puget Sound Energy",
+      "type": "Business",
+      "amount": 4400,
+      "funded": [
+        "leg-26712",
+        "leg-30402"
+      ]
+    },
+    {
+      "donor_id": "org-02118",
+      "name": "UnitedHealth Group Inc",
+      "type": "Business",
+      "amount": 4400,
+      "funded": [
+        "leg-26712",
+        "leg-30402"
+      ]
+    },
+    {
+      "donor_id": "org-01678",
+      "name": "Puyallup Tribe of Indians",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-26712",
+        "leg-30402"
+      ]
+    },
+    {
+      "donor_id": "org-01240",
+      "name": "Muckleshoot Indian Tribe",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-26712",
+        "leg-30402"
+      ]
+    },
+    {
+      "donor_id": "org-01219",
+      "name": "Microsoft",
+      "type": "Business",
+      "amount": 4200,
+      "funded": [
+        "leg-26712",
+        "leg-30402"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 179634,
+    "Business": 64865,
+    "PACs": 142221,
+    "Labor": 4100,
+    "Party/caucus": 800,
+    "Other": 137475,
+    "Candidate's own money": 4100
+  }
+}

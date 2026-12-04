@@ -1,0 +1,132 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 18,
+  "legislators": [
+    {
+      "id": "leg-1518",
+      "name": "Adrian Cortes",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-7195",
+      "name": "Stephanie McClintock",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-1748",
+      "name": "John Ley",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 734927,
+  "top_donors": [
+    {
+      "donor_id": "org-02717",
+      "name": "Washington Senate Democratic Campaign (WSDC)",
+      "type": "Party/caucus",
+      "amount": 124641,
+      "funded": [
+        "leg-1518"
+      ]
+    },
+    {
+      "donor_id": "org-02758",
+      "name": "Washington State Democrats",
+      "type": "Party/caucus",
+      "amount": 123698,
+      "funded": [
+        "leg-1518"
+      ]
+    },
+    {
+      "donor_id": "org-00810",
+      "name": "House Republican Organizational Committee",
+      "type": "Party/caucus",
+      "amount": 65000,
+      "funded": [
+        "leg-7195"
+      ]
+    },
+    {
+      "donor_id": "org-00807",
+      "name": "House Democratic Campaign Committee",
+      "type": "Party/caucus",
+      "amount": 33000,
+      "funded": [
+        "leg-1518"
+      ]
+    },
+    {
+      "donor_id": "org-00815",
+      "name": "Hroc",
+      "type": "Party/caucus",
+      "amount": 5000,
+      "funded": [
+        "leg-1748"
+      ]
+    },
+    {
+      "donor_id": "org-00285",
+      "name": "Bnsf Railway Company",
+      "type": "Business",
+      "amount": 3600,
+      "funded": [
+        "leg-1518",
+        "leg-7195"
+      ]
+    },
+    {
+      "donor_id": "org-02597",
+      "name": "Washington Food Industry Association Pac",
+      "type": "PACs",
+      "amount": 3000,
+      "funded": [
+        "leg-1518",
+        "leg-7195"
+      ]
+    },
+    {
+      "donor_id": "org-01027",
+      "name": "Kennedy Fund",
+      "type": "PACs",
+      "amount": 2400,
+      "funded": [
+        "leg-1518"
+      ]
+    },
+    {
+      "donor_id": "org-01153",
+      "name": "Marathon Petroleum Corporation",
+      "type": "Business",
+      "amount": 2400,
+      "funded": [
+        "leg-7195"
+      ]
+    },
+    {
+      "donor_id": "org-00566",
+      "name": "Delta Dental Of Washington",
+      "type": "Business",
+      "amount": 2400,
+      "funded": [
+        "leg-7195"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 132739,
+    "Business": 83092,
+    "PACs": 92063,
+    "Labor": 11938,
+    "Party/caucus": 351157,
+    "Other": 56589,
+    "Candidate's own money": 7350
+  }
+}

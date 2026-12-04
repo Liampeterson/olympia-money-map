@@ -1,0 +1,144 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 33,
+  "legislators": [
+    {
+      "id": "leg-512",
+      "name": "Senator Karen Keiser",
+      "party": "D",
+      "chamber": "Senate",
+      "cycle": 2022
+    },
+    {
+      "id": "leg-523",
+      "name": "Tina L. Orwall",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-520",
+      "name": "Mia Su-Ling Gregerson",
+      "party": "D",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 407082,
+  "top_donors": [
+    {
+      "donor_id": "org-01678",
+      "name": "Puyallup Tribe of Indians",
+      "type": "PACs",
+      "amount": 6800,
+      "funded": [
+        "leg-512",
+        "leg-520",
+        "leg-523"
+      ]
+    },
+    {
+      "donor_id": "org-01000",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 6300,
+      "funded": [
+        "leg-512",
+        "leg-520",
+        "leg-523"
+      ]
+    },
+    {
+      "donor_id": "org-00076",
+      "name": "Alaska Airlines",
+      "type": "Business",
+      "amount": 5800,
+      "funded": [
+        "leg-512",
+        "leg-520",
+        "leg-523"
+      ]
+    },
+    {
+      "donor_id": "org-02118",
+      "name": "UnitedHealth Group Inc",
+      "type": "Business",
+      "amount": 5400,
+      "funded": [
+        "leg-512",
+        "leg-520",
+        "leg-523"
+      ]
+    },
+    {
+      "donor_id": "org-02847",
+      "name": "WA State Auto Dealers PAC",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-512",
+        "leg-523"
+      ]
+    },
+    {
+      "donor_id": "org-01700",
+      "name": "Regence",
+      "type": "Business",
+      "amount": 4400,
+      "funded": [
+        "leg-512",
+        "leg-520"
+      ]
+    },
+    {
+      "donor_id": "org-01240",
+      "name": "Muckleshoot Indian Tribe",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-512",
+        "leg-523"
+      ]
+    },
+    {
+      "donor_id": "org-00564",
+      "name": "Delta Dental",
+      "type": "Business",
+      "amount": 4400,
+      "funded": [
+        "leg-512",
+        "leg-520"
+      ]
+    },
+    {
+      "donor_id": "org-00529",
+      "name": "Credit Union Legislative Action Fund",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-512",
+        "leg-523"
+      ]
+    },
+    {
+      "donor_id": "org-00150",
+      "name": "Anheuser Busch",
+      "type": "Business",
+      "amount": 4400,
+      "funded": [
+        "leg-512",
+        "leg-523"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 27545,
+    "Business": 63600,
+    "PACs": 140029,
+    "Labor": 10850,
+    "Party/caucus": 1298,
+    "Other": 146610,
+    "Candidate's own money": 17150
+  }
+}

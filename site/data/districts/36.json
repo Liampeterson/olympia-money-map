@@ -1,76 +1,145 @@
 {
   "snapshot": "2025–26 Legislature",
-  "pulled": "SAMPLE DATA",
+  "pulled": "2026-11-27",
   "district": 36,
   "legislators": [
     {
-      "id": "leg-1004",
-      "name": "Sample Senator D",
-      "party": "R",
+      "id": "leg-449",
+      "name": "Noel Frame",
+      "party": "D",
       "chamber": "Senate",
-      "cycle": 2024
+      "cycle": 2022
     },
     {
-      "id": "leg-1005",
-      "name": "Sample Representative E",
+      "id": "leg-32436",
+      "name": "Julia Reed",
       "party": "D",
       "chamber": "House",
       "cycle": 2024
     },
     {
-      "id": "leg-1006",
-      "name": "Sample Representative F",
-      "party": "R",
+      "id": "leg-30399",
+      "name": "Liz Berry",
+      "party": "D",
       "chamber": "House",
       "cycle": 2024
     }
   ],
-  "total_raised": 75900,
+  "total_raised": 430536,
   "top_donors": [
     {
-      "donor_id": "org-0003",
-      "name": "Sample Caucus Committee",
-      "type": "Party/caucus",
-      "amount": 4000,
+      "donor_id": "org-01240",
+      "name": "Muckleshoot Indian Tribe",
+      "type": "PACs",
+      "amount": 6800,
       "funded": [
-        "leg-1005"
+        "leg-30399",
+        "leg-32436",
+        "leg-449"
       ]
     },
     {
-      "donor_id": "org-0002",
-      "name": "Sample Business Association",
+      "donor_id": "org-01671",
+      "name": "Puget Sound Pilots PAC",
+      "type": "PACs",
+      "amount": 6300,
+      "funded": [
+        "leg-30399",
+        "leg-32436",
+        "leg-449"
+      ]
+    },
+    {
+      "donor_id": "org-01829",
+      "name": "SEIU Healthcare 1199 NW",
+      "type": "Labor",
+      "amount": 5600,
+      "funded": [
+        "leg-30399",
+        "leg-32436",
+        "leg-449"
+      ]
+    },
+    {
+      "donor_id": "org-01823",
+      "name": "SEIU 775 Quality Care Committee",
+      "type": "PACs",
+      "amount": 5600,
+      "funded": [
+        "leg-30399",
+        "leg-32436",
+        "leg-449"
+      ]
+    },
+    {
+      "donor_id": "org-01668",
+      "name": "Puget Sound Energy",
       "type": "Business",
-      "amount": 3600,
+      "amount": 5200,
       "funded": [
-        "leg-1004",
-        "leg-1006"
+        "leg-30399",
+        "leg-32436",
+        "leg-449"
       ]
     },
     {
-      "donor_id": "org-0004",
-      "name": "Sample Industry PAC",
+      "donor_id": "org-00529",
+      "name": "Credit Union Legislative Action Fund",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-32436",
+        "leg-449"
+      ]
+    },
+    {
+      "donor_id": "org-02574",
+      "name": "Washington Education Association PAC",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-32436",
+        "leg-449"
+      ]
+    },
+    {
+      "donor_id": "org-01678",
+      "name": "Puyallup Tribe of Indians",
       "type": "PACs",
       "amount": 3600,
       "funded": [
-        "leg-1004",
-        "leg-1006"
+        "leg-30399",
+        "leg-32436"
       ]
     },
     {
-      "donor_id": "org-0001",
-      "name": "Sample Labor Council",
-      "type": "Labor",
-      "amount": 1200,
+      "donor_id": "org-02136",
+      "name": "Usaa",
+      "type": "Business",
+      "amount": 3400,
       "funded": [
-        "leg-1005"
+        "leg-30399",
+        "leg-449"
+      ]
+    },
+    {
+      "donor_id": "org-00578",
+      "name": "DoorDash Inc",
+      "type": "Business",
+      "amount": 3000,
+      "funded": [
+        "leg-30399",
+        "leg-32436"
       ]
     }
   ],
   "by_type": {
-    "Business": 3600,
-    "Labor": 1200,
-    "Party/caucus": 4000,
-    "PACs": 3600,
-    "Individuals": 63500
+    "Individuals": 119069,
+    "Business": 101428,
+    "PACs": 116028,
+    "Labor": 12250,
+    "Party/caucus": 0,
+    "Other": 72857,
+    "Candidate's own money": 8904
   }
 }

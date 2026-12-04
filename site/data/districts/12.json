@@ -1,0 +1,141 @@
+{
+  "snapshot": "2025–26 Legislature",
+  "pulled": "2026-11-27",
+  "district": 12,
+  "legislators": [
+    {
+      "id": "leg-45524",
+      "name": "Keith W. Goehner",
+      "party": "R",
+      "chamber": "Senate",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-900",
+      "name": "Brian Burnett",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    },
+    {
+      "id": "leg-30580",
+      "name": "Mike Steele",
+      "party": "R",
+      "chamber": "House",
+      "cycle": 2024
+    }
+  ],
+  "total_raised": 451784,
+  "top_donors": [
+    {
+      "donor_id": "org-00810",
+      "name": "House Republican Organizational Committee",
+      "type": "Party/caucus",
+      "amount": 20083,
+      "funded": [
+        "leg-900"
+      ]
+    },
+    {
+      "donor_id": "org-01838",
+      "name": "Senate Republican Campaign Committee",
+      "type": "Party/caucus",
+      "amount": 20000,
+      "funded": [
+        "leg-45524"
+      ]
+    },
+    {
+      "donor_id": "org-00242",
+      "name": "Avista Corp",
+      "type": "Business",
+      "amount": 6000,
+      "funded": [
+        "leg-30580",
+        "leg-45524",
+        "leg-900"
+      ]
+    },
+    {
+      "donor_id": "org-00799",
+      "name": "Hospitals For A Healthy Future Pac",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30580",
+        "leg-45524"
+      ]
+    },
+    {
+      "donor_id": "org-02468",
+      "name": "Washbankpac State",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30580",
+        "leg-45524"
+      ]
+    },
+    {
+      "donor_id": "org-02486",
+      "name": "Washington Affordable Housing Council",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-45524",
+        "leg-900"
+      ]
+    },
+    {
+      "donor_id": "org-01778",
+      "name": "Sabey Corporation",
+      "type": "Business",
+      "amount": 4000,
+      "funded": [
+        "leg-30580",
+        "leg-45524",
+        "leg-900"
+      ]
+    },
+    {
+      "donor_id": "org-00090",
+      "name": "Altria Client Services Llc",
+      "type": "Business",
+      "amount": 3900,
+      "funded": [
+        "leg-30580",
+        "leg-45524",
+        "leg-900"
+      ]
+    },
+    {
+      "donor_id": "org-00578",
+      "name": "DoorDash Inc",
+      "type": "Business",
+      "amount": 3600,
+      "funded": [
+        "leg-30580",
+        "leg-45524"
+      ]
+    },
+    {
+      "donor_id": "org-02759",
+      "name": "Washington State Dental Pac",
+      "type": "PACs",
+      "amount": 3600,
+      "funded": [
+        "leg-45524",
+        "leg-900"
+      ]
+    }
+  ],
+  "by_type": {
+    "Individuals": 72275,
+    "Business": 124174,
+    "PACs": 177150,
+    "Labor": 2900,
+    "Party/caucus": 41287,
+    "Other": 33381,
+    "Candidate's own money": 616
+  }
+}
