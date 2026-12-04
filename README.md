@@ -17,6 +17,7 @@ It does not reflect the November 2026 election.
 | [`docs/data_contract.md`](docs/data_contract.md) | The data files the pipeline produces and the pages read |
 | [`docs/WORKFLOW.md`](docs/WORKFLOW.md) | How we use branches and pull requests, step by step |
 | [`docs/decisions.md`](docs/decisions.md) | Every decision we've made, with its date |
+| [`docs/map.md`](docs/map.md) | How the district map works and how to customize it |
 | [Issues](../../issues) and [Projects board](../../projects) | Each task, assigned and tied to a milestone |
 
 ## How the project works
@@ -98,6 +99,7 @@ name reaches `site/data/`.
 
 - Washington Public Disclosure Commission, "Contributions to Candidates and Political Committees" (data.wa.gov)
 - Washington State Legislative Web Services (wslwebservices.leg.wa.gov)
-- Washington legislative district boundaries (source to be recorded in `docs/decisions.md`)
+- Washington legislative district boundaries: WSDOT "Legislative Districts (2024)" (Remedial Map 3B)
+- Basemaps, 3D terrain and address search: Esri (ArcGIS Maps SDK for JavaScript)
 
 Built with help from Claude Code for coding and data cleaning. The team wrote all text and designed all visuals.
