@@ -25,27 +25,78 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
+
 function renderChrome(activePage) {
   const nav = el("nav", { "aria-label": "Main" },
     NAV.map((item) =>
-      el("a", { href: item.href, "aria-current": item.page === activePage ? "page" : null }, item.label)
+      el("a", {
+        href: item.href,
+        "aria-current": item.page === activePage ? "page" : null
+      }, item.label)
     )
   );
+
+  const brand = el("a", {
+    href: "index.html",
+    class: "site-brand"
+  },
+    el("div", { class: "brand-icon", "aria-hidden": "true" }, "OM"),
+    el("div", { class: "brand-text" },
+      el("span", { class: "site-title" }, "Olympia Money Map"),
+      el("span", { class: "brand-subtitle" }, "Washington Campaign Finance")
+    )
+  );
+
   const header = el("header", { class: "site-header" },
-    el("a", { href: "index.html", class: "site-title" }, "Olympia Money Map"),
-    nav
-  );
-  const banner = el("p", { class: "banner", role: "note" }, SNAPSHOT_NOTE);
-  const footer = el("footer", { class: "site-footer" },
-    el("p", {},
-      "Campaign contributions from the Washington Public Disclosure Commission. Legislators from the Washington State Legislature. ",
-      el("span", { id: "pulled-date" })
+    el("div", { class: "header-container" },
+      brand,
+      nav
     )
   );
+
+  const banner = el("div", { class: "banner", role: "note" },
+    el("div", { class: "banner-container" },
+      el("span", { class: "snapshot-label" }, "Data Snapshot"),
+      el("span", {}, SNAPSHOT_NOTE)
+    )
+  );
+
+  const footer = el("footer", { class: "site-footer" },
+    el("div", { class: "footer-container" },
+      el("div", { class: "footer-brand" },
+        el("h3", {}, "Olympia Money Map"),
+        el("p", {}, "Exploring campaign finance in Washington State.")
+      ),
+
+      el("div", { class: "footer-links" },
+        el("h3", {}, "Explore"),
+        NAV.map((item) =>
+          el("a", { href: item.href }, item.label)
+        )
+      ),
+
+      el("div", { class: "footer-sources" },
+        el("h3", {}, "Data Sources"),
+        el("a", { href: "https://www.pdc.wa.gov/" },
+          "Public Disclosure Commission"
+        ),
+        el("a", { href: "https://leg.wa.gov/" },
+          "Washington State Legislature"
+        ),
+        el("span", { id: "pulled-date" })
+      )
+    ),
+
+    el("div", { class: "footer-bottom" },
+      "Olympia Money Map · 2026"
+    )
+  );
+
   document.body.prepend(banner);
   document.body.prepend(header);
   document.body.append(footer);
 }
+
 
 async function loadJSON(path) {
   const response = await fetch(path);
