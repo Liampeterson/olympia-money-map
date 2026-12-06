@@ -1,169 +1,168 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-11-27",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
   "id": "leg-32641",
   "name": "Emily Alvarado",
   "party": "D",
-  "chamber": "House",
+  "chamber": "Senate",
   "district": 34,
-  "cycle": 2024,
+  "cycle": 2025,
   "appointed": false,
-  "total_raised": 64562,
-  "self_funding": 1000,
+  "total_raised": 54289,
+  "self_funding": 0,
   "top_donors": [
     {
-      "donor_id": "org-02286",
-      "name": "WA Education Assn PAC / WEA PAC",
-      "type": "Other",
-      "amount": 2400
-    },
-    {
-      "donor_id": "org-02303",
-      "name": "WA Federation of State Employees SSF (WFSE)",
-      "type": "Other",
-      "amount": 2400
-    },
-    {
-      "donor_id": "org-00529",
-      "name": "Credit Union Legislative Action Fund",
-      "type": "PACs",
-      "amount": 2400
-    },
-    {
-      "donor_id": "org-01823",
+      "donor_id": "org-01846",
       "name": "SEIU 775 Quality Care Committee",
       "type": "PACs",
       "amount": 2400
     },
     {
-      "donor_id": "org-01678",
-      "name": "Puyallup Tribe of Indians",
+      "donor_id": "org-01024",
+      "name": "Kennedy Fund",
       "type": "PACs",
       "amount": 2400
     },
     {
-      "donor_id": "org-01668",
-      "name": "Puget Sound Energy",
+      "donor_id": "org-01852",
+      "name": "SEIU Healthcare 1199NW",
+      "type": "Labor",
+      "amount": 2400
+    },
+    {
+      "donor_id": "org-02412",
+      "name": "WA Machinists Council MNPL Fund / Aerospace Machinists Union District #751",
+      "type": "Other",
+      "amount": 2400
+    },
+    {
+      "donor_id": "org-02899",
+      "name": "WA State Council of Firefighters Support Team / FASTPAC",
+      "type": "Other",
+      "amount": 2400
+    },
+    {
+      "donor_id": "org-00165",
+      "name": "Ash Grove Cement Company",
       "type": "Business",
       "amount": 2400
     },
     {
-      "donor_id": "org-01000",
-      "name": "Justice for All PAC",
+      "donor_id": "org-02414",
+      "name": "WA Medical PAC",
       "type": "PACs",
       "amount": 2400
     },
     {
-      "donor_id": "org-01240",
-      "name": "Muckleshoot Indian Tribe",
+      "donor_id": "org-01405",
+      "name": "NW Regional Council of SMART SSF",
       "type": "PACs",
       "amount": 2400
     },
     {
-      "donor_id": "org-02174",
-      "name": "WA Affordable Housing Council",
-      "type": "Other",
-      "amount": 1200
+      "donor_id": "org-03056",
+      "name": "Western States Regional Council of Carpenters Legislative Improvement Committee United Brotherhood of Carpenters and Joiners of America",
+      "type": "PACs",
+      "amount": 2200
     },
     {
-      "donor_id": "org-01829",
-      "name": "SEIU Healthcare 1199 NW",
+      "donor_id": "org-02020",
+      "name": "Teamsters Local Union No 117",
       "type": "Labor",
-      "amount": 1200
+      "amount": 1250
     }
   ],
   "by_type": {
-    "Individuals": 20034,
-    "Business": 0,
-    "PACs": 15533,
+    "Individuals": 10938,
+    "Business": -1200,
+    "PACs": 18551,
     "Labor": 0,
-    "Party/caucus": 0,
-    "Other": 27994,
-    "Candidate's own money": 1000
+    "Party/caucus": 250,
+    "Other": 25750
   },
   "individuals": {
-    "count": 76,
-    "total": 20034
+    "count": 48,
+    "total": 10938
   },
   "connected": [
     {
-      "id": "leg-32291",
-      "name": "Joe Timmons",
+      "id": "leg-22",
+      "name": "Laurie Jinkins",
       "party": "D",
-      "score": 26,
-      "shared_donors": 26,
+      "score": 18,
+      "shared_donors": 18,
+      "cross_party": false
+    },
+    {
+      "id": "leg-35614",
+      "name": "Osman Salahuddin",
+      "party": "D",
+      "score": 18,
+      "shared_donors": 18,
+      "cross_party": false
+    },
+    {
+      "id": "leg-542",
+      "name": "Rebecca J. Saldana",
+      "party": "D",
+      "score": 17,
+      "shared_donors": 17,
+      "cross_party": false
+    },
+    {
+      "id": "leg-26669",
+      "name": "Marko Liias",
+      "party": "D",
+      "score": 16,
+      "shared_donors": 16,
       "cross_party": false
     },
     {
       "id": "leg-32715",
       "name": "Chipalo Street",
       "party": "D",
-      "score": 25,
-      "shared_donors": 25,
-      "cross_party": false
-    },
-    {
-      "id": "leg-22",
-      "name": "Laurie Jinkins",
-      "party": "D",
-      "score": 25,
-      "shared_donors": 25,
+      "score": 15,
+      "shared_donors": 15,
       "cross_party": false
     },
     {
       "id": "leg-636",
       "name": "Kristine M. Reeves",
       "party": "D",
-      "score": 24,
-      "shared_donors": 24,
+      "score": 15,
+      "shared_donors": 15,
       "cross_party": false
     },
     {
-      "id": "leg-30397",
-      "name": "Jake Fey",
+      "id": "leg-449",
+      "name": "Noel Frame",
       "party": "D",
-      "score": 22,
-      "shared_donors": 22,
-      "cross_party": false
-    },
-    {
-      "id": "leg-30399",
-      "name": "Liz Berry",
-      "party": "D",
-      "score": 22,
-      "shared_donors": 22,
-      "cross_party": false
-    },
-    {
-      "id": "leg-30402",
-      "name": "Nicole Macri",
-      "party": "D",
-      "score": 22,
-      "shared_donors": 22,
+      "score": 15,
+      "shared_donors": 15,
       "cross_party": false
     },
     {
       "id": "leg-11450",
       "name": "T'wina Nobles",
       "party": "D",
-      "score": 22,
-      "shared_donors": 22,
+      "score": 15,
+      "shared_donors": 15,
       "cross_party": false
     },
     {
-      "id": "leg-48810",
-      "name": "Alicia Rule",
+      "id": "leg-30311",
+      "name": "Vandana Slatter",
       "party": "D",
-      "score": 21,
-      "shared_donors": 21,
+      "score": 15,
+      "shared_donors": 15,
       "cross_party": false
     },
     {
-      "id": "leg-569",
-      "name": "Larry Springer",
+      "id": "leg-25964",
+      "name": "Yasmin Trudeau",
       "party": "D",
-      "score": 21,
-      "shared_donors": 21,
+      "score": 15,
+      "shared_donors": 15,
       "cross_party": false
     }
   ],

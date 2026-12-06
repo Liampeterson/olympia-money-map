@@ -1,169 +1,169 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-11-27",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
   "id": "leg-1305",
   "name": "Victoria Hunt",
   "party": "D",
-  "chamber": "House",
+  "chamber": "Senate",
   "district": 5,
-  "cycle": 2024,
+  "cycle": 2025,
   "appointed": false,
-  "total_raised": 174040,
-  "self_funding": 2129,
+  "total_raised": 488716,
+  "self_funding": 1402,
   "top_donors": [
     {
-      "donor_id": "org-00807",
-      "name": "House Democratic Campaign Committee",
+      "donor_id": "org-02488",
+      "name": "WA Senate Democratic Campaign",
       "type": "Party/caucus",
-      "amount": 27500
+      "amount": 89379
     },
     {
-      "donor_id": "org-01823",
-      "name": "SEIU 775 Quality Care Committee",
+      "donor_id": "org-02904",
+      "name": "WA State Democrats",
+      "type": "Party/caucus",
+      "amount": 62227
+    },
+    {
+      "donor_id": "org-00009",
+      "name": "1910 Pac",
       "type": "PACs",
       "amount": 2400
     },
     {
-      "donor_id": "org-01000",
+      "donor_id": "org-01971",
+      "name": "Stewardship PAC",
+      "type": "PACs",
+      "amount": 2400
+    },
+    {
+      "donor_id": "org-00997",
       "name": "Justice for All PAC",
       "type": "PACs",
       "amount": 2400
     },
     {
-      "donor_id": "org-01748",
-      "name": "Retired Public Employees Council PAC",
+      "donor_id": "org-01024",
+      "name": "Kennedy Fund",
       "type": "PACs",
       "amount": 2400
-    },
-    {
-      "donor_id": "org-01829",
-      "name": "SEIU Healthcare 1199 NW",
-      "type": "Labor",
-      "amount": 2400
-    },
-    {
-      "donor_id": "org-01837",
-      "name": "SEIU Local 925 Public Service PAC",
-      "type": "PACs",
-      "amount": 2400
-    },
-    {
-      "donor_id": "org-01435",
-      "name": "PAC 48 of Washington",
-      "type": "PACs",
-      "amount": 2400
-    },
-    {
-      "donor_id": "org-00453",
-      "name": "Climate Solutions Action Fund",
-      "type": "PACs",
-      "amount": 2199
     },
     {
       "donor_id": "org-01405",
       "name": "NW Regional Council of SMART SSF",
       "type": "PACs",
-      "amount": 2000
+      "amount": 2400
     },
     {
-      "donor_id": "org-01901",
-      "name": "Snoqualmie Tribe",
+      "donor_id": "org-01544",
+      "name": "Physician Anesthesia PAC",
       "type": "PACs",
-      "amount": 1400
+      "amount": 2400
+    },
+    {
+      "donor_id": "org-01692",
+      "name": "Puget Sound Pilots PAC",
+      "type": "PACs",
+      "amount": 2400
+    },
+    {
+      "donor_id": "org-01771",
+      "name": "Retired Public Employees Council PAC",
+      "type": "PACs",
+      "amount": 2400
     }
   ],
   "by_type": {
-    "Individuals": 66241,
-    "Business": 15279,
-    "PACs": 39499,
-    "Labor": 400,
-    "Party/caucus": 29103,
-    "Other": 21389,
-    "Candidate's own money": 2129
+    "Individuals": 143777,
+    "Business": 22079,
+    "PACs": 104843,
+    "Labor": 7800,
+    "Party/caucus": 150777,
+    "Other": 58037,
+    "Candidate's own money": 1402
   },
   "individuals": {
-    "count": 179,
-    "total": 66241
+    "count": 347,
+    "total": 143777
   },
   "connected": [
     {
-      "id": "leg-30386",
-      "name": "April Berg",
+      "id": "leg-30311",
+      "name": "Vandana Slatter",
       "party": "D",
-      "score": 30,
-      "shared_donors": 30,
+      "score": 58,
+      "shared_donors": 58,
+      "cross_party": false
+    },
+    {
+      "id": "leg-2688",
+      "name": "Deb Krishnadasan",
+      "party": "D",
+      "score": 38,
+      "shared_donors": 38,
+      "cross_party": false
+    },
+    {
+      "id": "leg-1380",
+      "name": "Janice Zahn",
+      "party": "D",
+      "score": 36,
+      "shared_donors": 36,
       "cross_party": false
     },
     {
       "id": "leg-29831",
       "name": "Dan Bronoske",
       "party": "D",
-      "score": 25,
-      "shared_donors": 25,
+      "score": 29,
+      "shared_donors": 29,
       "cross_party": false
     },
     {
-      "id": "leg-25401",
-      "name": "David Hackney",
+      "id": "leg-523",
+      "name": "Tina L. Orwall",
       "party": "D",
-      "score": 24,
-      "shared_donors": 24,
+      "score": 29,
+      "shared_donors": 29,
       "cross_party": false
     },
     {
-      "id": "leg-30311",
-      "name": "Vandana Slatter",
+      "id": "leg-30386",
+      "name": "April Berg",
       "party": "D",
-      "score": 24,
-      "shared_donors": 24,
+      "score": 28,
+      "shared_donors": 28,
       "cross_party": false
     },
     {
-      "id": "leg-30263",
-      "name": "Bill Ramos",
+      "id": "leg-508",
+      "name": "Claire Wilson",
       "party": "D",
-      "score": 23,
-      "shared_donors": 23,
-      "cross_party": false
-    },
-    {
-      "id": "leg-32620",
-      "name": "Chris Stearns",
-      "party": "D",
-      "score": 22,
-      "shared_donors": 22,
-      "cross_party": false
-    },
-    {
-      "id": "leg-1026",
-      "name": "Emily Randall",
-      "party": "D",
-      "score": 22,
-      "shared_donors": 22,
+      "score": 28,
+      "shared_donors": 28,
       "cross_party": false
     },
     {
       "id": "leg-30709",
       "name": "Mary Fosse",
       "party": "D",
-      "score": 21,
-      "shared_donors": 21,
+      "score": 25,
+      "shared_donors": 25,
       "cross_party": false
     },
     {
-      "id": "leg-25512",
-      "name": "Patricia Kuderer",
+      "id": "leg-452",
+      "name": "Monica Jurado Stonier",
       "party": "D",
-      "score": 21,
-      "shared_donors": 21,
+      "score": 25,
+      "shared_donors": 25,
       "cross_party": false
     },
     {
       "id": "leg-32291",
       "name": "Joe Timmons",
       "party": "D",
-      "score": 20,
-      "shared_donors": 20,
+      "score": 24,
+      "shared_donors": 24,
       "cross_party": false
     }
   ],
