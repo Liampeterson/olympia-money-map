@@ -512,3 +512,320 @@ td.rank { color: var(--muted); width: 2.5rem; }
     grid-column: auto;
   }
 }
+
+.legislator-page {
+  max-width: 1280px;
+}
+
+/* Profile hero */
+
+.profile-hero {
+  background: linear-gradient(
+    135deg,
+    #182f28,
+    #2f5d46
+  );
+  color: white;
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: 16px;
+}
+
+.profile-hero h1 {
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  margin-bottom: 1.25rem;
+}
+
+.profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  color: #dce8df;
+}
+
+.profile-meta .party {
+  padding: 0.35rem 0.8rem;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: white;
+}
+
+.profile-cycle {
+  margin: 1rem 0 0;
+  color: var(--evergreen-light);
+  font-size: 0.95rem;
+}
+
+/* Summary statistics */
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.profile-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+
+.profile-stat span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.profile-stat strong {
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  color: var(--evergreen);
+  overflow-wrap: anywhere;
+}
+
+/* Dashboard panels */
+
+.profile-panel {
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+
+.profile-panel h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  margin-bottom: 1.5rem;
+}
+
+.panel-note {
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Funding donut chart */
+
+.funding-chart {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.funding-donut {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-center {
+  width: 72%;
+  height: 72%;
+  background: var(--surface);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-center strong {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--ink);
+}
+
+.donut-center span {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Chart legend */
+
+.funding-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.funding-legend li {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.funding-legend li:last-child {
+  border-bottom: none;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.legend-name {
+  font-size: 0.95rem;
+}
+
+.legend-value {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  font-weight: 600;
+}
+
+.legend-value small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Donor table */
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.profile-panel table {
+  max-width: none;
+}
+
+.profile-panel th {
+  padding: 0.85rem;
+  background: var(--note);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.profile-panel td {
+  padding: 1rem 0.85rem;
+}
+
+.profile-panel tbody tr:hover {
+  background: var(--paper);
+}
+
+.profile-panel td.amount {
+  color: var(--evergreen);
+  font-weight: 600;
+}
+
+/* Connected legislators */
+
+.connection-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.connection-item {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.connection-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.connection-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.connection-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.connection-person a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.connection-person a:hover {
+  text-decoration: underline;
+}
+
+.connection-person .party {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.connection-count {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.connection-track {
+  height: 8px;
+  background: var(--note);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.connection-fill {
+  height: 100%;
+  background: var(--evergreen);
+  border-radius: 10px;
+}
+
+/* Network graph */
+
+.profile-panel #personal-network {
+  max-width: none;
+  min-height: 300px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+  .profile-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-stat {
+    padding: 1.25rem;
+  }
+
+  .funding-chart {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .funding-donut {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+
+  .profile-hero {
+    padding: 2rem 1.5rem;
+  }
+
+  .profile-panel td {
+    font-size: 0.9rem;
+  }
+}
