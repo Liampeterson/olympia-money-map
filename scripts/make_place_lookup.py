@@ -89,35 +89,38 @@ def locate(points, geoms, labels):
     return found
 
 
-def main():
-    # ---- Blocks with residents ----
-    blocks = read_dbf(fetch("blocks"), "tl_2020_53_tabblock20.dbf")
-    fields = [f[0] for f in blocks.fields[1:]]
+def load_blocks():
+    """Every 2020 block with residents: its id, county, population and internal point."""
+    reader = read_dbf(fetch("blocks"), "tl_2020_53_tabblock20.dbf")
+    fields = [f[0] for f in reader.fields[1:]]
     col = {name: fields.index(name) for name in ("GEOID20", "COUNTYFP20", "POP20", "INTPTLAT20", "INTPTLON20")}
-    ids, county_of, pop, lng, lat = [], [], [], [], []
-    for rec in blocks.iterRecords():
+    blocks = {"id": [], "county": [], "pop": [], "lng": [], "lat": []}
+    for rec in reader.iterRecords():
         if rec[col["POP20"]] <= 0:
             continue
-        ids.append(rec[col["GEOID20"]])
-        county_of.append(rec[col["COUNTYFP20"]])
-        pop.append(rec[col["POP20"]])
-        lat.append(float(rec[col["INTPTLAT20"]]))
-        lng.append(float(rec[col["INTPTLON20"]]))
-    assert sum(pop) == WASHINGTON_2020, f"Block populations add up to {sum(pop):,}, not {WASHINGTON_2020:,}"
-    points = shapely.points(lng, lat)
-    print(f"{len(ids):,} blocks with residents, {sum(pop):,} people")
+        blocks["id"].append(rec[col["GEOID20"]])
+        blocks["county"].append(rec[col["COUNTYFP20"]])
+        blocks["pop"].append(rec[col["POP20"]])
+        blocks["lat"].append(float(rec[col["INTPTLAT20"]]))
+        blocks["lng"].append(float(rec[col["INTPTLON20"]]))
+    total = sum(blocks["pop"])
+    assert total == WASHINGTON_2020, f"Block populations add up to {total:,}, not {WASHINGTON_2020:,}"
+    print(f"{len(blocks['id']):,} blocks with residents, {total:,} people")
+    return blocks
 
-    # ---- District of each block ----
+
+def assign_districts(points, pop):
+    """The legislative district of each block, checked against equal district populations."""
     raw = json.loads(DISTRICTS.read_text(encoding="utf-8"))
-    d_geoms = [shapely.make_valid(shape(f["geometry"])) for f in raw["features"]]
-    d_nums = [int(f["properties"]["NDISTRICT"]) for f in raw["features"]]
-    district = locate(points, d_geoms, d_nums)
+    geoms = [shapely.make_valid(shape(f["geometry"])) for f in raw["features"]]
+    numbers = [int(f["properties"]["NDISTRICT"]) for f in raw["features"]]
+    district = locate(points, geoms, numbers)
     missing = [i for i, d in enumerate(district) if d is None]
     if missing:
         # A block whose internal point sits a hair outside the boundary (e.g. on a shoreline): use the nearest district
-        tree = shapely.STRtree(d_geoms)
+        tree = shapely.STRtree(geoms)
         for i in missing:
-            district[i] = d_nums[tree.nearest(points[i])]
+            district[i] = numbers[tree.nearest(points[i])]
     print(f"{len(missing)} blocks placed in the nearest district (internal point just outside a boundary)")
 
     totals = defaultdict(int)
@@ -127,77 +130,100 @@ def main():
     print(f"District populations {min(totals.values()):,}–{max(totals.values()):,} (ideal {IDEAL_DISTRICT:,.0f}, worst {worst:.2%} off)")
     # Districts must be within a few percent of equal; a bigger gap means blocks landed in the wrong district
     assert len(totals) == 49 and worst < 0.05, "District populations are too uneven: check the district boundaries"
+    return district
 
-    # ---- City, town or community of each block ----
-    assign = fetch("assign")
-    rows = csv.reader(io.TextIOWrapper(assign.open("BlockAssign_ST53_WA_INCPLACE_CDP.txt"), encoding="utf-8"), delimiter="|")
-    next(rows)
-    place_fp = {block: fp for block, fp in rows if fp}
-    place_names = gazetteer(fetch("places"))
-    county_names = gazetteer(fetch("counties"))
 
-    # ---- ZIP code area of each block ----
-    zcta_archive = fetch("zctas")
-    shp = shapefile.Reader(
-        shp=io.BytesIO(zcta_archive.read("cb_2020_us_zcta520_500k.shp")),
-        dbf=io.BytesIO(zcta_archive.read("cb_2020_us_zcta520_500k.dbf")),
+def assign_zip_codes(points):
+    """The ZIP Code Tabulation Area of each block (None for the few outside every ZCTA)."""
+    archive = fetch("zctas")
+    reader = shapefile.Reader(
+        shp=io.BytesIO(archive.read("cb_2020_us_zcta520_500k.shp")),
+        dbf=io.BytesIO(archive.read("cb_2020_us_zcta520_500k.dbf")),
     )
-    zip_field = [f[0] for f in shp.fields[1:]].index("ZCTA5CE20")
-    z_geoms, z_codes = [], []
-    for sr in shp.iterShapeRecords():
-        code = sr.record[zip_field]
+    code_field = [f[0] for f in reader.fields[1:]].index("ZCTA5CE20")
+    geoms, codes = [], []
+    for item in reader.iterShapeRecords():
+        code = item.record[code_field]
         if "980" <= code[:3] <= "994":  # Washington's ZIP codes
-            z_geoms.append(shapely.make_valid(shape(sr.shape.__geo_interface__)))
-            z_codes.append(code)
-    zcta = locate(points, z_geoms, z_codes)
+            geoms.append(shapely.make_valid(shape(item.shape.__geo_interface__)))
+            codes.append(code)
+    return locate(points, geoms, codes)
 
-    # ---- Add up ----
-    groups = defaultdict(lambda: {"pop": 0, "districts": defaultdict(int), "x": 0.0, "y": 0.0, "towns": defaultdict(int), "counties": defaultdict(int)})
+
+def place_codes():
+    """Block id -> the FIPS code of the city, town or community (CDP) it is in."""
+    archive = fetch("assign")
+    rows = csv.reader(io.TextIOWrapper(archive.open("BlockAssign_ST53_WA_INCPLACE_CDP.txt"), encoding="utf-8"), delimiter="|")
+    next(rows)  # header
+    return {block: fp for block, fp in rows if fp}
+
+
+def new_group():
+    return {"pop": 0, "districts": defaultdict(int), "x": 0.0, "y": 0.0, "towns": defaultdict(int), "counties": defaultdict(int)}
+
+
+def add_up(blocks, district, zcta, place_fp, place_names):
+    """Residents per (kind, key) group: by district, by county, and a population-weighted center."""
+    groups = defaultdict(new_group)
 
     def add(key, i, town=None):
+        p = blocks["pop"][i]
         g = groups[key]
-        g["pop"] += pop[i]
-        g["districts"][district[i]] += pop[i]
-        g["x"] += lng[i] * pop[i]  # population-weighted center: where people live, not the middle of the map shape
-        g["y"] += lat[i] * pop[i]
-        g["counties"][county_of[i]] += pop[i]
+        g["pop"] += p
+        g["districts"][district[i]] += p
+        g["x"] += blocks["lng"][i] * p  # population-weighted center: where people live, not the middle of the map shape
+        g["y"] += blocks["lat"][i] * p
+        g["counties"][blocks["county"][i]] += p
         if town:
-            g["towns"][town] += pop[i]
+            g["towns"][town] += p
 
-    for i, block in enumerate(ids):
+    for i, block in enumerate(blocks["id"]):
         fp = place_fp.get(block)
-        town = place_names[f"53{fp}"]["NAME"] if fp else None
-        add(("county", county_of[i]), i)
+        town = place_kind(place_names[f"53{fp}"]["NAME"])[0] if fp else None
+        add(("county", blocks["county"][i]), i)
         if fp:
             add(("place", fp), i)
         if zcta[i]:
-            add(("zip", zcta[i]), i, place_kind(town)[0] if town else None)
+            add(("zip", zcta[i]), i, town)
+    return groups
 
-    def entry(name, kind, g):
-        districts = sorted(g["districts"].items(), key=lambda kv: -kv[1])
-        county = county_names[f"53{max(g['counties'], key=g['counties'].get)}"]["NAME"]
-        item = {
-            "name": name,
-            "kind": kind,
-            "county": county,
-            "pop": g["pop"],
-            # [district, share of residents in percent]; under 1% shows as 0 and the site says "under 1%"
-            "districts": [[d, round(100 * p / g["pop"])] for d, p in districts],
-            "at": [round(g["x"] / g["pop"], 4), round(g["y"] / g["pop"], 4)],
-        }
-        if kind == "zip":
-            item["town"] = max(g["towns"], key=g["towns"].get) if g["towns"] else None
-        return item
+
+def entry(name, kind, group, county_names):
+    """One search entry for places.json."""
+    districts = sorted(group["districts"].items(), key=lambda kv: -kv[1])
+    main_county = max(group["counties"], key=group["counties"].get)
+    item = {
+        "name": name,
+        "kind": kind,
+        "county": county_names[f"53{main_county}"]["NAME"],
+        "pop": group["pop"],
+        # [district, share of residents in percent]; under 1% shows as 0 and the site says "under 1%"
+        "districts": [[d, round(100 * p / group["pop"])] for d, p in districts],
+        "at": [round(group["x"] / group["pop"], 4), round(group["y"] / group["pop"], 4)],
+    }
+    if kind == "zip":
+        item["town"] = max(group["towns"], key=group["towns"].get) if group["towns"] else None
+    return item
+
+
+def main():
+    blocks = load_blocks()
+    points = shapely.points(blocks["lng"], blocks["lat"])
+    district = assign_districts(points, blocks["pop"])
+    zcta = assign_zip_codes(points)
+    place_names = gazetteer(fetch("places"))
+    county_names = gazetteer(fetch("counties"))
+    groups = add_up(blocks, district, zcta, place_codes(), place_names)
 
     entries = []
-    for (kind, key), g in groups.items():
+    for (kind, key), group in groups.items():
         if kind == "county":
-            entries.append(entry(county_names[f"53{key}"]["NAME"], "county", g))
+            entries.append(entry(county_names[f"53{key}"]["NAME"], "county", group, county_names))
         elif kind == "place":
             name, place_type = place_kind(place_names[f"53{key}"]["NAME"])
-            entries.append(entry(name, place_type, g))
+            entries.append(entry(name, place_type, group, county_names))
         else:
-            entries.append(entry(key, "zip", g))
+            entries.append(entry(key, "zip", group, county_names))
     entries.sort(key=lambda e: (-e["pop"], e["name"]))
 
     county_pop = sum(e["pop"] for e in entries if e["kind"] == "county")

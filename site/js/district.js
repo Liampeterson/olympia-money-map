@@ -1,7 +1,7 @@
 // District profile. Owner: map lead.
 // district.html?d=36: the district on a locator map, its three legislators, money raised,
 // a donut chart of money by donor type (click a slice for a report on that kind of money), top
-// organizational donors and neighbouring districts.
+// organizational donors and neighboring districts.
 // Works before the pipeline has produced the district's money file: it then shows the map and the roster.
 
 renderChrome("map");
@@ -96,7 +96,7 @@ function locatorMap(container, geo, outline, n) {
 // ---------- Donut chart ----------
 //
 // Hover a slice: the other slices fade away, so the one under the pointer stands out, and the
-// centre shows its amount. Click it, or its row in the table: a report on that kind of money opens
+// center shows its amount. Click it, or its row in the table: a report on that kind of money opens
 // below the chart. Click it again, or "Close", to put the chart back.
 
 // How each donor type reads in a sentence ("came from labor unions")
@@ -110,8 +110,10 @@ const TYPE_NOUN = {
   Other: "other sources",
 };
 
-// "#257de0" -> "rgba(37, 125, 224, 0.14)": how faded the other slices get
+// How faded the other slices get (0 = gone, 1 = full color)
 const FADED = 0.14;
+
+// "#257de0", 0.14 -> "rgba(37, 125, 224, 0.14)"
 function fadeColor(hex, alpha) {
   const n = Number.parseInt(hex.slice(1), 16);
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
@@ -182,7 +184,7 @@ function donut(data, members, files) {
         maintainAspectRatio: true,
         animation: prefersReducedMotion() ? false : { animateRotate: true, duration: 450 },
         layout: { padding: 14 },
-        plugins: { legend: { display: false }, tooltip: { enabled: false } }, // the centre shows the figures
+        plugins: { legend: { display: false }, tooltip: { enabled: false } }, // the center shows the figures
         onHover: (event, active) => {
           const index = active.length ? active[0].index : null;
           canvas.style.cursor = index === null ? "" : "pointer";

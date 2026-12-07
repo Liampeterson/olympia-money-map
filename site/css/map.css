@@ -256,6 +256,15 @@ button.map-quick:hover { background: var(--note); }
 }
 .map-tip[hidden] { display: none; }
 
+/* The opening animation's drawing surface: over the map layers, under the map's buttons */
+.map-draw-in {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* "Click the map to zoom": shown when the wheel scrolls the page instead of zooming */
 .map-hint {
   position: absolute;

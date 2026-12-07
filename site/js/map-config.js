@@ -140,7 +140,7 @@ window.MAP_CONFIG = {
   animation: {
     border: true,              // the state border draws itself when the page opens
     districts: true,           // (2D) one by one, west to east, each district's outline draws itself and its color fills in
-    districtSeconds: 6,        // how long that whole sequence takes
+    districtSeconds: 4.5,      // how long that whole sequence takes
     ties: true,                // "Donor ties" lines grow out from the legislator's district one after another
     spikes: true,              // in 3D, the spikes rise out of the map
   },

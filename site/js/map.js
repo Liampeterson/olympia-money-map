@@ -59,6 +59,7 @@ const state = {
   previewed: null,
   focus: null,            // { kind: "donor", id } or { kind: "legislator", id, ties: [...] }
   touring: false,
+  styleOpen: false,       // whether the "Map style" box is open (kept when the view is rebuilt)
   youAreHere: null,       // [lng, lat]
   place: null,            // the last city, ZIP or county searched for (an entry from data/places.json)
   placeIndex: null,       // data/places.json, loaded the first time someone uses the search box
@@ -279,7 +280,7 @@ require([
     };
   }
 
-  // While a donor or legislator is chosen, its districts are lit and the rest fade back
+  // While a donor, legislator or place is chosen, its districts are lit and the rest fade back
   function focusDistricts() {
     const f = state.focus;
     if (!f) return null;
@@ -288,13 +289,16 @@ require([
     return [state.roster.get(f.id).district, ...f.ties.map((t) => t.district)];
   }
 
+  // An Arcade expression that sorts districts into "in" (one of `lit`) and "out"
+  const litExpression = (lit) => `IIf(Includes([${[...new Set(lit)].join(",")}], $feature.district), "in", "out")`;
+
   function buildRenderer() {
     let renderer;
     const lit = focusDistricts();
     if (lit) {
       renderer = {
         type: "unique-value",
-        valueExpression: `IIf(Includes([${[...new Set(lit)].join(",")}], $feature.district), "in", "out")`,
+        valueExpression: litExpression(lit),
         uniqueValueInfos: [
           { value: "in", symbol: symbolFor(CFG.colors.focus, 0.85) },
           { value: "out", symbol: symbolFor(CFG.colors.dimmed, 0.55) },
@@ -397,7 +401,7 @@ require([
     if (!lit) return { type: "simple", symbol: spikeSymbol(color, 0.9), visualVariables };
     return {
       type: "unique-value",
-      valueExpression: `IIf(Includes([${[...new Set(lit)].join(",")}], $feature.district), "in", "out")`,
+      valueExpression: litExpression(lit),
       uniqueValueInfos: [
         { value: "in", symbol: spikeSymbol(color, 0.95) },
         { value: "out", symbol: spikeSymbol(color, 0.18) },
@@ -483,10 +487,6 @@ require([
       state.graphics.set(d.n, graphic);
       return graphic;
     });
-    // The order the colors fill in when the page opens: west to east
-    [...graphics]
-      .sort((a, b) => a.geometry.extent.center.x - b.geometry.extent.center.x)
-      .forEach((g, i) => { g.attributes.reveal = i + 1; });
 
     return new FeatureLayer({
       title: "Washington legislative districts",
@@ -500,7 +500,6 @@ require([
         { name: "party_key", type: "string" },
         { name: "total_raised", type: "double" },
         { name: "ind_share", type: "double" },
-        { name: "reveal", type: "integer" },
       ],
       outFields: ["*"],
       popupEnabled: false,
@@ -595,6 +594,9 @@ require([
 
   // ---------- Animation helpers ----------
 
+  const clamp01 = (x) => Math.min(1, Math.max(0, x));
+  const smoothstep = (x) => x * x * (3 - 2 * x);
+
   // Calls step(t) with t from 0 to 1 on each animation frame, eased; resolves when done.
   // A step that returns false ends the animation early.
   function animate(seconds, step, ease = (t) => 1 - (1 - t) ** 3) {
@@ -610,13 +612,18 @@ require([
     });
   }
 
-  // The first `fraction` of a path (a list of [x, y] or [x, y, z]), measured along its length
-  function partialPath(path, fraction) {
-    if (fraction >= 1) return path;
+  // The distance along a path (a list of [x, y] or [x, y, z]) at each of its points
+  function cumulativeLengths(path) {
     const lengths = [0];
     for (let i = 1; i < path.length; i++) {
       lengths.push(lengths[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
     }
+    return lengths;
+  }
+
+  // The first `fraction` of a path, measured along its length (`lengths` from cumulativeLengths)
+  function pathPrefix(path, lengths, fraction) {
+    if (fraction >= 1) return path;
     const goal = lengths[lengths.length - 1] * fraction;
     const out = [path[0]];
     for (let i = 1; i < path.length; i++) {
@@ -627,6 +634,8 @@ require([
     }
     return out.length > 1 ? out : [path[0], path[0]];
   }
+
+  const partialPath = (path, fraction) => pathPrefix(path, cumulativeLengths(path), fraction);
 
   // Grows each polyline graphic from the start of its paths to its end over `seconds`
   function drawLines(lines, seconds, onStep = () => {}) {
@@ -641,7 +650,9 @@ require([
     });
   }
 
-  // Opening: the state border draws itself clockwise (and, if `fade`, the districts fade in under it)
+  // ---------- Opening animation ----------
+
+  // The state border draws itself clockwise (and, if `fade`, the districts fade in under it)
   async function drawStateIn({ fade = false } = {}) {
     const lines = state.frame.graphics.filter((g) => g.geometry.type === "polyline").toArray();
     await drawLines(lines, 1.8, (t) => { if (fade) state.layer.opacity = Math.min(1, t * 1.4); });
@@ -654,110 +665,105 @@ require([
     state.layer.labelsVisible = false; // labels ignore the layer's opacity
   }
 
-  // Opening, after hideDistricts(). District by district, west to east, like the state border:
-  // its outline traces itself, then its color slowly fills in. At the end the real layer (same colors,
-  // plus the district numbers) takes over. CFG.animation.districtSeconds sets the whole sequence's length.
+  // Each district's timeline, as fractions of the whole sequence: the districts start one after another
+  // over the first STAGGER, each outline takes TRACE to draw itself, and the color fades in over FILL,
+  // starting just before the outline closes.
+  const TRACE = 0.22;
+  const FILL = 0.3;
+  const STAGGER = 1 - TRACE - FILL;
+
+  // After hideDistricts(): district by district, west to east, the outline traces itself like the state
+  // border, then the color fills in. Then the real layer, with the district numbers, takes over.
   // It's drawn on a plain canvas over the map: redrawing 49 changing shapes through ArcGIS every frame
-  // is too slow, so the lines would freeze and then pop in all at once.
+  // is too slow (the lines freeze, then everything pops in at once).
   async function drawDistrictsIn() {
     const view = state.view;
-    const renderer = state.layer.renderer;
-    const ordered = [...state.graphics.values()].sort((a, b) => a.attributes.reveal - b.attributes.reveal);
-    // A copy without the layer, or the colors come back with the hidden layer's opacity (0) applied
-    const colors = await Promise.all(ordered.map((g) =>
-      symbolUtils.getDisplayedSymbol(new Graphic({ attributes: { ...g.attributes } }), { renderer })
-        .then((s) => s && s.color && s.color.toRgba()).catch(() => null)));
-
-    // Each district's rings in Web Mercator meters, with the running length along each ring
-    const shapes = ordered.map((g, i) => ({
-      color: colors[i] || [255, 255, 255, 0.5],
-      rings: g.geometry.rings.map((ring) => {
-        const pts = ring.map(([lng, lat]) => webMercatorUtils.lngLatToXY(lng, lat));
-        const len = [0];
-        for (let k = 1; k < pts.length; k++) {
-          len.push(len[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
-        }
-        return { pts, len, total: len[len.length - 1] };
-      }),
-    }));
-
-    const canvas = document.createElement("canvas");
-    canvas.className = "map-draw-in";
-    Object.assign(canvas.style, { position: "absolute", inset: "0", width: "100%", height: "100%", pointerEvents: "none" });
-    (view.surface || view.container).appendChild(canvas);
+    const shapes = await districtShapes();
+    const canvas = el("canvas", { class: "map-draw-in", "aria-hidden": "true" });
+    view.surface.append(canvas);
     const ctx = canvas.getContext("2d");
-    const dark = isDarkBasemap();
-    const traceColor = dark ? CFG.border.dark : CFG.border.light;
-    const lineWidth = CFG.outlineWidth + 0.75;
+    const traceColor = isDarkBasemap() ? CFG.border.dark : CFG.border.light;
+    // Picking a district, a place or a donor (or switching to 3D) skips to the finished map
+    const interrupted = () => state.view !== view || state.selected || state.place || state.focus;
 
-    // Each district: outline for `trace` of the time, then color for `fill`; starts spread over the rest
-    const total = (CFG.animation && CFG.animation.districtSeconds) || 6;
-    const trace = 0.22, fill = 0.3, spread = 1 - trace - fill;
-    const smooth = (x) => x * x * (3 - 2 * x);
-    // Stop early (and show the real map) if the visitor picks a district, a place or a donor meanwhile
-    const busy = () => state.view !== view || is3d() || state.selected || state.place || state.focus;
-
-    await animate(total, (t) => {
-      if (busy()) return false;
-      const ratio = window.devicePixelRatio || 1;
-      const w = Math.round(view.width * ratio), h = Math.round(view.height * ratio);
-      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-      // Map meters to canvas pixels, anchored on the map's center (the 2D map never rotates)
-      const center = view.center;
-      const anchor = view.toScreen(center);
-      const k = ratio / view.resolution;
-      const sx = (x) => (x - center.x) * k + anchor.x * ratio, sy = (y) => (center.y - y) * k + anchor.y * ratio;
+    await animate(CFG.animation.districtSeconds ?? 4.5, (t) => {
+      if (interrupted()) return false;
+      const toCanvas = fitCanvas(canvas, view);
       ctx.lineJoin = ctx.lineCap = "round";
-      ctx.lineWidth = lineWidth * ratio;
-
+      ctx.lineWidth = (CFG.outlineWidth + 0.75) * (window.devicePixelRatio || 1);
       shapes.forEach((shape, i) => {
-        const start = (i / (shapes.length - 1)) * spread;
-        const lp = smooth(clamp01((t - start) / trace));
-        const fp = smooth(clamp01((t - start - trace * 0.8) / fill));
-        if (lp <= 0) return;
-        const [r, g, b, a] = shape.color;
-        if (fp > 0) {
-          ctx.beginPath();
-          for (const ring of shape.rings) {
-            ring.pts.forEach(([x, y], n) => (n ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y))));
-            ctx.closePath();
-          }
-          ctx.fillStyle = `rgba(${r},${g},${b},${a * fp})`;
-          ctx.fill("evenodd");
-        }
-        // The line traces itself in the border's dark green, then turns into the white district edge
-        ctx.beginPath();
-        for (const ring of shape.rings) {
-          const goal = ring.total * lp;
-          ctx.moveTo(sx(ring.pts[0][0]), sy(ring.pts[0][1]));
-          for (let n = 1; n < ring.pts.length; n++) {
-            if (ring.len[n] <= goal) { ctx.lineTo(sx(ring.pts[n][0]), sy(ring.pts[n][1])); continue; }
-            const f = (goal - ring.len[n - 1]) / (ring.len[n] - ring.len[n - 1] || 1);
-            const [x0, y0] = ring.pts[n - 1], [x1, y1] = ring.pts[n];
-            ctx.lineTo(sx(x0 + (x1 - x0) * f), sy(y0 + (y1 - y0) * f));
-            break;
-          }
-        }
-        ctx.globalAlpha = 1;
-        ctx.strokeStyle = CFG.colors.outline;
-        ctx.stroke();
-        ctx.globalAlpha = 1 - fp;
-        ctx.strokeStyle = traceColor;
-        ctx.stroke();
-        ctx.globalAlpha = 1;
+        const start = (i / (shapes.length - 1)) * STAGGER;
+        const traced = smoothstep(clamp01((t - start) / TRACE));
+        const filled = smoothstep(clamp01((t - start - TRACE * 0.8) / FILL));
+        if (traced > 0) drawDistrict(ctx, shape, { traced, filled, toCanvas, traceColor });
       });
     }, (t) => t);
 
     state.layer.opacity = 1;
     state.layer.labelsVisible = CFG.labels.show;
-    // Let the real layer draw a frame before the canvas goes, so nothing blinks
+    // Fade the canvas out over the real layer, so the hand-over doesn't blink
     await animate(0.35, (t) => { canvas.style.opacity = String(1 - t); });
     canvas.remove();
   }
 
-  const clamp01 = (x) => Math.min(1, Math.max(0, x));
+  // The districts west to east, each with its fill color and its rings in Web Mercator meters (what the
+  // 2D map is drawn in), plus the distance along each ring for tracing it
+  async function districtShapes() {
+    const renderer = state.layer.renderer;
+    const graphics = [...state.graphics.values()]
+      .sort((a, b) => a.geometry.extent.center.x - b.geometry.extent.center.x);
+    return Promise.all(graphics.map(async (g) => {
+      // Ask about a detached copy: for a graphic in the hidden layer, the color comes back with its opacity of 0
+      const symbol = await symbolUtils.getDisplayedSymbol(new Graphic({ attributes: { ...g.attributes } }), { renderer });
+      const rings = g.geometry.rings.map((ring) => {
+        const points = ring.map(([lng, lat]) => webMercatorUtils.lngLatToXY(lng, lat));
+        return { points, lengths: cumulativeLengths(points) };
+      });
+      return { color: symbol.color.toRgba(), rings };
+    }));
+  }
+
+  // Sizes the canvas to the map (clearing it) and returns a function from Web Mercator meters to canvas
+  // pixels. The 2D map never rotates, so that's a scale and an offset, anchored on the map's center.
+  function fitCanvas(canvas, view) {
+    const ratio = window.devicePixelRatio || 1;
+    const width = Math.round(view.width * ratio);
+    const height = Math.round(view.height * ratio);
+    if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
+    else canvas.getContext("2d").clearRect(0, 0, width, height);
+    const center = view.center;
+    const anchor = view.toScreen(center);
+    const scale = ratio / view.resolution;
+    return ([x, y]) => [(x - center.x) * scale + anchor.x * ratio, (center.y - y) * scale + anchor.y * ratio];
+  }
+
+  // One district: its color at `filled` (0 to 1) of full strength, and the first `traced` of its outline,
+  // in the border's color while it draws, turning into the white district edge as the color comes in
+  function drawDistrict(ctx, shape, { traced, filled, toCanvas, traceColor }) {
+    const trace = (points, close) => {
+      points.forEach((point, i) => {
+        const [x, y] = toCanvas(point);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      if (close) ctx.closePath();
+    };
+    if (filled > 0) {
+      const [r, g, b, a] = shape.color;
+      ctx.beginPath();
+      for (const ring of shape.rings) trace(ring.points, true);
+      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${a * filled})`;
+      ctx.fill("evenodd");
+    }
+    ctx.beginPath();
+    for (const ring of shape.rings) trace(pathPrefix(ring.points, ring.lengths, traced), false);
+    ctx.strokeStyle = CFG.colors.outline;
+    ctx.stroke();
+    ctx.globalAlpha = 1 - filled;
+    ctx.strokeStyle = traceColor;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
 
   // Leave room for the floating column on the right (panel above, legend below), so "fit the state"
   // means fit it in the part of the map you can actually see
@@ -909,7 +915,7 @@ require([
       el("label", { for: "height-select" }, CFG.heightStyle === "blocks" ? "Height (3D only)" : "Spikes show (3D only)"),
       heightSelect
     );
-    more.open = state.styleOpen ?? false;
+    more.open = state.styleOpen;
     more.addEventListener("toggle", () => { state.styleOpen = more.open; });
     view.ui.add(el("div", { class: "esri-widget map-style" }, toggle, more), "top-right");
   }
@@ -1252,7 +1258,9 @@ require([
   // Esri's geocoder, after the visitor presses Enter or picks "Look up this address".
 
   const KIND_LABEL = { city: "City", town: "Town", community: "Community", zip: "ZIP code", county: "County" };
-  const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  // For matching: accents, capitals and punctuation removed ("St. John" and "st john" match)
+  const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+    .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 
   function loadPlaces() {
     state.placeIndex ??= loadJSON("data/places.json")
@@ -1408,7 +1416,7 @@ require([
       if (!text) return;
       const found = await suggestions(text);
       const exact = found.find((s) => s.kind === "place" && fold(s.place.name) === fold(text))
-        || found.find((s) => s.kind === "district" || s.kind === "legislator" && fold(s.leg.name) === fold(text));
+        || found.find((s) => s.kind === "district" || (s.kind === "legislator" && fold(s.leg.name) === fold(text)));
       if (exact) choose(exact);
       else if (found[0] && found[0].kind !== "address" && !/\d/.test(text)) choose(found[0]);
       else lookUpAddress(text);

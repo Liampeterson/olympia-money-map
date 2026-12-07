@@ -371,9 +371,9 @@ The fly-in, the camera flights between districts and the tour were already there
 **Why:** motion draws the eye to where the story is (the ties start *here* and reach *there*), in the
 spirit of Johnny Harris's animated maps. Decoration for its own sake would only slow the page.
 **Accessibility:** visitors who turn on "reduce motion" get no animation; each can be turned off in `animation`.
-**How the fill works:** each district gets a `reveal` number (its west-to-east order). One after another, its
-outline traces itself in the border's dark green, then its color fades in slowly and the line turns into the
-white district edge; the whole sequence takes `animation.districtSeconds` (6). It's drawn on a plain canvas over
+**How the fill works:** the districts go in west-to-east order. One after another, each outline traces
+itself in the border's dark green, then its color fades in and the line turns into the white district edge;
+the whole sequence takes `animation.districtSeconds` (4.5). It's drawn on a plain canvas over
 the map, because redrawing 49 changing shapes through ArcGIS every frame was too slow (the lines froze, then
 everything popped in at once). Then the real district layer, with the numbers, takes over.
 **Where:** `drawStateIn()`, `drawDistrictsIn()`, `drawTies()`, `growSpikes()` in `site/js/map.js`.
