@@ -14,8 +14,11 @@ Writes (committed, safe to publish):
     data/reference/roster.csv           the legislator list this run used, for hand-checking
 
 Rules (see docs/decisions.md):
-    - Roster: 2024 House winners, 2024 Senate winners, and 2022 Senate winners whose seat
-      wasn't up in 2024. Fix appointments and resignations in data/reference/roster_overrides.csv.
+    - Roster: the members seated on Jan 12, 2026, listed by hand in
+      data/reference/roster_2026_session.csv. Each member's money is the campaign that won the
+      seat they held that day (filer_id + election_year in that file). Appointed members with no
+      such campaign have a blank filer_id and get no contributions. Party and name fixes go in
+      data/reference/roster_overrides.csv.
     - "Raised" = all contributions to the campaign, with refunds (negative amounts) subtracted.
     - Individual donors are only counted and totaled. Their names never leave this script.
 """
@@ -32,8 +35,9 @@ REF = Path("data/reference")
 PRIVATE = Path("data/private")  # never committed
 OUT = Path("site/data")
 
-SNAPSHOT = "2025–26 Legislature"
-PULLED = "2026-11-27"  # date in the PDC file names
+SNAPSHOT = "2026 session (members as of Jan 12, 2026)"
+PULLED = "2026-12-06"  # date in the PDC file names
+ROSTER_FILE = REF / "roster_2026_session.csv"
 
 LEG_OFFICES = ["STATE SENATOR", "STATE REPRESENTATIVE"]
 
@@ -110,35 +114,36 @@ def whole(x):
 # ---------------------------------------------------------------- 1. roster
 
 def build_roster(summary, contrib):
-    won = summary[summary.office.isin(LEG_OFFICES) & summary.general_election_status.eq("Won in general")].copy()
-    won["chamber"] = won.office.map({"STATE SENATOR": "Senate", "STATE REPRESENTATIVE": "House"})
-    won["district"] = won.legislative_district.astype(int)
+    if not ROSTER_FILE.exists():
+        raise SystemExit(f"Couldn't find {ROSTER_FILE}. It lists the members seated on Jan 12, 2026.")
+    # dtype=str keeps filer_ids exactly as PDC writes them (some have inner spaces)
+    roster = pd.read_csv(ROSTER_FILE, dtype=str, keep_default_na=False)
+    if (roster.id.str.strip() == "").any():
+        raise SystemExit(f"{ROSTER_FILE} has members with no id: "
+                         + ", ".join(roster.loc[roster.id.str.strip() == "", "name"]))
+    roster["district"] = roster.district.astype(int)
+    roster["position"] = pd.to_numeric(roster.position, errors="coerce").astype("Int64")
+    roster["filer_id"] = roster.filer_id.replace("", pd.NA)
+    roster["election_year"] = pd.to_numeric(roster.election_year, errors="coerce").astype("Int64")
+    roster["appointed"] = roster.filer_id.isna() | roster.how_seated.str.lower().eq("appointed")
+    roster["cycle"] = roster.election_year  # blank for appointed members
 
-    house = won[(won.chamber == "House") & (won.election_year == 2024)]
-    senate = (won[won.chamber == "Senate"]
-              .sort_values("election_year")
-              .drop_duplicates("district", keep="last"))  # a seat won in 2022 and again in 2024 keeps 2024
-    roster = pd.concat([senate, house], ignore_index=True)
-
-    # Party: from the summary, else from that campaign's contribution rows
+    # Party: from the roster file, else from that campaign's contribution rows,
+    # else the same person's party from any campaign in the summary file
+    to_letter = lambda p: {"DEMOCRATIC": "D", "REPUBLICAN": "R", "D": "D", "R": "R"}.get(str(p).upper())
+    roster["party"] = roster.party.map(to_letter)
     contrib_party = (contrib.dropna(subset=["party"])
                      .groupby(["filer_id", "election_year"]).party.agg(lambda s: s.mode().iat[0]))
-    roster["party_name"] = roster.party
-    missing = roster.party_name.isna()
-    roster.loc[missing, "party_name"] = [
-        contrib_party.get((f, y)) for f, y in zip(roster.loc[missing, "filer_id"], roster.loc[missing, "election_year"])
+    missing = roster.party.isna() & roster.filer_id.notna()
+    roster.loc[missing, "party"] = [
+        to_letter(contrib_party.get((f, y))) for f, y in zip(roster.loc[missing, "filer_id"], roster.loc[missing, "election_year"])
     ]
-    # Still missing: use the same person's party from any other campaign in the summary file
     person_party = (summary.dropna(subset=["party"]).groupby("person_id").party
                     .agg(lambda s: s.mode().iat[0]))
-    missing = roster.party_name.isna()
-    roster.loc[missing, "party_name"] = roster.loc[missing, "person_id"].map(person_party)
-    roster["party"] = roster.party_name.map(lambda p: {"DEMOCRATIC": "D", "REPUBLICAN": "R"}.get(str(p).upper(), "Other"))
-
-    roster["id"] = "leg-" + roster.person_id.astype(int).astype(str)
-    roster["name"] = roster.filer_name.map(display_name)
-    roster["cycle"] = roster.election_year.astype(int)
-    roster["appointed"] = False
+    missing = roster.party.isna()
+    person_ids = pd.to_numeric(roster.id.str.removeprefix("leg-"), errors="coerce")
+    roster.loc[missing, "party"] = person_ids[missing].map(person_party).map(to_letter)
+    roster["party"] = roster.party.fillna("Other")
 
     # Hand fixes for appointments, resignations and name spellings
     overrides = REF / "roster_overrides.csv"
@@ -155,7 +160,8 @@ def build_roster(summary, contrib):
             if fix.get("appointed", "").lower() == "true":
                 roster.loc[rows, "appointed"] = True
 
-    cols = ["id", "name", "party", "chamber", "district", "position", "cycle", "appointed", "filer_id", "election_year", "filer_name"]
+    cols = ["id", "name", "party", "chamber", "district", "position", "cycle", "appointed", "filer_id", "election_year",
+            "how_seated", "note"]
     roster = roster[cols].sort_values(["district", "chamber", "position"], ascending=[True, False, True]).reset_index(drop=True)
 
     problems = []
@@ -174,7 +180,9 @@ def build_roster(summary, contrib):
 # ---------------------------------------------------------------- 2. contributions
 
 def prepare_contributions(contrib, roster):
-    keys = roster[["id", "filer_id", "election_year"]]
+    # Members with no campaign (appointed) get no rows. Drop them first: a blank key would
+    # otherwise match contribution rows whose filer_id is blank too.
+    keys = roster.loc[roster.filer_id.notna(), ["id", "filer_id", "election_year"]].astype({"election_year": int})
     c = contrib.merge(keys, on=["filer_id", "election_year"], how="inner")
     c["donor_type"] = c.code.map(TYPE_MAP).fillna("Other")
     c["is_org"] = c.contributor_category.eq("Organization") & ~c.donor_type.isin(["Individuals", "Candidate's own money"])
@@ -223,6 +231,11 @@ def top_orgs(org_rows, n=TOP_N):
     return net
 
 
+def cycle_of(member):
+    """Election year of the member's seat-winning campaign; None for appointed members."""
+    return None if pd.isna(member.cycle) else int(member.cycle)
+
+
 def build_profiles(roster, c, orgs):
     # Shared organizations between legislators (party and caucus committees left out)
     funding = (orgs[orgs.org_type != "Party/caucus"].groupby(["donor_id", "id"]).amount.sum()
@@ -248,9 +261,10 @@ def build_profiles(roster, c, orgs):
                                   "score": shared, "shared_donors": shared, "cross_party": other.party != leg.party})
         connected = sorted(connected, key=lambda x: (-x["score"], x["name"]))[:TOP_N]
 
+        extra = {"note": leg.note} if leg.appointed else {}
         write_json(OUT / "legislators" / f"{leg.id}.json", {
             "id": leg.id, "name": leg["name"], "party": leg.party, "chamber": leg.chamber,
-            "district": int(leg.district), "cycle": int(leg.cycle), "appointed": bool(leg.appointed),
+            "district": int(leg.district), "cycle": cycle_of(leg), "appointed": bool(leg.appointed), **extra,
             "total_raised": whole(rows.amount.sum()),
             "self_funding": whole(rows.loc[rows.donor_type == "Candidate's own money", "amount"].sum()),
             "top_donors": [{"donor_id": r.donor_id, "name": r.org_name, "type": r.org_type, "amount": whole(r.amount)}
@@ -270,7 +284,7 @@ def build_profiles(roster, c, orgs):
                   .agg(lambda s: sorted(set(s))).to_dict())
         write_json(OUT / "districts" / f"{int(district)}.json", {
             "district": int(district),
-            "legislators": [{"id": m.id, "name": m["name"], "party": m.party, "chamber": m.chamber, "cycle": int(m.cycle)}
+            "legislators": [{"id": m.id, "name": m["name"], "party": m.party, "chamber": m.chamber, "cycle": cycle_of(m)}
                             for _, m in members.iterrows()],
             "total_raised": whole(rows.amount.sum()),
             "top_donors": [{"donor_id": r.donor_id, "name": r.org_name, "type": r.org_type, "amount": whole(r.amount),
