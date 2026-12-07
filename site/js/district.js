@@ -30,7 +30,7 @@ function locatorMap(container, geo, outline, n) {
     (EsriMap, MapView, Basemap, TileLayer, GraphicsLayer, Graphic, Color, Extent, webMercatorUtils) => {
       const look = cfg.basemaps[cfg.basemap] || cfg.basemaps.light;
       const dark = cfg.basemap === "dark" || cfg.basemap === "satellite";
-      const basemap = new Basemap({ baseLayers: [new TileLayer({ url: look.base })] });
+      const basemap = new Basemap({ baseLayers: baseLayers(TileLayer, look) });
       const quiet = { type: "simple-fill", color: [255, 255, 255, 0.08], outline: { color: [85, 99, 107, 0.9], width: 1, style: "short-dash" } };
       const lit = { type: "simple-fill", color: [156, 200, 176, 0.45], outline: { color: [47, 93, 70, 1], width: 2 } };
       const focus = { type: "simple-fill", color: [47, 93, 70, 0.35], outline: { color: [31, 66, 50, 1], width: 3 } };

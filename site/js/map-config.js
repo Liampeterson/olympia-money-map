@@ -10,9 +10,10 @@ window.MAP_CONFIG = {
 
   // ---------- View ----------
 
-  // "3d": districts stand up as blocks you can tilt and spin (hold right-click or Ctrl and drag).
-  // "2d": a flat map. Phones narrower than `phoneWidth` always start in 2D because it's lighter.
-  view: "3d",
+  // "2d": a flat map over shaded relief. Fast on every device, so it's the default.
+  // "3d": a spike rises from each district (see `heightStyle`); tilt and spin with right-click or Ctrl and drag.
+  // Phones narrower than `phoneWidth` always start in 2D.
+  view: "2d",
   phoneWidth: 700,
 
   // Show the "2D | 3D", basemap and height controls in the map's top-right corner.
@@ -21,11 +22,16 @@ window.MAP_CONFIG = {
   // ---------- Basemap ----------
 
   // The map underneath the districts. One of the names in `basemaps` below.
-  basemap: "light",
+  basemap: "relief",
 
   // Basemaps offered in the menu. All of these work without an API key.
   // To add one: give it a name, a label, and the address of any ArcGIS tile service.
+  // `relief` lays Esri's hillshade over the light gray map (blended like ink, "multiply"), so the Cascades and
+  // Olympics show through the districts without the cost of real 3D terrain.
   basemaps: {
+    relief:   { label: "Shaded relief", base: "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer",
+                relief: "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer",
+                reference: "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer" },
     light:    { label: "Light gray", base: "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer",
                 reference: "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer" },
     dark:     { label: "Dark gray", base: "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer",
@@ -38,8 +44,11 @@ window.MAP_CONFIG = {
     natgeo:   { label: "National Geographic", base: "https://services.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer" },
   },
 
-  // In 3D, show real mountains (Cascades, Olympics) under the districts.
-  terrain3d: true,
+  // In 3D, raise real mountains under the districts. Off by default: it made 3D several times slower
+  // (draping the districts over terrain is expensive), and the "Shaded relief" basemap shows the mountains anyway.
+  terrain3d: false,
+  // 3D drawing quality: "low", "medium" or "high". "high" costs a lot for little visible gain here.
+  quality3d: "medium",
 
   // Optional. An ArcGIS Location Platform API key unlocks Esri's newer vector basemaps:
   // set `basemap` to a style name such as "arcgis/community" or "arcgis/nova".
@@ -105,10 +114,19 @@ window.MAP_CONFIG = {
 
   // ---------- 3D heights ----------
 
-  // What the height of each district shows in 3D: "money", "individuals" or "none" (flat).
+  // How 3D shows a number for each district:
+  //   "spikes": a thin spike rises from the middle of each district; the map stays flat and readable.
+  //   "blocks": the whole district rises as a block (the first version; taller districts hide the ones behind).
+  heightStyle: "spikes",
+  // What the height shows: "money", "individuals" or "none" (flat).
   extrude: "money",
   minHeight: 1500,             // meters, for the district with the least
-  maxHeight: 45000,            // meters, for the district with the most. Bigger = more dramatic.
+  maxHeight: 60000,            // meters, for the district with the most. Bigger = more dramatic.
+  spike: {
+    width: 4500,               // meters across at the base
+    light: "#18252b",          // spike color on light basemaps
+    dark: "#f2f4f0",           // ...and on dark ones
+  },
 
   // Camera angle when you click a district in 3D. Tilt: 0 = straight down, 80 = nearly sideways.
   tilt: 55,
@@ -119,7 +137,16 @@ window.MAP_CONFIG = {
   introFlight: true,           // fly in over Washington when the page opens
   introSeconds: 3.5,
   zoomSeconds: 1.4,            // how long the camera takes to reach a clicked district
-  // Visitors who turn on "reduce motion" in their system settings always get instant moves.
+  animation: {
+    border: true,              // the state border draws itself and the districts fade in when the page opens
+    ties: true,                // "Donor ties" lines grow out from the legislator's district one after another
+    spikes: true,              // in 3D, the spikes rise out of the map
+  },
+  // Visitors who turn on "reduce motion" in their system settings get no animation and instant moves.
+
+  // The mouse wheel scrolls the page until the visitor clicks the map; after that it zooms the map
+  // (Ctrl + wheel always zooms). This stops the full-width map from trapping the page scroll.
+  wheelZoomNeedsClick: true,
 
   // ---------- Tour ----------
 

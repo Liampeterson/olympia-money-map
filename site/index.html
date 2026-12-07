@@ -5,10 +5,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Olympia Money Map</title>
-  <meta name="description" content="somthing somthing goes here">
+  <meta name="description" content="See who funds Washington's 147 state legislators. Find your district by address, city or ZIP code, and follow campaign donors across the state.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- The map's code and tiles: open the connections while the page is still loading -->
+  <link rel="preconnect" href="https://js.arcgis.com" crossorigin>
+  <link rel="preconnect" href="https://services.arcgisonline.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap"
     rel="stylesheet">
@@ -25,11 +28,12 @@
         <span class="eyebrow">
           Washington State - Campaign Finance
         </span>
-        <h1>somthing goes here</h1>
-        <p>somthing goes here</p>
+        <h1>Follow the money in Olympia</h1>
+        <p>Every state legislator runs on donations. See who paid for the campaigns of the 147 people who
+          represent you, district by district, and which donors fund lawmakers across the state and across party lines.</p>
 
         <a href="#explore" class="primary-button">
-          Explore Data
+          Find your district
         </a>
       </div>
     </section>
@@ -46,8 +50,8 @@
       </div>
 
       <div class="overview-card">
-        <strong>1</strong>
-        <span>State legislature</span>
+        <strong>$29.9M</strong>
+        <span>Raised by their campaigns</span>
       </div>
     </div>
 
@@ -59,14 +63,18 @@
 
       <h2>Find your district</h2>
 
-      <p class="lede">Pick your district to see your senator and two representatives, where their campaign money came from, and who else their donors fund.</p>
+      <p class="lede">Don't know your district? Search for your city, town or ZIP code, or type your street address for an exact match. You'll see your senator and two representatives, where their campaign money came from, and who else their donors fund.</p>
 
       <div class="map-tools">
         <form id="find-form" class="find" role="search">
           <label for="find-input">Find your district</label>
           <div class="find-row">
-            <input id="find-input" list="find-options" autocomplete="off" placeholder="Your address, a district number or a legislator's name">
-            <datalist id="find-options"></datalist>
+            <div class="find-box">
+              <input id="find-input" type="search" autocomplete="off" spellcheck="false"
+                role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="find-suggestions"
+                placeholder="City, ZIP code, street address, district or legislator">
+              <ul id="find-suggestions" class="suggestions" role="listbox" aria-label="Suggestions" hidden></ul>
+            </div>
             <button type="submit">Find</button>
             <button type="button" id="locate" class="secondary">Use my location</button>
             <button type="button" id="tour" class="secondary" aria-pressed="false">Take a tour</button>
@@ -104,10 +112,16 @@
       <div>
         <span class="section-label">Our purpose</span>
 
-        <h2>somthing goes here</h2>
+        <h2>Campaign money is public. It should also be easy to read.</h2>
 
         <p>
-          somthing goes here
+          Washington's Public Disclosure Commission publishes every contribution to every legislative campaign,
+          but as long lists of individual records. We turned the 2022–2025 records for today's Legislature into a map:
+          find your district, see who funds the people who represent you, and follow a donor from one district to the next.
+        </p>
+        <p>
+          Organizations are named; individual donors are only counted, never named. We don't endorse candidates or parties,
+          and a donation is not proof of influence. The point is to make the public record easy to see.
         </p>
 
         <a href="about.html" class="secondary-button">

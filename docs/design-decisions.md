@@ -147,8 +147,22 @@ footer from one function, `renderChrome()`.
 
 **Decision:** a hero with an "Explore data" button, three headline numbers (49 districts, 147 seats,
 one Legislature), the map in a "Find your district" section, and an "Our purpose" section.
-**Where:** `site/index.html`. Placeholder text ("somthing goes here") still needs real copy; the hero and
-cards are waiting on their styles.
+**Where:** `site/index.html`. The hero and cards are waiting on their styles.
+
+### Homepage text
+*2026-12-06 · Angel · proposed, for Yousef and Liam to review*
+
+**Decision:** real text in place of the placeholders.
+- Hero: "Follow the money in Olympia", a sentence on what visitors can see, and a "Find your district" button.
+- The third headline number is "$29.9M raised by their campaigns" (the sum of the 49 district totals)
+  instead of "1 state legislature", which told visitors nothing.
+- "Our purpose": "Campaign money is public. It should also be easy to read." It says where the data comes
+  from (the PDC's 2022–2025 records), what the map lets you do, and the ground rules: organizations
+  named, individuals only counted, no endorsements, and a donation is not proof of influence.
+- The page description for search engines and link previews says the same in one sentence.
+
+**Why:** every claim is something the site shows; nothing promises more than the data holds.
+**Where:** `site/index.html`.
 
 ### Legislator profile redesign
 *2026-12-06 · Yousef · trying*
@@ -189,7 +203,7 @@ and districts split counties, so a county map can't say "these are your legislat
 
 **Decision:** the ArcGIS Maps SDK for JavaScript (4.34) replaces Leaflet for the home map and the
 district page's locator map.
-**Why:** 3D districts that rise with the money raised, terrain, a camera that flies between districts,
+**Why:** a 3D view (now spikes, see "2D first, 3D as spikes"), terrain, a camera that flies between districts,
 address search, and lines that arc over the map: all built in. It uses only Esri services that need no
 API key, so there is no secret in our public repo.
 **Considered:** Leaflet (the original plan): lighter, but flat only, and the 3D, flights and search would
@@ -283,9 +297,80 @@ in `site/css/map.css`.
 ### One shared copy of map code
 *2026-12-06 · Angel · decided*
 
-**Decision:** code both maps need (converting GeoJSON shapes for ArcGIS, the Washington-only cover)
-lives once in `site/js/map-shared.js`.
+**Decision:** code both maps need (converting GeoJSON shapes for ArcGIS, the Washington-only cover,
+the basemap layers) lives once in `site/js/map-shared.js`.
 **Why:** two copies drift apart. They had already been duplicated once.
+
+### Find your district by city, town, ZIP code or county
+*2026-12-06 · Angel · decided*
+
+**Decision:** the search box suggests places as you type: cities, towns, unincorporated communities
+(Census "CDPs" such as Spanaway), ZIP codes and counties, besides district numbers and legislators. Each
+suggestion shows its districts ("Seattle · City · King County · Districts 36, 46, 43, 37 +2"). A place in
+one district goes straight there; a place across several lights them all up, and the panel lists each
+with the share of the place's residents who live in it and its three legislators. Typing a street
+address still gives the exact district.
+**Why:** many people don't know their district number or don't want to type their address, but everyone
+knows their town and ZIP code. Splitting by *residents* rather than land area keeps the shares honest: ZIP
+98304 is mostly Mount Rainier National Park.
+**How it works:** `scripts/make_place_lookup.py` places each of Washington's 111,441 populated 2020
+Census blocks in one district, one ZIP code area and one place, then adds up the people. Districts are
+drawn from whole blocks, so this is exact, and the script checks it: the blocks add up to the state's
+7,705,281 people and each district comes out within 2.4% of an equal share. We also measured blocks
+that cross a district line in the boundary file: 0.26% of residents, and only 74 people would change
+district if blocks were split by area instead.
+**Privacy:** suggestions come from our own file (`site/data/places.json`, about 160 KB); nothing typed is
+sent anywhere unless it's a street address the visitor asks to look up.
+**Considered:** sending every search to Esri's geocoder (a city becomes a single point, so Seattle would
+land in one of its six districts and hide the other five).
+**Where:** `scripts/make_place_lookup.py` → `site/data/places.json`; the search section of `site/js/map.js`.
+
+### 2D first, 3D as spikes
+*2026-12-06 · Angel · decided*
+
+**Decision:** the map opens in 2D over **shaded relief** (Esri's hillshade blended over the light gray
+map, so the Cascades and Olympics show through the districts). 3D is one click away and now shows a
+thin **spike** rising from each district, its height the money raised, instead of raising whole districts
+into blocks. Real 3D terrain is off. The 3D code only downloads when someone picks 3D.
+**Why:** the 3D map felt clunky, and we measured why (Chrome, 1440×900, same machine):
+
+| | Ready | Frames per second while dragging | Map code files |
+| --- | --- | --- | --- |
+| Before: 3D blocks over terrain, high quality | 5.4 s | 14–23 (pauses up to 0.75 s) | 317 |
+| Now: 2D over shaded relief | 1.8 s | ~60 once warmed up | 104 |
+| Now: 3D spikes, no terrain | 4.3 s | ~52–57 once warmed up | 296 |
+
+Terrain was the largest cost (draping every district and the cover over hills), then blending the
+hillshade in 3D (so 3D lays it over plainly instead). Blocks also hid the districts behind them; spikes
+leave the map readable and work like a bar chart standing on it, a common look in map explainers.
+**Considered:** keeping blocks with lower heights (still hide each other); terrain at lower quality
+(still the slowest option). Blocks and terrain stay available in `map-config.js` (`heightStyle: "blocks"`,
+`terrain3d: true`).
+**Where:** `heightStyle`, `spike`, `terrain3d`, `quality3d`, `basemap: "relief"` in `site/js/map-config.js`.
+
+### The page scrolls past the map
+*2026-12-06 · Angel · decided*
+
+**Decision:** until the visitor clicks the map, the mouse wheel scrolls the page and a hint says "Click the
+map to zoom with the scroll wheel, or hold Ctrl and scroll". After a click it zooms the map until the pointer
+leaves it.
+**Why:** a full-width map catches every scroll on the way down the page, which made the whole page feel
+stuck. This is the same convention as embedded Google Maps.
+**Where:** `wireWheel()` in `site/js/map.js`; `wheelZoomNeedsClick` in `map-config.js`.
+
+### Motion that explains something
+*2026-12-06 · Angel · decided*
+
+**Decision:** three animations, each showing something the visitor needs to see:
+- when the page opens, the state border **draws itself** and the districts fade in;
+- "Donor ties" lines **grow out of** the legislator's district, strongest tie first;
+- in 3D, the spikes **rise out of** the map, again whenever "Spikes show" changes.
+
+The fly-in, the camera flights between districts and the tour were already there.
+**Why:** motion draws the eye to where the story is (the ties start *here* and reach *there*), in the
+spirit of Johnny Harris's animated maps. Decoration for its own sake would only slow the page.
+**Accessibility:** visitors who turn on "reduce motion" get no animation; each can be turned off in `animation`.
+**Where:** `drawStateIn()`, `drawTies()`, `growSpikes()` in `site/js/map.js`.
 
 ---
 

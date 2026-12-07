@@ -22,3 +22,6 @@ One line per decision, newest at the bottom. The reasons and alternatives behind
 | 2026-12-06 | **Full-width map:** the home map spans the window; on wide screens the district panel and legend float over its right side. |
 | 2026-12-06 | **District donut:** hovering a slice fades the others; clicking a slice opens a report on that donor type (who received it, its largest named donors, how much of it they cover). Built from each legislator's `top_donors`, `by_type`, `individuals` and `self_funding`. |
 | 2026-12-06 | **Roster:** members as of the January 12, 2026 session, with 2022–2025 PDC data (Liam). An appointed member with no campaign yet shows $0 and no donor ties. |
+| 2026-12-06 | **Search by city, town, ZIP code or county:** `site/data/places.json` (built by `scripts/make_place_lookup.py` from 2020 Census blocks) lists every place's districts and the share of its residents in each. Suggestions appear as you type, from our own data; only street addresses go to Esri's geocoder. |
+| 2026-12-06 | **Map opens in 2D over shaded relief; 3D shows spikes:** 2D is fast on every device. 3D draws a spike per district instead of raising whole districts, with real terrain off. Measured: the page is ready in about 1.8 s instead of 5.4 s. |
+| 2026-12-06 | **Page scroll isn't trapped by the map:** the wheel zooms the map only after a click on it (or with Ctrl). |

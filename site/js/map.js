@@ -8,15 +8,18 @@
 //     click a donor       -> lights up every district where that donor is a top-10 donor
 //     "Donor ties"        -> lines to the legislators who share the most donors with that legislator
 //   click again           -> opens the district profile
-//   search                -> a district number, a legislator's name, or a street address
+//   search                -> suggestions as you type: a city, town, community, ZIP code or county (lights up
+//                            every district it falls in, with the share of its residents in each), a district
+//                            number, a legislator's name, or, failing those, a street address
 //   "Use my location"     -> finds your district (your location never leaves the browser)
 //   "Take a tour"         -> flies through the districts that raised the most
 //   2D | 3D, basemap and height controls sit in the map's top-right corner
 //
-// Page addresses: index.html?d=36  ?shade=money  ?view=2d  (combine them with &)
-// Reads data/districts.geojson, data/washington.geojson, data/legislators.json, data/districts/<n>.json
-// and, on demand, data/legislators/<id>.json (for the shared-donor lines).
-// Needs js/map-shared.js (ring conversion, the Washington-only cover) loaded first.
+// Page addresses: index.html?d=36  ?shade=money  ?view=3d  (combine them with &)
+// Reads data/districts.geojson, data/washington.geojson, data/legislators.json, data/districts/<n>.json;
+// on demand, data/places.json (search) and data/legislators/<id>.json (the shared-donor lines).
+// Needs js/map-shared.js (ring conversion, the Washington-only cover, basemap layers) loaded first.
+// The 3D code (SceneView) is only downloaded when someone switches to 3D.
 
 renderChrome("map");
 
@@ -57,6 +60,9 @@ const state = {
   focus: null,            // { kind: "donor", id } or { kind: "legislator", id, ties: [...] }
   touring: false,
   youAreHere: null,       // [lng, lat]
+  place: null,            // the last city, ZIP or county searched for (an entry from data/places.json)
+  placeIndex: null,       // data/places.json, loaded the first time someone uses the search box
+  spikes: null,           // 3D: one point per district, drawn as a spike
   map: null,
   view: null,
   layer: null,            // the 49 districts
@@ -175,23 +181,29 @@ require([
   "esri/config",
   "esri/Map",
   "esri/views/MapView",
-  "esri/views/SceneView",
   "esri/Basemap",
   "esri/layers/TileLayer",
   "esri/layers/FeatureLayer",
   "esri/layers/GraphicsLayer",
-  "esri/layers/ElevationLayer",
-  "esri/Ground",
   "esri/Graphic",
   "esri/Color",
   "esri/geometry/Extent",
   "esri/rest/locator",
   "esri/core/reactiveUtils",
   "esri/geometry/support/webMercatorUtils",
-], (esriConfig, EsriMap, MapView, SceneView, Basemap, TileLayer, FeatureLayer, GraphicsLayer, ElevationLayer, Ground,
+], (esriConfig, EsriMap, MapView, Basemap, TileLayer, FeatureLayer, GraphicsLayer,
     Graphic, Color, Extent, locator, reactiveUtils, webMercatorUtils) => {
 
   if (CFG.apiKey) esriConfig.apiKey = CFG.apiKey;
+
+  // The 3D classes are large (about two-thirds of the map code), so they load only when 3D is chosen
+  let load3d = null;
+  function require3d() {
+    load3d ??= new Promise((resolve, reject) =>
+      require(["esri/views/SceneView", "esri/layers/ElevationLayer", "esri/Ground"],
+        (SceneView, ElevationLayer, Ground) => resolve({ SceneView, ElevationLayer, Ground }), reject));
+    return load3d;
+  }
 
   const extentOf = ([xmin, ymin, xmax, ymax]) => new Extent({ xmin, ymin, xmax, ymax, spatialReference: { wkid: 4326 } });
   const WA_EXTENT = extentOf(CFG.extent);
@@ -204,16 +216,19 @@ require([
   }
 
   const is3d = () => Boolean(state.view) && state.view.type === "3d";
-  const extruded = () => is3d() && state.extrude !== "none";
+  const hasHeight = () => is3d() && state.extrude !== "none";
+  const blocks = () => hasHeight() && CFG.heightStyle === "blocks";
+  const spikes = () => hasHeight() && CFG.heightStyle !== "blocks";
+  const animated = (what) => CFG.animation && CFG.animation[what] && !prefersReducedMotion();
 
   // ---------- Basemaps ----------
 
   // The basemap holds only the imagery; its place names go in an ordinary layer (state.places) that sits
   // under the Washington-only cover. Layer order, bottom to top: districts, place names, cover and border.
-  function makeBasemap(name) {
+  function makeBasemap(name, kind = state.view ? state.view.type : CFG.view) {
     const def = CFG.basemaps[name];
     if (!def) return name; // an Esri style name such as "arcgis/community" (needs apiKey)
-    return new Basemap({ baseLayers: [new TileLayer({ url: def.base })], title: def.label });
+    return new Basemap({ baseLayers: baseLayers(TileLayer, def, { is3d: kind === "3d" }), title: def.label });
   }
 
   const isDarkBasemap = () => state.basemap === "dark" || state.basemap === "satellite";
@@ -243,7 +258,7 @@ require([
         outline: { color: CFG.colors.outline, width: CFG.outlineWidth },
       };
     }
-    if (extruded()) {
+    if (blocks()) {
       return {
         type: "polygon-3d",
         symbolLayers: [{
@@ -268,6 +283,7 @@ require([
     const f = state.focus;
     if (!f) return null;
     if (f.kind === "donor") return [...state.donors.get(f.id).districts];
+    if (f.kind === "place") return f.place.districts.map(([n]) => n);
     return [state.roster.get(f.id).district, ...f.ties.map((t) => t.district)];
   }
 
@@ -306,15 +322,18 @@ require([
       };
     }
 
-    if (extruded()) {
-      // Height is proportional to the value: twice the money, twice as tall
-      renderer.visualVariables = [{
-        type: "size",
-        valueExpression: `var v = $feature.${FIELD[state.extrude]}; IIf(IsEmpty(v), 0, v)`,
-        stops: [{ value: 0, size: CFG.minHeight }, { value: extrudeMax(), size: CFG.maxHeight }],
-      }];
-    }
+    if (blocks()) renderer.visualVariables = [heightVariable()];
     return renderer;
+  }
+
+  // Height is proportional to the value: twice the money, twice as tall. `grow` (0 to 1) animates it.
+  function heightVariable(grow = 1, axis) {
+    return {
+      type: "size",
+      axis,
+      valueExpression: `var v = $feature.${FIELD[state.extrude]}; IIf(IsEmpty(v), 0, v)`,
+      stops: [{ value: 0, size: CFG.minHeight * grow }, { value: extrudeMax(), size: CFG.maxHeight * grow }],
+    };
   }
 
   function extrudeMax() {
@@ -322,11 +341,86 @@ require([
     return Math.max(...values, 1);
   }
 
-  // Height (meters) of a district's block in 3D, so lines can start from its roof
-  function blockHeight(n) {
-    if (!extruded()) return 0;
+  // Height (meters) of a district's block or spike in 3D, so lines can start from its top
+  function barHeight(n) {
+    if (!hasHeight()) return 0;
     const v = measure(state.districts.get(n), state.extrude) || 0;
     return CFG.minHeight + (v / extrudeMax()) * (CFG.maxHeight - CFG.minHeight);
+  }
+
+  // ---------- 3D spikes ----------
+
+  // A thin cone on each district's label point. The districts stay flat (and readable), and the spikes
+  // read like a bar chart standing on the map.
+  function buildSpikeLayer() {
+    const source = [...state.districts.values()].map((d) => new Graphic({
+      geometry: { type: "point", longitude: d.props.label_lng, latitude: d.props.label_lat },
+      attributes: { ObjectID: d.n, district: d.n, total_raised: measure(d, "money"), ind_share: individualsShare(d) },
+    }));
+    return new FeatureLayer({
+      title: "District spikes",
+      listMode: "hide",
+      source,
+      objectIdField: "ObjectID",
+      geometryType: "point",
+      spatialReference: { wkid: 4326 },
+      fields: [
+        { name: "ObjectID", type: "oid" },
+        { name: "district", type: "integer" },
+        { name: "total_raised", type: "double" },
+        { name: "ind_share", type: "double" },
+      ],
+      outFields: ["*"],
+      popupEnabled: false,
+      elevationInfo: { mode: "on-the-ground" },
+    });
+  }
+
+  function spikeSymbol(color, alpha) {
+    return {
+      type: "point-3d",
+      symbolLayers: [{
+        type: "object",
+        resource: { primitive: "cone" },
+        anchor: "bottom",
+        width: CFG.spike.width,
+        material: { color: withAlpha(color, alpha) },
+      }],
+    };
+  }
+
+  function spikeRenderer(grow = 1) {
+    const color = isDarkBasemap() ? CFG.spike.dark : CFG.spike.light;
+    const lit = focusDistricts();
+    const visualVariables = [heightVariable(grow, "height"), { type: "size", axis: "width-and-depth", useSymbolValue: true }];
+    if (!lit) return { type: "simple", symbol: spikeSymbol(color, 0.9), visualVariables };
+    return {
+      type: "unique-value",
+      valueExpression: `IIf(Includes([${[...new Set(lit)].join(",")}], $feature.district), "in", "out")`,
+      uniqueValueInfos: [
+        { value: "in", symbol: spikeSymbol(color, 0.95) },
+        { value: "out", symbol: spikeSymbol(color, 0.18) },
+      ],
+      visualVariables,
+    };
+  }
+
+  function restyleSpikes() {
+    if (!state.spikes) return;
+    state.spikes.visible = spikes();
+    if (spikes()) state.spikes.renderer = spikeRenderer();
+  }
+
+  // The spikes rise out of the map: about 20 steps over a second (a new renderer each step)
+  async function growSpikes() {
+    if (!spikes() || !animated("spikes")) return;
+    const steps = 20;
+    for (let i = 1; i <= steps; i++) {
+      if (!spikes()) return;
+      const t = i / steps;
+      state.spikes.renderer = spikeRenderer(1 - (1 - t) ** 3); // ease out
+      await wait(50);
+    }
   }
 
   function buildLabels() {
@@ -345,11 +439,12 @@ require([
           font: { weight: "bold" },
         }],
       };
-      if (extruded()) {
+      if (blocks()) {
         symbol.verticalOffset = { screenLength: 30, maxWorldLength: 60000, minWorldLength: 4000 };
         symbol.callout = { type: "line", size: 0.75, color: halo };
       }
-      return [{ labelExpressionInfo: { expression: "Text($feature.district)" }, labelPlacement: "above-center", symbol }];
+      // Flat districts in 3D take the default placement ("above-center" only works on blocks)
+      return [{ labelExpressionInfo: { expression: "Text($feature.district)" }, labelPlacement: blocks() ? "above-center" : undefined, symbol }];
     }
     return [{
       labelExpressionInfo: { expression: "Text($feature.district)" },
@@ -363,8 +458,9 @@ require([
     state.layer.renderer = buildRenderer();
     state.layer.labelingInfo = buildLabels();
     state.layer.labelsVisible = CFG.labels.show;
+    restyleSpikes();
     renderLegend();
-    drawTies();
+    drawTies({ animate: false });
   }
 
   // ---------- The district layer ----------
@@ -429,26 +525,41 @@ require([
     showLoading();
 
     const common = { container: "map", map: state.map, popupEnabled: false };
-    const view = kind === "3d"
-      ? new SceneView({
-          ...common,
-          qualityProfile: "high",
-          environment: { atmosphereEnabled: false, starsEnabled: false, background: skyColor(), lighting: { type: "virtual" } },
-          constraints: { tilt: { mode: "manual", max: CFG.maxTilt } },
-        })
-      : new MapView({ ...common, extent: WA_EXTENT, constraints: { snapToZoom: false, rotationEnabled: false } });
+    if (CFG.basemaps[state.basemap] && CFG.basemaps[state.basemap].relief) state.map.basemap = makeBasemap(state.basemap, kind);
+    let view;
+    if (kind === "3d") {
+      const { SceneView, ElevationLayer, Ground } = await require3d();
+      if (!state.spikes) {
+        state.spikes = buildSpikeLayer();
+        state.map.add(state.spikes, state.map.layers.indexOf(state.layer) + 1);
+      }
+      state.map.ground = new Ground({ layers: CFG.terrain3d ? [new ElevationLayer({ url: TERRAIN })] : [] });
+      view = new SceneView({
+        ...common,
+        qualityProfile: CFG.quality3d || "medium",
+        environment: { atmosphereEnabled: false, starsEnabled: false, background: skyColor(), lighting: { type: "virtual" } },
+        constraints: { tilt: { mode: "manual", max: CFG.maxTilt } },
+      });
+    } else {
+      view = new MapView({ ...common, extent: WA_EXTENT, constraints: { snapToZoom: false, rotationEnabled: false } });
+    }
     state.view = view;
     view.padding = framePadding();
     setHighlightColor(view);
     addControls(view);
     wireEvents(view);
     restyle();
+    const drawIn = intro && animated("border");
+    // Fading the districts in works in 2D only (3D can't fade the district numbers, and logs a warning)
+    if (drawIn && kind === "2d") state.layer.opacity = 0;
 
     await view.when();
     state.layerView = await view.whenLayerView(state.layer);
     view.padding = framePadding(); // again, now the legend has its content
     const home = await keepInWashington(view);
     hideLoading();
+    if (drawIn) drawStateIn();
+    growSpikes();
 
     if (state.selected) {
       highlightSelected();
@@ -469,7 +580,56 @@ require([
       goToTarget(lastExtent, { instant: true, tilt: 38 });
     }
     drawYouAreHere();
-    drawTies();
+    drawTies({ animate: false });
+  }
+
+  // ---------- Animation helpers ----------
+
+  // Calls step(t) with t from 0 to 1 on each animation frame, eased; resolves when done
+  function animate(seconds, step, ease = (t) => 1 - (1 - t) ** 3) {
+    return new Promise((resolve) => {
+      const start = performance.now();
+      const frame = (now) => {
+        const t = Math.min((now - start) / (seconds * 1000), 1);
+        step(ease(t));
+        if (t < 1) requestAnimationFrame(frame);
+        else resolve();
+      };
+      requestAnimationFrame(frame);
+    });
+  }
+
+  // The first `fraction` of a path (a list of [x, y] or [x, y, z]), measured along its length
+  function partialPath(path, fraction) {
+    if (fraction >= 1) return path;
+    const lengths = [0];
+    for (let i = 1; i < path.length; i++) {
+      lengths.push(lengths[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
+    }
+    const goal = lengths[lengths.length - 1] * fraction;
+    const out = [path[0]];
+    for (let i = 1; i < path.length; i++) {
+      if (lengths[i] <= goal) { out.push(path[i]); continue; }
+      const k = (goal - lengths[i - 1]) / (lengths[i] - lengths[i - 1] || 1);
+      out.push(path[i - 1].map((v, j) => v + (path[i][j] - v) * k));
+      break;
+    }
+    return out.length > 1 ? out : [path[0], path[0]];
+  }
+
+  // Opening: the state border draws itself clockwise while the districts fade in under it
+  async function drawStateIn() {
+    const lines = state.frame.graphics.filter((g) => g.geometry.type === "polyline").toArray();
+    const full = lines.map((g) => g.geometry.paths);
+    await animate(1.8, (t) => {
+      lines.forEach((g, i) => {
+        const geometry = g.geometry.clone();
+        geometry.paths = full[i].map((path) => partialPath(path, t));
+        g.geometry = geometry;
+      });
+      if (!is3d()) state.layer.opacity = Math.min(1, t * 1.4);
+    });
+    state.layer.opacity = 1;
   }
 
   // Leave room for the floating column on the right (panel above, legend below), so "fit the state"
@@ -520,6 +680,28 @@ require([
     if (state.view && !state.view.destroyed) state.view.padding = framePadding();
   });
   for (const id of ["map", "map-legend"]) resized.observe(document.getElementById(id));
+
+  // A full-width map would catch every scroll on the way down the page. Until the visitor clicks the map,
+  // the wheel scrolls the page and a hint says how to zoom; after a click (or with Ctrl) it zooms the map.
+  function wireWheel() {
+    if (!CFG.wheelZoomNeedsClick) return;
+    const map = document.getElementById("map");
+    const hint = el("div", { class: "map-hint", "aria-hidden": "true" }, "Click the map to zoom with the scroll wheel, or hold Ctrl and scroll");
+    hint.hidden = true;
+    map.parentElement.append(hint);
+    let armed = false;
+    let hideTimer = null;
+    map.addEventListener("pointerdown", () => { armed = true; hint.hidden = true; });
+    map.addEventListener("pointerleave", () => { armed = false; });
+    // Capture phase on the container, so ArcGIS (listening further in) never sees the wheel and the page scrolls
+    map.addEventListener("wheel", (event) => {
+      if (armed || event.ctrlKey || document.fullscreenElement) return;
+      event.stopPropagation();
+      hint.hidden = false;
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => { hint.hidden = true; }, 1600);
+    }, { capture: true });
+  }
 
   function goToTarget(target, { instant = false, seconds = CFG.zoomSeconds, tilt, heading } = {}) {
     const goal = is3d() ? { target, tilt: tilt ?? CFG.tilt, heading: heading ?? CFG.heading } : { target };
@@ -579,7 +761,7 @@ require([
     const heightSelect = el("select", { id: "height-select", disabled: view.type !== "3d" },
       HEIGHTS.map((h) => el("option", { value: h.id }, h.label)));
     heightSelect.value = state.extrude;
-    heightSelect.addEventListener("change", () => { state.extrude = heightSelect.value; restyle(); });
+    heightSelect.addEventListener("change", () => { state.extrude = heightSelect.value; restyle(); growSpikes(); });
 
     const toggle = el("div", { class: "view-toggle", role: "group", "aria-label": "Map type" },
       ["2d", "3d"].map((kind) => {
@@ -597,7 +779,7 @@ require([
       el("summary", {}, "Map style"),
       el("label", { for: "basemap-select" }, "Basemap"),
       basemapSelect,
-      el("label", { for: "height-select" }, "Height (3D only)"),
+      el("label", { for: "height-select" }, CFG.heightStyle === "blocks" ? "Height (3D only)" : "Spikes show (3D only)"),
       heightSelect
     );
     more.open = state.styleOpen ?? false;
@@ -643,16 +825,19 @@ require([
   function moveTip(n, event) {
     const tip = document.getElementById("map-tip");
     const d = n && state.districts.get(n);
-    if (!d || !state.selected || n === state.selected) {
+    const placeFocus = state.focus && state.focus.kind === "place" ? state.focus.place : null;
+    if (!d || !(state.selected || placeFocus) || n === state.selected) {
       tip.hidden = true;
       return;
     }
     const donor = state.focus && state.focus.kind === "donor" ? state.donors.get(state.focus.id) : null;
+    const share = placeFocus && placeFocus.districts.find(([m]) => m === n);
     fill(tip,
       el("strong", {}, `District ${n}`),
       d.legislators.map((l) => el("span", { class: `tip-member party-${l.party}` }, `${l.name} (${l.party})`)),
       donor && donor.districts.has(n) ? el("span", { class: "tip-note" }, `${donor.name} is a top donor here`) : null,
-      el("span", { class: "tip-note" }, "Click to switch to this district")
+      share ? el("span", { class: "tip-note" }, `${shareText(share[1])} of ${placeName(placeFocus)}'s residents live here`) : null,
+      el("span", { class: "tip-note" }, state.selected ? "Click to switch to this district" : "Click to choose this district")
     );
     tip.hidden = false;
     const box = state.view.container.getBoundingClientRect();
@@ -712,6 +897,7 @@ require([
 
   function clearSelection() {
     const changed = state.focus !== null;
+    state.place = null;
     state.selected = null;
     state.previewed = null;
     state.focus = null;
@@ -771,6 +957,7 @@ require([
     }
     state.focus = { kind: "legislator", id, ties };
     restyle();
+    drawTies({ animate: true });
     renderPanel();
     goToDistricts([leg.district, ...ties.map((t) => t.district)]);
     const cross = ties.filter((t) => t.cross_party).length;
@@ -778,11 +965,18 @@ require([
   }
 
   function clearFocus() {
+    const wasPlace = state.focus && state.focus.kind === "place";
+    if (wasPlace) {
+      state.place = null;
+      state.youAreHere = null;
+      drawYouAreHere();
+    }
     state.focus = null;
     restyle();
     renderPanel();
     setStatus("");
     if (state.selected) goToDistrict(state.selected);
+    else if (wasPlace) goHome();
   }
 
   function labelPoint(n) {
@@ -810,34 +1004,47 @@ require([
     return points;
   }
 
-  function drawTies() {
+  // `animate`: the lines grow out of the legislator's district one after another, strongest tie first
+  let tiesDrawing = 0; // bumps on every redraw, so an older animation stops touching the graphics
+  function drawTies({ animate: grow = false } = {}) {
     const view = state.view;
     if (!view) return;
+    const run = ++tiesDrawing;
     view.graphics.removeMany(view.graphics.filter((g) => g.attributes && g.attributes.kind === "tie"));
     const f = state.focus;
     if (!f || f.kind !== "legislator") return;
     const home = state.roster.get(f.id).district;
     const most = Math.max(...f.ties.map((t) => t.shared_donors), 1);
+    const lines = [];
     for (const t of f.ties) {
       if (t.district === home) continue; // a colleague from the same district: listed in the panel
       const color = t.cross_party ? CFG.colors.crossParty : partyColor(t.party);
       const width = CFG.network.minWidth + (t.shared_donors / most) * (CFG.network.maxWidth - CFG.network.minWidth);
-      const path = arcPath(labelPoint(home), labelPoint(t.district), blockHeight(home) + 800, blockHeight(t.district) + 800);
-      const line = is3d()
+      const path = arcPath(labelPoint(home), labelPoint(t.district), barHeight(home) + 800, barHeight(t.district) + 800);
+      const symbol = is3d()
         ? { type: "line-3d", symbolLayers: [{ type: "line", material: { color: withAlpha(color, 0.9) }, size: width, cap: "round" }] }
         : { type: "simple-line", color: withAlpha(color, 0.85), width, cap: "round", style: t.cross_party ? "short-dash" : "solid" };
-      view.graphics.add(new Graphic({
-        geometry: { type: "polyline", paths: [path], hasZ: is3d(), spatialReference: { wkid: 4326 } },
-        symbol: line,
-        attributes: { kind: "tie" },
-      }));
+      const geometry = (part) => ({ type: "polyline", paths: [part], hasZ: is3d(), spatialReference: { wkid: 4326 } });
+      const line = new Graphic({ geometry: geometry(grow ? [path[0], path[0]] : path), symbol, attributes: { kind: "tie" } });
       const end = path[path.length - 1];
-      view.graphics.add(new Graphic({
+      const dot = new Graphic({
         geometry: { type: "point", x: end[0], y: end[1], z: is3d() ? end[2] : undefined, spatialReference: { wkid: 4326 } },
         symbol: { type: "simple-marker", color, size: 9, outline: { color: "white", width: 1.5 } },
         attributes: { kind: "tie" },
-      }));
+      });
+      view.graphics.add(line);
+      if (!grow) view.graphics.add(dot);
+      lines.push({ line, dot, path, geometry });
     }
+    if (!grow || !animated("ties")) {
+      if (grow) lines.forEach(({ line, path, geometry, dot }) => { line.geometry = geometry(path); view.graphics.add(dot); });
+      return;
+    }
+    lines.forEach(({ line, dot, path, geometry }, i) => {
+      wait(i * 90)
+        .then(() => animate(0.9, (t) => { if (run === tiesDrawing) line.geometry = geometry(partialPath(path, t)); }))
+        .then(() => { if (run === tiesDrawing) view.graphics.add(dot); });
+    });
   }
 
   // ---------- "You are here" dot ----------
@@ -912,38 +1119,178 @@ require([
   }
 
   // ---------- Search ----------
+  //
+  // Suggestions come from data on our own site (instant, nothing sent anywhere): cities, towns, communities,
+  // ZIP codes and counties from data/places.json, districts, and legislators. Only a street address goes to
+  // Esri's geocoder, after the visitor presses Enter or picks "Look up this address".
 
-  async function find(query) {
-    stopTour();
-    const text = query.trim();
-    if (!text) return;
-    const legislators = [...state.roster.values()];
+  const KIND_LABEL = { city: "City", town: "Town", community: "Community", zip: "ZIP code", county: "County" };
+  const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 
-    const number = text.match(/^(?:district\s*|ld\s*)?(\d{1,2})$/i) || text.match(/District (\d{1,2})\)$/);
-    if (number) {
+  function loadPlaces() {
+    state.placeIndex ??= loadJSON("data/places.json")
+      .then((data) => data.places.map((p) => ({ ...p, key: fold(p.name) })))
+      .catch(() => []);
+    return state.placeIndex;
+  }
+
+  const placeName = (p) => (p.kind === "zip" ? `ZIP ${p.name}` : p.name);
+  const shareText = (pct) => (pct < 1 ? "Under 1%" : `${pct}%`);
+  const districtList = (p) => {
+    const ns = p.districts.map(([n]) => n);
+    return ns.length === 1 ? `District ${ns[0]}` : `Districts ${ns.slice(0, 4).join(", ")}${ns.length > 4 ? ` +${ns.length - 4}` : ""}`;
+  };
+
+  // Up to 8 suggestions for what's typed so far, best first
+  async function suggestions(text) {
+    const q = fold(text);
+    if (!q) return [];
+    const out = [];
+    const number = q.match(/^(?:district |ld )?(\d{1,2})$/);
+    if (number && state.districts.has(Number(number[1]))) {
       const n = Number(number[1]);
-      if (state.districts.has(n)) {
-        select(n);
-        setStatus(`Showing District ${n}.`);
-      } else {
-        setStatus("Washington's districts are numbered 1 to 49.");
+      out.push({ kind: "district", n, label: `District ${n}`, meta: state.districts.get(n).legislators.map((l) => l.name).join(", ") });
+    }
+    const places = await loadPlaces();
+    if (/^\d{3,5}$/.test(q)) {
+      for (const p of places) if (p.kind === "zip" && p.key.startsWith(q) && out.length < 8) out.push({ kind: "place", place: p });
+    } else if (q.length >= 2 && !/^\d/.test(q)) {
+      const starts = [];
+      const words = [];
+      for (const p of places) {
+        if (p.kind === "zip") continue;
+        if (p.key.startsWith(q)) starts.push(p);
+        else if (p.key.includes(` ${q}`)) words.push(p); // "lake" finds "Moses Lake"
       }
-      return;
+      // places.json is sorted by population, so bigger places come first; but "Spokane" means the city
+      // more often than the county, so counties follow the cities and towns that match
+      const byKind = (list) => [...list.filter((p) => p.kind !== "county"), ...list.filter((p) => p.kind === "county")];
+      for (const p of [...byKind(starts), ...byKind(words)].slice(0, 6)) out.push({ kind: "place", place: p });
+      for (const leg of state.roster.values()) {
+        if (out.length >= 8) break;
+        if (fold(leg.name).split(" ").some((w) => w.startsWith(q)) || fold(leg.name).startsWith(q)) {
+          out.push({ kind: "legislator", leg, label: leg.name, meta: `${leg.chamber === "Senate" ? "Senator" : "Representative"} · District ${leg.district}` });
+        }
+      }
     }
+    // Anything that might be an address: offer to look it up (always last)
+    if (q.length >= 4 && ((/\d/.test(q) && /[a-z]/.test(q)) || out.length === 0)) {
+      out.push({ kind: "address", text: text.trim(), label: `Look up “${text.trim()}”`, meta: "Street address" });
+    }
+    return out.slice(0, 8);
+  }
 
-    const lower = text.toLowerCase();
-    const matches = legislators.filter((l) => l.name.toLowerCase().includes(lower));
-    if (matches.length === 1) {
-      select(matches[0].district);
-      setStatus(`${matches[0].name} represents District ${matches[0].district}.`);
-      return;
-    }
-    if (matches.length > 1) {
-      setStatus(`${matches.length} legislators match: ${matches.slice(0, 5).map((l) => `${l.name} (District ${l.district})`).join(", ")}${matches.length > 5 ? "…" : ""}. Pick one from the list.`);
-      return;
-    }
+  function choose(s) {
+    stopTour();
+    if (s.kind === "district") { state.place = null; select(s.n); setStatus(`Showing District ${s.n}.`); }
+    else if (s.kind === "legislator") { state.place = null; select(s.leg.district); setStatus(`${s.leg.name} represents District ${s.leg.district}.`); }
+    else if (s.kind === "place") showPlaceDistricts(s.place);
+    else lookUpAddress(s.text);
+  }
 
-    // Otherwise treat it as an address or a place name
+  // A city, ZIP code or county: light up every district it falls in. With only one, go straight there.
+  function showPlaceDistricts(p) {
+    state.place = p;
+    state.youAreHere = p.at;
+    drawYouAreHere();
+    if (p.districts.length === 1) {
+      select(p.districts[0][0]);
+      setStatus(`${placeName(p)} is entirely in District ${p.districts[0][0]}. The dot marks the middle of where its residents live.`);
+      return;
+    }
+    state.selected = null;
+    state.previewed = null;
+    highlightHover();
+    highlightSelected();
+    state.focus = { kind: "place", place: p };
+    restyle();
+    renderPanel();
+    goToDistricts(p.districts.map(([n]) => n));
+    setParam("d", null);
+    setStatus(`${placeName(p)} is split among ${p.districts.length} districts. Type your street address to find your exact one, or pick a district.`);
+  }
+
+  // The search box: a combobox (ARIA pattern) with a list of suggestions under it
+  function wireSearch() {
+    const input = document.getElementById("find-input");
+    const list = document.getElementById("find-suggestions");
+    let items = [];
+    let active = -1;
+    let typed = 0;
+
+    const close = () => {
+      list.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+      active = -1;
+    };
+    const highlight = (i) => {
+      active = i;
+      [...list.children].forEach((li, j) => li.setAttribute("aria-selected", String(j === i)));
+      if (i >= 0) input.setAttribute("aria-activedescendant", list.children[i].id);
+      else input.removeAttribute("aria-activedescendant");
+    };
+    const pick = (i) => {
+      const s = items[i];
+      if (!s) return;
+      input.value = s.kind === "place" ? placeName(s.place) : s.kind === "address" ? s.text : s.label;
+      close();
+      choose(s);
+    };
+
+    const row = (s, i) => {
+      let label = s.label;
+      let meta = s.meta;
+      if (s.kind === "place") {
+        const p = s.place;
+        label = p.kind === "zip" ? `${p.name}${p.town ? ` · ${p.town}` : ""}` : p.name;
+        meta = `${KIND_LABEL[p.kind]}${p.kind !== "county" ? ` · ${p.county}` : ""} · ${districtList(p)}`;
+      }
+      const li = el("li", { id: `find-option-${i}`, role: "option", class: `suggestion suggestion-${s.kind}`, "aria-selected": "false" },
+        el("span", { class: "suggestion-label" }, label),
+        el("span", { class: "suggestion-meta" }, meta));
+      li.addEventListener("mousedown", (event) => { event.preventDefault(); pick(i); }); // before the input loses focus
+      li.addEventListener("mousemove", () => { if (active !== i) highlight(i); });
+      return li;
+    };
+
+    input.addEventListener("focus", loadPlaces, { once: true });
+    input.addEventListener("input", async () => {
+      const run = ++typed;
+      const found = await suggestions(input.value);
+      if (run !== typed) return; // a newer keystroke already answered
+      items = found;
+      list.replaceChildren(...items.map(row));
+      list.hidden = items.length === 0;
+      input.setAttribute("aria-expanded", String(!list.hidden));
+      highlight(items.length && items[0].kind !== "address" ? 0 : -1);
+    });
+    input.addEventListener("keydown", (event) => {
+      if (list.hidden) return;
+      if (event.key === "ArrowDown") { event.preventDefault(); highlight((active + 1) % items.length); }
+      else if (event.key === "ArrowUp") { event.preventDefault(); highlight((active - 1 + items.length) % items.length); }
+      else if (event.key === "Escape") close();
+    });
+    input.addEventListener("blur", () => setTimeout(close, 100));
+
+    document.getElementById("find-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!list.hidden && active >= 0) { pick(active); return; }
+      close();
+      const text = input.value.trim();
+      if (!text) return;
+      const found = await suggestions(text);
+      const exact = found.find((s) => s.kind === "place" && fold(s.place.name) === fold(text))
+        || found.find((s) => s.kind === "district" || s.kind === "legislator" && fold(s.leg.name) === fold(text));
+      if (exact) choose(exact);
+      else if (found[0] && found[0].kind !== "address" && !/\d/.test(text)) choose(found[0]);
+      else lookUpAddress(text);
+    });
+  }
+
+  async function lookUpAddress(text) {
+    stopTour();
+    state.place = null;
     setStatus("Looking up that address…");
     try {
       const results = await locator.addressToLocations(GEOCODER, {
@@ -954,7 +1301,7 @@ require([
         outSpatialReference: { wkid: 4326 },
       });
       if (!results.length || results[0].score < 80) {
-        setStatus(`We couldn't find "${text}". Try a street address with the city, a district number, or a legislator's name.`);
+        setStatus(`We couldn't find "${text}". Try a street address with the city, a city or ZIP code, or a legislator's name.`);
         return;
       }
       showPlace(results[0].location.x, results[0].location.y, results[0].address);
@@ -983,12 +1330,23 @@ require([
     const legend = document.getElementById("map-legend");
     const swatch = (color, text) => el("li", {}, el("span", { class: "swatch", style: `background: ${color}` }), text);
     const lineKey = (color, text, dashed) => el("li", {}, el("span", { class: `line-key${dashed ? " dashed" : ""}`, style: `color: ${color}` }), text);
-    const height = extruded()
+    const height = hasHeight()
       ? el("p", { class: "legend-height" },
-          el("span", { class: "height-icon", "aria-hidden": "true" }),
-          `Height shows ${state.extrude === "money" ? "money raised" : "the share from individual donors"}: twice as tall means twice as much.`)
+          el("span", { class: `height-icon${spikes() ? " spike-icon" : ""}`, "aria-hidden": "true" }),
+          `${spikes() ? "Spike height" : "Height"} shows ${state.extrude === "money" ? "money raised" : "the share from individual donors"}: twice as tall means twice as much.`)
       : null;
     const f = state.focus;
+
+    if (f && f.kind === "place") {
+      fill(legend,
+        el("p", { class: "legend-title" }, `Districts that include ${placeName(f.place)}`,
+          el("span", { class: "legend-note" }, " · hover one to see its share of the residents")),
+        el("ul", { class: "legend-items" },
+          swatch(CFG.colors.focus, plural(f.place.districts.length, "district")),
+          swatch(CFG.colors.dimmed, "Other districts")),
+        height);
+      return;
+    }
 
     if (f && f.kind === "donor") {
       const donor = state.donors.get(f.id);
@@ -1133,24 +1491,36 @@ require([
 
   function renderPanel() {
     const panel = document.getElementById("district-panel");
+    if (!state.selected && state.focus && state.focus.kind === "place") {
+      fill(panel, placePanel(state.focus.place));
+      return;
+    }
     const n = state.selected ?? state.previewed;
     const d = state.districts.get(n);
     if (!d) {
       fill(panel, overviewPanel());
       return;
     }
+    const fromPlace = state.selected === n && state.place && state.place.districts.length > 1
+      && state.place.districts.find(([m]) => m === n);
     const isSelected = state.selected === n;
     const total = d.money ? d.money.total_raised : null;
     const share = individualsShare(d);
     const donors = (d.money && d.money.top_donors) || [];
 
     fill(panel,
+      fromPlace
+        ? el("button", { type: "button", class: "link-button back-to-place", "data-back-to-place": "" },
+            `← All ${state.place.districts.length} districts in ${placeName(state.place)}`)
+        : null,
       el("div", { class: "panel-head" },
         el("span", { class: "panel-number", "aria-hidden": "true" }, n),
         el("div", {},
           el("p", { class: "panel-kicker" }, isSelected ? "Selected district" : "District"),
           el("h2", {}, `Legislative District ${n}`),
-          el("p", { class: "panel-area" }, `${d.props.area_sq_mi.toLocaleString("en-US")} square miles · borders ${d.props.neighbors.length} districts`)
+          el("p", { class: "panel-area" }, fromPlace
+            ? `${shareText(fromPlace[1])} of ${placeName(state.place)}'s residents live here`
+            : `${d.props.area_sq_mi.toLocaleString("en-US")} square miles · borders ${d.props.neighbors.length} districts`)
         )
       ),
       isSelected ? focusBlock() : null,
@@ -1187,6 +1557,7 @@ require([
       else if (t.dataset.ties) focusLegislator(t.dataset.ties);
       else if (t.dataset.district) select(Number(t.dataset.district));
       else if ("clearFocus" in t.dataset) clearFocus();
+      else if ("backToPlace" in t.dataset) showPlaceDistricts(state.place);
       else if ("clearSelection" in t.dataset) { stopTour(); clearSelection(); goHome(); }
     });
     // Hovering or focusing a donor marks the legislators it gave to
@@ -1198,6 +1569,33 @@ require([
     panel.addEventListener("mouseover", mark);
     panel.addEventListener("focusin", mark);
     panel.addEventListener("mouseleave", () => mark({ target: panel }));
+  }
+
+  // A city, ZIP code or county that spans several districts: each district, its share of the residents,
+  // and who represents it
+  function placePanel(p) {
+    const people = p.pop.toLocaleString("en-US");
+    return [
+      el("p", { class: "panel-kicker" }, `${KIND_LABEL[p.kind]}${p.kind !== "county" ? ` · ${p.county}` : ""}`),
+      el("h2", {}, p.kind === "zip" && p.town ? `ZIP ${p.name} (${p.town})` : placeName(p)),
+      el("p", { class: "panel-area" }, `${people} residents in ${plural(p.districts.length, "district")}`),
+      el("ol", { class: "place-districts" }, p.districts.map(([n, pct]) => {
+        const d = state.districts.get(n);
+        return el("li", {},
+          el("button", { type: "button", class: "place-district", "data-district": n },
+            el("span", { class: "place-number", "aria-hidden": "true" }, n),
+            el("span", { class: "place-body" },
+              el("span", { class: "place-line" },
+                el("strong", {}, `District ${n}`),
+                el("span", { class: "place-share" }, `${shareText(pct)} of residents`)),
+              el("span", { class: "place-bar", "aria-hidden": "true" }, el("span", { style: `width: ${Math.max(pct, 1)}%` })),
+              el("span", { class: "place-members" }, d.legislators.map((l) => `${l.name} (${l.party})`).join(" · ")))));
+      })),
+      el("p", { class: "panel-note" },
+        "Not sure which is yours? Type your street address in the search box: it finds your exact district. ",
+        "Shares count where people live (2020 Census), not land area."),
+      el("button", { type: "button", class: "link-button", "data-clear-focus": "" }, "Clear and show the whole state"),
+    ];
   }
 
   function overviewPanel() {
@@ -1216,10 +1614,11 @@ require([
         el("li", {}, "Hover a district to see who represents it."),
         el("li", {}, "Click it to fly in and see its top donors."),
         el("li", {}, "Click a donor to light up everywhere it gives, or \"Donor ties\" to see who shares a legislator's donors."),
+        el("li", {}, "Don't know your district? Search for your city, town or ZIP code."),
         el("li", {}, "In 3D, hold right-click (or Ctrl) and drag to tilt and spin.")
       ),
       all.length ? el("div", { class: "panel-money" },
-        el("p", { class: "panel-label" }, "The Legislature, 2025–26"),
+        el("p", { class: "panel-label" }, "The Legislature, 2026 session"),
         el("ul", { class: "chamber-counts" }, row("Senate"), row("House"))
       ) : null,
       widest ? el("div", { class: "panel-money" },
@@ -1244,15 +1643,6 @@ require([
       )
     );
     document.getElementById("district-list").replaceChildren(el("ul", { class: "district-grid" }, tiles));
-  }
-
-  function fillSearchOptions() {
-    const options = [];
-    for (let n = 1; n <= 49; n++) options.push(`District ${n}`);
-    for (const leg of [...state.roster.values()].sort((a, b) => a.name.localeCompare(b.name))) {
-      options.push(`${leg.name} (${leg.chamber === "Senate" ? "Senator" : "Representative"}, District ${leg.district})`);
-    }
-    document.getElementById("find-options").replaceChildren(...options.map((value) => el("option", { value })));
   }
 
   function showLoading() { document.getElementById("map-loading").hidden = false; }
@@ -1298,21 +1688,17 @@ require([
       renderList();
       renderPanel();
       wirePanel();
-      fillSearchOptions();
-      document.getElementById("find-form").addEventListener("submit", (event) => {
-        event.preventDefault();
-        find(document.getElementById("find-input").value);
-      });
+      wireSearch();
+      wireWheel();
       document.getElementById("locate").addEventListener("click", locate);
       document.getElementById("tour").addEventListener("click", runTour);
 
       state.layer = buildLayer(geo);
-      state.map = new EsriMap({
-        ground: new Ground({ layers: CFG.terrain3d ? [new ElevationLayer({ url: TERRAIN })] : [] }),
-        layers: [state.layer],
-      });
+      state.map = new EsriMap({ layers: [state.layer] });
       setBasemap(state.basemap);
       await makeView(kind, { intro: true });
+      // Fetch the search data while the visitor looks at the map, so the first suggestion is instant
+      (window.requestIdleCallback || setTimeout)(loadPlaces);
     } catch (error) {
       console.error(error);
       hideLoading();

@@ -59,6 +59,19 @@ function stateFrameLayer({ GraphicsLayer, Graphic, Color }, outlineGeo, { dark =
   });
 }
 
+// The basemap's own layers: the base map, plus (for "Shaded relief") the hillshade blended over it like
+// ink on paper, so mountains darken the map instead of covering it. In 3D, blending roughly halved the
+// frame rate in our tests, so there the hillshade is simply laid over, half see-through.
+function baseLayers(TileLayer, look, { is3d = false } = {}) {
+  const layers = [new TileLayer({ url: look.base })];
+  if (look.relief) {
+    layers.push(is3d
+      ? new TileLayer({ url: look.relief, opacity: 0.35 })
+      : new TileLayer({ url: look.relief, blendMode: "multiply", opacity: 0.55 }));
+  }
+  return layers;
+}
+
 // The basemap's place names, as an ordinary layer. Basemap reference layers always draw above
 // everything, including the cover, which would leave Portland and Vancouver floating outside the state.
 function referenceLayer(TileLayer, look) {
