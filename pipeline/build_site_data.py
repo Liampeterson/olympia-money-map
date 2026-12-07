@@ -278,7 +278,7 @@ def build_profiles(roster, c, orgs):
             "by_type": by_type(rows),
             "individuals": {"count": int(person_key[people.amount > 0].nunique()), "total": whole(people.amount.sum())},
             "connected": connected,
-            "personal_network": {"nodes": [], "edges": []},  # filled in by the network step
+            "personal_network": {"ties": [], "donors": []},  # filled in by build_network.py
         })
 
     for district, members in roster.groupby("district"):
@@ -337,10 +337,10 @@ def privacy_check(contrib, roster):
         data = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             continue
-        # Donor names published anywhere: top-donor lists, plus organization nodes
-        # (id "org-...") in the network files and in each legislator's personal network
+        # Donor names published anywhere: top-donor lists, organization nodes (id "org-...") in the
+        # network files, and the donors in each legislator's personal network
         published = [d["name"] for d in data.get("top_donors", [])]
-        for nodes in (data.get("nodes", []), data.get("personal_network", {}).get("nodes", [])):
+        for nodes in (data.get("nodes", []), data.get("personal_network", {}).get("donors", [])):
             published += [n["label"] for n in nodes if str(n.get("id", "")).startswith("org-")]
         for name in published:
             if name.upper() in people_only:

@@ -81,16 +81,32 @@ The pipeline writes these files into `site/data/`. The pages read only these fil
     {"id": "leg-1077", "name": "[Name]", "party": "R", "score": 3.2, "shared_donors": 14, "cross_party": true}
   ],
   "personal_network": {
-    "nodes": [
-      {"id": "leg-1002", "label": "[Name]", "kind": "legislator", "party": "D"},
-      {"id": "org-0042", "label": "Example Union", "kind": "donor", "type": "Labor"}
+    "ties": [
+      {"id": "leg-25525", "name": "Drew Stokesbary", "party": "R", "chamber": "House", "district": 31,
+       "score": 9.3422, "shared_donors": 145, "top_donors": ["org-02458", "org-00964", "org-03049"]}
     ],
-    "edges": [
-      {"source": "org-0042", "target": "leg-1002", "amount": 2400}
+    "donors": [
+      {"id": "org-02458", "label": "Washington Ambulatory Surgery Center Association Pac", "type": "PACs", "reach": 2}
     ]
   }
 }
 ```
+
+### `personal_network`
+
+Written by `pipeline/build_network.py` (step 9). Read by the profile page's "Who shares <name>'s donors" section (`js/personal-network.js`).
+Party and caucus committees are left out; only organizations appear.
+
+| Field | Meaning |
+| --- | --- |
+| `ties` | Up to 8 colleagues, strongest first, by tie score on the **full** legislator network (not the drawn backbone). Ties in score are broken by name |
+| `ties[].score` | Tie score (Newman weighting, see Network files), 4 decimals |
+| `ties[].shared_donors` | Plain count of organizations that gave to both |
+| `ties[].top_donors` | Up to 3 donor ids: the shared organizations that fund the **fewest** legislators (they add the most to the score). Ties broken by name |
+| `donors` | Every donor named in `top_donors`, once each, sorted by `reach` (fewest first), then name |
+| `donors[].reach` | Number of seated legislators the organization gave to |
+
+Appointed members with no campaign get `{"ties": [], "donors": []}`.
 
 ## Network files
 

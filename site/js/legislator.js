@@ -226,27 +226,10 @@ function fundingChart(byType) {
         )
       ),
 
-      el("section", { class: "profile-panel" },
-
-        el("span", { class: "section-label" },
-          "Network explorer"
-        ),
-
-        el("h2", {}, "Donor network"),
-
-        el("p", {},
-          "Visualize the financial relationships between legislators and organizations."
-        ),
-
-        el("div", {
-          id: "personal-network",
-          class: "placeholder"
-        }, data.personal_network.nodes.length
-          ? `${data.personal_network.nodes.length} nodes and ${data.personal_network.edges.length} connections.`
-          : "Network visualization currently unavailable."
-        )
-      )
+      el("section", { id: "personal-network", class: "profile-panel" })
     );
+
+    renderPersonalNetwork(document.getElementById("personal-network"), data);
 
   } catch (error) {
     showError(error);

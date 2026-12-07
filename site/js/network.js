@@ -705,6 +705,8 @@ function donorCard(view, n) {
     for (const v of Object.values(views)) { v.headlineText = headline(v); placeNodes(v); }
     buildPage(legs.pulled);
     renderAll();
+    // Links from other pages (e.g. network.html#methods-score) open that methods subsection
+    if (location.hash.startsWith("#methods-")) openMethod(location.hash.slice(1));
   } catch (error) {
     showError(error);
   }
