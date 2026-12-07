@@ -417,12 +417,14 @@ function renderGraph() {
     hits.append(svg("circle", { class: "net-hit", cx: px(n).toFixed(1), cy: py(n).toFixed(1), r: (r + 4 / k).toFixed(2), "data-id": n.id }));
   }
 
-  // Labels: the 7 largest nodes, or the selection and its 6 largest neighbors
+  // Labels (Donors view only; legislator names show on hover):
+  // the 7 largest nodes, or the selection and its 6 largest neighbors
   const key = measure(view).key;
   const bySize = (a, b) => b[key] - a[key];
-  const labelled = sel
-    ? [view.byId.get(sel), ...[...neighbors].map((id) => view.byId.get(id)).sort(bySize).slice(0, NEIGHBOR_LABELS)]
-    : [...visible].sort(bySize).slice(0, LABEL_COUNT);
+  const labelled = view.kind === "legislators" ? []
+    : sel
+      ? [view.byId.get(sel), ...[...neighbors].map((id) => view.byId.get(id)).sort(bySize).slice(0, NEIGHBOR_LABELS)]
+      : [...visible].sort(bySize).slice(0, LABEL_COUNT);
   const labels = svg("g");
   const fontSize = 13 / k;
   const placed = [];  // label boxes already drawn, to nudge the next one up or down instead of overlapping
