@@ -241,13 +241,16 @@ function buildPage(pulled) {
   const card = el("div", { class: "net-card" }, ui.explainer, ui.headline, ui.legend, wrap, ui.note);
   const panel = el("aside", { class: "net-panel", "aria-label": "Controls and details" }, ui.controls, search, ui.detail);
 
+  ui.methods = methodsSection(pulled);
+
   document.getElementById("app").replaceChildren(
     el("h1", {}, "Who is funded by the same donors"),
     el("p", { class: "net-intro" },
       `Organizations that gave to the 147 members of the Washington Legislature seated for the 2026 session, from Public Disclosure Commission reports (pulled ${pulled}). ` +
       "Individual donors and party or caucus committees are left out. Both views are built from the same records: each organization's contributions to each legislator."),
     el("div", { class: "net-bar" }, tablist, reset),
-    el("div", { class: "net-main", id: "net-tabpanel", role: "tabpanel" }, card, panel)
+    el("div", { class: "net-main", id: "net-tabpanel", role: "tabpanel" }, card, panel),
+    ui.methods
   );
 
   // Graph interaction: hover shows a tooltip, click selects, click on empty space clears
@@ -269,6 +272,55 @@ function buildPage(pulled) {
     if (e.key === "Escape" && state.selected) select(null);
   });
   new ResizeObserver(() => renderGraph()).observe(ui.svg);
+}
+
+// ---------------------------------------------------------------- methods section
+
+// One collapsed <details> per subsection. Ids let the "How is this calculated?" links open them.
+function methodsSection(pulled) {
+  const totalTies = fmtInt(views.legislators.data.total_ties);
+  const baseline = Math.round(views.donors.data.baseline_dem_share * 100);
+  const parts = [
+    ["methods-included", "Who and what is included",
+      `The 147 members seated at the start of the 2026 session (Jan 12, 2026), and every organization that gave to their winning campaigns, as reported to the Public Disclosure Commission (pulled ${pulled}). Individual donors and party or caucus committees are left out. Each member is counted with the campaign that won the seat they held in January 2026. Appointed members with no such campaign appear with no ties.`],
+    ["methods-score", "How a tie is scored",
+      "Two legislators are tied when at least one organization gave to both. Each shared organization adds to the tie, but not equally: an organization that funds n legislators adds 1 ÷ (n − 1) to each pair it connects. A donor that funds only two legislators adds a full point to their tie. One that funds 100 adds about 0.01. This way a niche donor shared by two people counts for more than a donor who gives to everyone. In the Donors view the same rule runs the other way: two organizations are tied by each legislator they both fund."],
+    ["methods-drawn", "Why only some ties are drawn",
+      `Almost every pair of legislators shares at least one donor (${totalTies} ties among 147 people), which would draw as a solid blur. The graph shows each legislator's 8 strongest ties (each organization's 5 in the Donors view). All measures are calculated on the full network, not just the ties drawn.`],
+    ["methods-shared", "Shared donors",
+      "The number of organizations that gave to this legislator and to at least one colleague. It also equals the sum of the legislator's tie scores, because each shared donor splits exactly one point among the colleagues it funds."],
+    ["methods-bridge", "Bridge role",
+      "Strong ties are treated as short distances (distance = 1 ÷ tie score). For every pair of legislators, the shortest route between them is found. It can be their direct tie, or a path through others when that adds up shorter. A legislator's bridge role is the share of all those shortest routes that pass through them. A score of 0 means no shortest route runs through them. Because nearly everyone is directly tied, this measure mostly rewards legislators with many very strong ties; it is more distinctive in the Donors view."],
+    ["methods-reach", "Reach and lean (Donors view)",
+      `Reach is the number of seated legislators an organization gave to. Lean compares the share of its recipients who are Democrats with the Legislature as a whole (${baseline}% Democrats), so grey means it gives in the same proportions as the Legislature, not 50/50.`],
+    ["methods-names", "How names were cleaned",
+      "Campaigns type donor names themselves, so one organization can appear under several spellings. That would make it look like several small donors and inflate tie scores. We merged spellings by hand in three review rounds, starting with the ones that most affected the strongest ties. An association and its own PAC count as one donor. Smaller spelling variants remain."],
+    ["methods-limits", "What this does and doesn't show",
+      "A shared donor means two legislators received money from the same organization. It does not show coordination, influence or how anyone votes. The strongest ties are the most reliable results; the exact order of lower-ranked ties can shift with further name cleanup."],
+  ];
+  return el("section", { class: "net-methods", "aria-labelledby": "methods-heading" },
+    el("h2", { id: "methods-heading" }, "How these measures are calculated"),
+    parts.map(([id, title, text]) =>
+      el("details", { id, class: "net-method" }, el("summary", {}, title), el("p", {}, text)))
+  );
+}
+
+// Which subsection explains each "Size by" choice
+const METHOD_FOR = { weighted_degree: "methods-shared", betweenness: "methods-bridge", reach: "methods-reach" };
+
+function openMethod(id) {
+  const details = document.getElementById(id);
+  if (!details) return;
+  details.open = true;
+  details.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  details.querySelector("summary").focus({ preventScroll: true });
+}
+
+function methodLink(key) {
+  const id = METHOD_FOR[key];
+  const a = el("a", { href: `#${id}`, class: "net-method-link" }, "How is this calculated?");
+  a.addEventListener("click", (e) => { e.preventDefault(); openMethod(id); });
+  return a;
 }
 
 // ---------------------------------------------------------------- state changes
@@ -327,7 +379,7 @@ function toggleGroup(name, title, options, currentValue, onPick, help) {
       return b;
     })
   );
-  return el("div", { class: "net-control" }, el("h2", {}, title), group, help ? el("p", { class: "net-help" }, help) : null);
+  return el("div", { class: "net-control" }, el("h2", {}, title), group, help ? el("p", { class: "net-help" }, ...[].concat(help)) : null);
 }
 
 function renderControls() {
@@ -338,7 +390,7 @@ function renderControls() {
       MEASURES[view.kind].map((m) => ({ value: m.key, label: m.label })),
       state.size[view.kind],
       (v) => { state.size[view.kind] = v; renderControls(); renderGraph(); renderDetail(); },
-      measure(view).help),
+      [measure(view).help, " ", methodLink(measure(view).key)]),
   ];
   if (view.kind === "donors") {
     parts.push(toggleGroup("color", "Color by",

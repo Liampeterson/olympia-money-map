@@ -254,3 +254,34 @@
 .net-ties .net-row { grid-template-columns: 0.7rem minmax(0, 1fr) auto; }
 .net-note-box { background: var(--note); padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.95rem; }
 .net-profile-link { display: inline-block; margin-top: var(--space-2); font-weight: 600; }
+
+/* ---------- Methods: "How these measures are calculated" ---------- */
+
+.net-method-link { white-space: nowrap; font-weight: 500; }
+
+.net-methods { margin-top: var(--space-4); max-width: 860px; }
+.net-methods h2 { margin-bottom: var(--space-1); }
+.net-method { border-bottom: 1px solid var(--rule); scroll-margin-top: var(--space-2); }
+.net-method:first-of-type { border-top: 1px solid var(--rule); }
+.net-method summary {
+  cursor: pointer;
+  padding: 0.7rem 0;
+  font-weight: 600;
+  font-size: 1.05rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.net-method summary::-webkit-details-marker { display: none; }
+.net-method summary::before {
+  content: "+";
+  width: 1.2rem;
+  flex-shrink: 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--evergreen);
+}
+.net-method[open] summary::before { content: "−"; }
+.net-method summary:hover { color: var(--evergreen-dark); }
+.net-method p { margin: 0 0 var(--space-2) 1.8rem; color: var(--ink); }

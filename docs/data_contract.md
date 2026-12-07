@@ -23,7 +23,7 @@ The pipeline writes these files into `site/data/`. The pages read only these fil
 - Unknown values are `null`, never left out.
 - Legislator ids are `leg-<number>`, from the Legislature's member id. Donor ids are `org-<number>`, assigned by the pipeline.
 - **No field ever holds an individual donor's name, address or employer.** Individuals appear only as counts and totals.
-- Every file includes `"snapshot": "2025–26 Legislature"` and `"pulled"`, the date the data was downloaded.
+- Every file includes `"snapshot": "2026 session (members as of Jan 12, 2026)"` and `"pulled"`, the date the data was downloaded.
 
 ## `legislators.json`
 
