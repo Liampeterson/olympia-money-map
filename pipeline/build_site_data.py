@@ -211,6 +211,12 @@ def prepare_contributions(contrib, roster):
     names = names.reset_index(drop=True)
     names["donor_id"] = ["org-" + str(i + 1).zfill(5) for i in range(len(names))]
     names["org_name"] = names.contributor_name.map(tidy_case)
+    # Hand-picked display names: data/reference/donor_display_names.csv with columns org_key,display_name
+    display = REF / "donor_display_names.csv"
+    if display.exists():
+        d = pd.read_csv(display, dtype=str).dropna()
+        fixed = names.org_key.map(dict(zip(d.org_key, d.display_name)))
+        names["org_name"] = fixed.fillna(names.org_name)
     orgs = orgs.merge(names[["org_key", "donor_id", "org_name"]], on="org_key")
     # An organization's type is its most common code
     org_type = orgs.groupby("donor_id").donor_type.agg(lambda s: s.mode().iat[0]).rename("org_type")
@@ -329,18 +335,27 @@ def privacy_check(contrib, roster):
     hits, review = [], set()
     for path in OUT.rglob("*.json"):
         data = json.loads(path.read_text(encoding="utf-8"))
-        for donor in data.get("top_donors", []):
-            if donor["name"].upper() in people_only:
-                hits.append(f"{path}: {donor['name']}")
-            elif looks_like_person(donor["name"]):
-                review.add(donor["name"])
+        if not isinstance(data, dict):
+            continue
+        # Donor names published anywhere: top-donor lists, plus organization nodes
+        # (id "org-...") in the network files and in each legislator's personal network
+        published = [d["name"] for d in data.get("top_donors", [])]
+        for nodes in (data.get("nodes", []), data.get("personal_network", {}).get("nodes", [])):
+            published += [n["label"] for n in nodes if str(n.get("id", "")).startswith("org-")]
+        for name in published:
+            if name.upper() in people_only:
+                hits.append(f"{path}: {name}")
+            elif looks_like_person(name):
+                review.add(name)
     pd.DataFrame({"name": sorted(review)}).to_csv(REF / "donor_names_to_review.csv", index=False)
     return hits, sorted(review)
 
 
 # ---------------------------------------------------------------- main
 
-def main():
+def load_raw():
+    """Read the two PDC files: the campaign summary and the legislative contribution rows.
+    Shared with build_network.py so both scripts read the raw data the same way."""
     summary_path = find_one("*Campaign_Finance_Summary*.csv")
     contrib_path = find_one("Contributions_to_Candidates*.csv")
     print(f"Reading {summary_path.name}")
@@ -350,6 +365,11 @@ def main():
                           usecols=["filer_id", "election_year", "office", "party", "amount", "code",
                                    "contributor_category", "contributor_name", "contributor_zip"])
     contrib = contrib[contrib.office.isin(LEG_OFFICES)]
+    return summary, contrib
+
+
+def main():
+    summary, contrib = load_raw()
 
     roster, problems = build_roster(summary, contrib)
     REF.mkdir(parents=True, exist_ok=True)
