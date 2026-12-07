@@ -191,8 +191,9 @@ require([
   "esri/rest/locator",
   "esri/core/reactiveUtils",
   "esri/geometry/support/webMercatorUtils",
+  "esri/symbols/support/symbolUtils",
 ], (esriConfig, EsriMap, MapView, Basemap, TileLayer, FeatureLayer, GraphicsLayer,
-    Graphic, Color, Extent, locator, reactiveUtils, webMercatorUtils) => {
+    Graphic, Color, Extent, locator, reactiveUtils, webMercatorUtils, symbolUtils) => {
 
   if (CFG.apiKey) esriConfig.apiKey = CFG.apiKey;
 
@@ -594,13 +595,14 @@ require([
 
   // ---------- Animation helpers ----------
 
-  // Calls step(t) with t from 0 to 1 on each animation frame, eased; resolves when done
+  // Calls step(t) with t from 0 to 1 on each animation frame, eased; resolves when done.
+  // A step that returns false ends the animation early.
   function animate(seconds, step, ease = (t) => 1 - (1 - t) ** 3) {
     return new Promise((resolve) => {
       const start = performance.now();
       const frame = (now) => {
         const t = Math.min((now - start) / (seconds * 1000), 1);
-        step(ease(t));
+        if (step(ease(t)) === false) return resolve();
         if (t < 1) requestAnimationFrame(frame);
         else resolve();
       };
@@ -643,51 +645,119 @@ require([
   async function drawStateIn({ fade = false } = {}) {
     const lines = state.frame.graphics.filter((g) => g.geometry.type === "polyline").toArray();
     await drawLines(lines, 1.8, (t) => { if (fade) state.layer.opacity = Math.min(1, t * 1.4); });
-    state.layer.opacity = 1;
+    if (fade) state.layer.opacity = 1;
   }
 
-  // Districts with a `reveal` number up to n are drawn; the rest are invisible (2D only)
-  function showDistrictsUpTo(n) {
-    state.layer.featureEffect = { filter: { where: `reveal <= ${n}` }, excludedEffect: "opacity(0%)" };
-  }
+  // The real district layer stays invisible while drawDistrictsIn() draws a stand-in for it (2D only)
   function hideDistricts() {
-    showDistrictsUpTo(0);
-    state.layer.labelsVisible = false;
-  }
-  function showAllDistricts() {
-    state.layer.featureEffect = null;
-    state.layer.labelsVisible = CFG.labels.show;
+    state.layer.opacity = 0;
+    state.layer.labelsVisible = false; // labels ignore the layer's opacity
   }
 
-  // Opening, after hideDistricts(): every district's outline draws itself alongside the state border,
-  // then the colors fill in district by district from west to east, and the numbers appear
+  // Opening, after hideDistricts(). District by district, west to east, like the state border:
+  // its outline traces itself, then its color slowly fills in. At the end the real layer (same colors,
+  // plus the district numbers) takes over. CFG.animation.districtSeconds sets the whole sequence's length.
+  // It's drawn on a plain canvas over the map: redrawing 49 changing shapes through ArcGIS every frame
+  // is too slow, so the lines would freeze and then pop in all at once.
   async function drawDistrictsIn() {
     const view = state.view;
-    const sketch = new GraphicsLayer({ listMode: "hide" });
-    const symbol = { type: "simple-line", color: CFG.colors.outline, width: CFG.outlineWidth + 0.5 };
-    const lines = [...state.graphics.values()].map((g) => new Graphic({
-      geometry: { type: "polyline", paths: g.geometry.rings, spatialReference: g.geometry.spatialReference },
-      symbol,
-    }));
-    sketch.addMany(lines);
-    state.map.add(sketch, state.map.layers.indexOf(state.layer) + 1);
-    const stillHere = () => state.view === view && !is3d();
+    const renderer = state.layer.renderer;
+    const ordered = [...state.graphics.values()].sort((a, b) => a.attributes.reveal - b.attributes.reveal);
+    // A copy without the layer, or the colors come back with the hidden layer's opacity (0) applied
+    const colors = await Promise.all(ordered.map((g) =>
+      symbolUtils.getDisplayedSymbol(new Graphic({ attributes: { ...g.attributes } }), { renderer })
+        .then((s) => s && s.color && s.color.toRgba()).catch(() => null)));
 
-    const outlines = drawLines(lines, 1.6);
-    await new Promise((resolve) => setTimeout(resolve, 900));
-    let shown = 0;
-    if (stillHere()) {
-      await animate(1.5, (t) => {
-        const n = Math.round(t * state.graphics.size);
-        if (n !== shown && stillHere()) showDistrictsUpTo((shown = n));
-      }, (t) => t);
-    }
-    showAllDistricts();
-    await outlines;
-    await animate(0.5, (t) => { sketch.opacity = 1 - t; });
-    state.map.remove(sketch);
-    sketch.destroy();
+    // Each district's rings in Web Mercator meters, with the running length along each ring
+    const shapes = ordered.map((g, i) => ({
+      color: colors[i] || [255, 255, 255, 0.5],
+      rings: g.geometry.rings.map((ring) => {
+        const pts = ring.map(([lng, lat]) => webMercatorUtils.lngLatToXY(lng, lat));
+        const len = [0];
+        for (let k = 1; k < pts.length; k++) {
+          len.push(len[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
+        }
+        return { pts, len, total: len[len.length - 1] };
+      }),
+    }));
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "map-draw-in";
+    Object.assign(canvas.style, { position: "absolute", inset: "0", width: "100%", height: "100%", pointerEvents: "none" });
+    (view.surface || view.container).appendChild(canvas);
+    const ctx = canvas.getContext("2d");
+    const dark = isDarkBasemap();
+    const traceColor = dark ? CFG.border.dark : CFG.border.light;
+    const lineWidth = CFG.outlineWidth + 0.75;
+
+    // Each district: outline for `trace` of the time, then color for `fill`; starts spread over the rest
+    const total = (CFG.animation && CFG.animation.districtSeconds) || 6;
+    const trace = 0.22, fill = 0.3, spread = 1 - trace - fill;
+    const smooth = (x) => x * x * (3 - 2 * x);
+    // Stop early (and show the real map) if the visitor picks a district, a place or a donor meanwhile
+    const busy = () => state.view !== view || is3d() || state.selected || state.place || state.focus;
+
+    await animate(total, (t) => {
+      if (busy()) return false;
+      const ratio = window.devicePixelRatio || 1;
+      const w = Math.round(view.width * ratio), h = Math.round(view.height * ratio);
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      // Map meters to canvas pixels, anchored on the map's center (the 2D map never rotates)
+      const center = view.center;
+      const anchor = view.toScreen(center);
+      const k = ratio / view.resolution;
+      const sx = (x) => (x - center.x) * k + anchor.x * ratio, sy = (y) => (center.y - y) * k + anchor.y * ratio;
+      ctx.lineJoin = ctx.lineCap = "round";
+      ctx.lineWidth = lineWidth * ratio;
+
+      shapes.forEach((shape, i) => {
+        const start = (i / (shapes.length - 1)) * spread;
+        const lp = smooth(clamp01((t - start) / trace));
+        const fp = smooth(clamp01((t - start - trace * 0.8) / fill));
+        if (lp <= 0) return;
+        const [r, g, b, a] = shape.color;
+        if (fp > 0) {
+          ctx.beginPath();
+          for (const ring of shape.rings) {
+            ring.pts.forEach(([x, y], n) => (n ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y))));
+            ctx.closePath();
+          }
+          ctx.fillStyle = `rgba(${r},${g},${b},${a * fp})`;
+          ctx.fill("evenodd");
+        }
+        // The line traces itself in the border's dark green, then turns into the white district edge
+        ctx.beginPath();
+        for (const ring of shape.rings) {
+          const goal = ring.total * lp;
+          ctx.moveTo(sx(ring.pts[0][0]), sy(ring.pts[0][1]));
+          for (let n = 1; n < ring.pts.length; n++) {
+            if (ring.len[n] <= goal) { ctx.lineTo(sx(ring.pts[n][0]), sy(ring.pts[n][1])); continue; }
+            const f = (goal - ring.len[n - 1]) / (ring.len[n] - ring.len[n - 1] || 1);
+            const [x0, y0] = ring.pts[n - 1], [x1, y1] = ring.pts[n];
+            ctx.lineTo(sx(x0 + (x1 - x0) * f), sy(y0 + (y1 - y0) * f));
+            break;
+          }
+        }
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = CFG.colors.outline;
+        ctx.stroke();
+        ctx.globalAlpha = 1 - fp;
+        ctx.strokeStyle = traceColor;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      });
+    }, (t) => t);
+
+    state.layer.opacity = 1;
+    state.layer.labelsVisible = CFG.labels.show;
+    // Let the real layer draw a frame before the canvas goes, so nothing blinks
+    await animate(0.35, (t) => { canvas.style.opacity = String(1 - t); });
+    canvas.remove();
   }
+
+  const clamp01 = (x) => Math.min(1, Math.max(0, x));
 
   // Leave room for the floating column on the right (panel above, legend below), so "fit the state"
   // means fit it in the part of the map you can actually see
