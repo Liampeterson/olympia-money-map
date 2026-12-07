@@ -1,38 +1,284 @@
+
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About · Olympia Money Map</title>
+  <title>About | Olympia Money Map</title>
+
+  <meta name="description"
+    content="A public website that shows who funds Washington State legislators and how shared donors connect them.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-  <main id="app" class="prose">
-    <h1>About this site</h1>
-    <p class="lede">Campaign finance records are public, but they're hard to read as a whole. This site shows who funds each Washington legislator and how shared donors connect them.</p>
 
-    <h2>Why we built this</h2>
-    <p>[Design lead writes this.]</p>
+  <main id="app" class="about-page">
 
-    <h2>Where the data comes from</h2>
-    <p>Campaign contributions reported to the Washington Public Disclosure Commission, and the list of legislators from the Washington State Legislature. [Add district boundary source and the date the data was pulled.]</p>
+    <section class="about-hero">
 
-    <h2>How the numbers work</h2>
-    <p>[Explain "raised," donor types, and how legislators are connected through shared donors.]</p>
+      <span class="eyebrow">About</span>
 
-    <h2>Privacy</h2>
-    <p>Individual donors are private people. They appear only as counts and totals, never by name. Organizations, PACs and committees appear by name.</p>
+      <h1>Olympia Money Map</h1>
 
-    <h2>Limitations</h2>
-    <p>The site shows the Legislature as it served in 2025–26 and doesn't reflect the November 2026 election. Shared donors show funding patterns, not influence. [Add more.]</p>
+      <p>
+        A public website that shows who funds Washington State
+        legislators and how shared donors connect them.
+      </p>
 
-    <h2>Who made this</h2>
-    <p>[Team names.] Built with help from Claude Code for coding and data cleaning. The team wrote all text and designed all visuals.</p>
+    </section>
+
+    <section class="editorial-panel">
+
+      <div class="editorial-heading">
+        <span class="editorial-number">01</span>
+        <h2>Olympia Money Map</h2>
+      </div>
+
+      <div class="editorial-content">
+
+        <p class="editorial-lead">
+          Visitors click their district on a map, see the
+          district's three legislators and where their campaign
+          money came from, open each legislator's profile,
+          and explore the donor network of the whole Legislature.
+        </p>
+
+      </div>
+
+    </section>
+
+    <section class="editorial-panel dark-panel">
+
+      <div class="editorial-heading">
+        <span class="editorial-number">02</span>
+        <h2>Data sources</h2>
+      </div>
+
+      <div class="editorial-content">
+
+        <div class="source-list">
+
+          <a class="source-card"
+            href="https://data.wa.gov/"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <div>
+              <h3>Washington Public Disclosure Commission</h3>
+              <p>"Contributions to Candidates and Political Committees" (data.wa.gov)</p>
+            </div>
+
+            <span class="source-arrow">↗</span>
+
+          </a>
+
+          <a class="source-card"
+            href="https://wslwebservices.leg.wa.gov/"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <div>
+              <h3>Washington State Legislative Web Services</h3>
+              <p>(wslwebservices.leg.wa.gov)</p>
+            </div>
+
+            <span class="source-arrow">↗</span>
+
+          </a>
+
+          <div class="source-card">
+
+            <div>
+              <h3>Washington legislative district boundaries</h3>
+              <p>(source to be recorded in docs/decisions.md)</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="editorial-panel">
+
+      <div class="editorial-heading">
+        <span class="editorial-number">03</span>
+        <h2>How the project works</h2>
+      </div>
+
+      <div class="editorial-content">
+
+        <p class="editorial-lead">
+          The pipeline computes everything once.
+        </p>
+
+        <div class="method-item">
+          <h3>Public data</h3>
+          <p>(PDC, Legislature)</p>
+        </div>
+
+        <div class="method-item">
+          <h3>Python pipeline</h3>
+          <p>(pipeline/)</p>
+        </div>
+
+        <div class="method-item">
+          <h3>JSON files in site/data/</h3>
+        </div>
+
+        <div class="method-item">
+          <h3>Static website on GitHub Pages</h3>
+          <p>(site/)</p>
+        </div>
+
+        <p>
+          The website only reads the JSON files and draws them,
+          so it needs no server and is hosted for free on GitHub Pages.
+        </p>
+
+      </div>
+
+    </section>
+
+    <div class="about-card-grid">
+
+      <section class="about-info-card">
+
+        <span class="editorial-number">04</span>
+
+        <h2>Privacy</h2>
+
+        <p>
+          Individual donors are private people. They appear on
+          the site only as counts and totals, never by name.
+        </p>
+
+        <p>
+          Raw and interim data are never committed, and the
+          pipeline's validation step checks that no individual's
+          name reaches site/data/.
+        </p>
+
+      </section>
+
+      <section class="about-info-card">
+
+        <span class="editorial-number">05</span>
+
+        <h2>Scope</h2>
+
+        <p>
+          The Washington State Legislature as it served in
+          2025–26 (49 senators, 98 representatives).
+        </p>
+
+        <p>
+          It does not reflect the November 2026 election.
+        </p>
+
+      </section>
+
+    </div>
+
+    <section class="editorial-panel">
+
+      <div class="editorial-heading">
+        <span class="editorial-number">06</span>
+        <h2>Team</h2>
+      </div>
+
+      <div class="editorial-content">
+
+        <div class="method-item">
+
+          <h3>Liam Peterson</h3>
+
+          <p class="editorial-lead">
+            Data and network lead
+          </p>
+
+          <p>
+            Data pipeline, data contract, network analysis,
+            network explorer page, personal network graph,
+            deployment
+          </p>
+
+        </div>
+
+        <div class="method-item">
+
+          <h3>Angel Aragon</h3>
+
+          <p class="editorial-lead">
+            Map lead
+          </p>
+
+          <p>
+            District boundaries, interactive map (home page),
+            district profile page
+          </p>
+
+        </div>
+
+        <div class="method-item">
+
+          <h3>Yousef Alharbi</h3>
+
+          <p class="editorial-lead">
+            Design lead
+          </p>
+
+          <p>
+            Site shell, design and styles, legislator profile
+            page, About page, slide deck design
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="about-cta">
+
+      <h2>Olympia Money Map</h2>
+
+      <p>
+        Built with help from Claude Code for coding and data
+        cleaning. The team wrote all text and designed all visuals.
+      </p>
+
+      <div class="about-actions">
+
+        <a href="index.html" class="primary-button">
+          Find your district
+        </a>
+
+        <a href="network.html" class="about-network-button">
+          Network explorer
+        </a>
+
+      </div>
+
+    </section>
+
   </main>
+
   <script src="js/common.js"></script>
   <script>renderChrome("about");</script>
+
 </body>
+
 </html>

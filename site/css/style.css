@@ -512,3 +512,976 @@ td.rank { color: var(--muted); width: 2.5rem; }
     grid-column: auto;
   }
 }
+
+.legislator-page {
+  max-width: 1280px;
+}
+
+/* Profile hero */
+
+.profile-hero {
+  background: linear-gradient(
+    135deg,
+    #182f28,
+    #2f5d46
+  );
+  color: white;
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: 16px;
+}
+
+.profile-hero h1 {
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  margin-bottom: 1.25rem;
+}
+
+.profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  color: #dce8df;
+}
+
+.profile-meta .party {
+  padding: 0.35rem 0.8rem;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: white;
+}
+
+.profile-cycle {
+  margin: 1rem 0 0;
+  color: var(--evergreen-light);
+  font-size: 0.95rem;
+}
+
+/* Summary statistics */
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.profile-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+
+.profile-stat span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.profile-stat strong {
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  color: var(--evergreen);
+  overflow-wrap: anywhere;
+}
+
+/* Dashboard panels */
+
+.profile-panel {
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+
+.profile-panel h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  margin-bottom: 1.5rem;
+}
+
+.panel-note {
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Funding donut chart */
+
+.funding-chart {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.funding-donut {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-center {
+  width: 72%;
+  height: 72%;
+  background: var(--surface);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-center strong {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--ink);
+}
+
+.donut-center span {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Chart legend */
+
+.funding-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.funding-legend li {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.funding-legend li:last-child {
+  border-bottom: none;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.legend-name {
+  font-size: 0.95rem;
+}
+
+.legend-value {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  font-weight: 600;
+}
+
+.legend-value small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Donor table */
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.profile-panel table {
+  max-width: none;
+}
+
+.profile-panel th {
+  padding: 0.85rem;
+  background: var(--note);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.profile-panel td {
+  padding: 1rem 0.85rem;
+}
+
+.profile-panel tbody tr:hover {
+  background: var(--paper);
+}
+
+.profile-panel td.amount {
+  color: var(--evergreen);
+  font-weight: 600;
+}
+
+/* Connected legislators */
+
+.connection-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.connection-item {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.connection-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.connection-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.connection-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.connection-person a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.connection-person a:hover {
+  text-decoration: underline;
+}
+
+.connection-person .party {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.connection-count {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.connection-track {
+  height: 8px;
+  background: var(--note);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.connection-fill {
+  height: 100%;
+  background: var(--evergreen);
+  border-radius: 10px;
+}
+
+/* Network graph */
+
+.profile-panel #personal-network {
+  max-width: none;
+  min-height: 300px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+  .profile-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-stat {
+    padding: 1.25rem;
+  }
+
+  .funding-chart {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .funding-donut {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+
+  .profile-hero {
+    padding: 2rem 1.5rem;
+  }
+
+  .profile-panel td {
+    font-size: 0.9rem;
+  }
+}
+
+.about-page {
+  max-width: 1280px;
+}
+
+/* Hero */
+
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: 0;
+  padding: clamp(2.5rem, 7vw, 6rem);
+  background: linear-gradient(135deg, #182f28, #2f5d46);
+  border-radius: 16px;
+  color: white;
+}
+
+.about-hero::after {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  right: -150px;
+  top: -150px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 40px rgba(255, 255, 255, 0.04),
+    0 0 0 80px rgba(255, 255, 255, 0.04),
+    0 0 0 120px rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+
+.about-hero h1 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.about-hero p {
+  position: relative;
+  z-index: 1;
+  color: #dce8df;
+  font-size: 1.25rem;
+  margin: 2rem 0 0;
+}
+
+/* Editorial sections */
+
+.editorial-panel {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding: clamp(2rem, 5vw, 4rem);
+  margin-top: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+
+.editorial-number {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(4rem, 7vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--evergreen-light);
+  margin-bottom: 1rem;
+}
+
+.editorial-heading h2 {
+  font-family: var(--display);
+  font-size: clamp(2.75rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+
+.editorial-heading::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  background: var(--evergreen);
+}
+
+.editorial-content {
+  min-width: 0;
+  padding-top: 0.75rem;
+}
+
+.editorial-content p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: none;
+}
+
+.editorial-content .editorial-lead {
+  color: var(--ink);
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 1.5rem;
+}
+
+/* Dark data sources section */
+
+.dark-panel {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+
+.dark-panel h2,
+.dark-panel h3,
+.dark-panel .editorial-lead {
+  color: white;
+}
+
+.dark-panel .editorial-content p {
+  color: #cbd3cc;
+}
+
+.dark-panel .editorial-heading::after {
+  background: var(--evergreen-light);
+}
+
+.source-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.5rem;
+}
+
+.source-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  text-decoration: none;
+  transition: padding 0.2s ease;
+}
+
+.source-card:hover {
+  color: var(--evergreen-light);
+  padding-left: 0.75rem;
+}
+
+.source-card h3 {
+  font-family: var(--font);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+.source-card p {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.source-arrow {
+  font-size: 1.75rem;
+  color: var(--evergreen-light);
+  flex-shrink: 0;
+}
+
+.snapshot-note {
+  padding: 1.25rem 1.5rem;
+  margin-top: 2rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 3px solid var(--evergreen-light);
+}
+
+.snapshot-note strong {
+  color: var(--evergreen-light);
+}
+
+.snapshot-note p {
+  font-size: 0.95rem;
+  margin: 0.5rem 0 0;
+}
+
+/* Methodology */
+
+.method-item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.method-item:first-child {
+  padding-top: 0;
+}
+
+.method-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.method-item h3 {
+  font-family: var(--font);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--evergreen-dark);
+  margin-bottom: 0.75rem;
+}
+
+.method-item p {
+  margin-bottom: 0;
+}
+
+/* Privacy and limitations */
+
+.about-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.about-info-card {
+  margin-top: 0;
+  padding: clamp(2rem, 4vw, 3rem);
+  background: var(--note);
+  border-radius: 14px;
+}
+
+.about-info-card .editorial-number {
+  color: var(--evergreen);
+  opacity: 0.75;
+}
+
+.about-info-card h2 {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  margin-bottom: 1.5rem;
+}
+
+.about-info-card p,
+.about-info-card li {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.about-info-card ul {
+  padding-left: 1.25rem;
+  margin-bottom: 0;
+}
+
+.about-info-card li {
+  margin-bottom: 0.75rem;
+}
+
+.about-info-card li::marker {
+  color: var(--evergreen);
+}
+
+/* Call to action */
+
+.about-cta {
+  margin-top: 1.5rem;
+  padding: clamp(2rem, 6vw, 5rem);
+  border-radius: 14px;
+  background: var(--evergreen-dark);
+  color: white;
+}
+
+.about-cta h2 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  max-width: 700px;
+  line-height: 1;
+}
+
+.about-cta p {
+  color: #dce8df;
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.about-network-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid var(--evergreen-light);
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.about-network-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+/* Responsive layout */
+
+@media (max-width: 760px) {
+
+  .about-hero {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .about-hero h1 {
+    font-size: 3.5rem;
+  }
+
+  .editorial-panel {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.75rem;
+  }
+
+  .editorial-number {
+    font-size: 3.5rem;
+  }
+
+  .editorial-heading h2 {
+    font-size: 2.75rem;
+  }
+
+  .editorial-content {
+    padding-top: 0;
+  }
+
+  .about-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-info-card {
+    padding: 1.75rem;
+  }
+
+  .about-actions {
+    flex-direction: column;
+  }
+}
+
+.district-page,
+.network-page {
+  max-width: 1280px;
+}
+
+/* Shared content panels */
+
+.district-page > section,
+.network-page > section {
+  margin-top: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+
+.district-page section h2,
+.network-page section h2 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin-bottom: 1.5rem;
+}
+
+.district-page section p,
+.network-page section p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ========================================
+   DISTRICT PAGE
+   ======================================== */
+
+/* District hero */
+
+.district-page .district-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 4rem);
+  background: linear-gradient(
+    135deg,
+    #182f28,
+    #2f5d46
+  );
+  border-radius: 16px;
+  color: white;
+  align-items: center;
+}
+
+.district-page .route-number {
+  color: var(--evergreen-light);
+  font-size: clamp(7rem, 16vw, 12rem);
+  line-height: 0.9;
+}
+
+.district-page .district-hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+}
+
+.district-page .district-hero p {
+  color: #dce8df;
+  font-size: 1.15rem;
+  margin-top: 1rem;
+}
+
+/* Legislator cards */
+
+.district-page .people {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.district-page .person {
+  padding: 1.75rem;
+  background: var(--paper);
+  border-radius: 10px;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.district-page .person:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(24, 37, 43, 0.08);
+}
+
+.district-page .person .name {
+  display: block;
+  font-size: 1.8rem;
+  line-height: 1.15;
+  margin: 1rem 0 0.75rem;
+  text-decoration: none;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.district-page .person .name:hover {
+  color: var(--evergreen);
+  text-decoration: underline;
+}
+
+.district-page .person .party {
+  font-size: 0.85rem;
+}
+
+.district-page .person .detail {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Total campaign contributions */
+
+.district-page .figure {
+  color: var(--evergreen);
+  font-size: clamp(3.5rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  margin: 1.5rem 0 1rem;
+  overflow-wrap: anywhere;
+}
+
+/* Funding breakdown */
+
+.district-page .bars {
+  max-width: none;
+  margin-top: 1.5rem;
+}
+
+.district-page .bars li {
+  padding: 0.8rem 0;
+}
+
+.district-page .bars .track {
+  height: 12px;
+  border-radius: 6px;
+}
+
+.district-page .bars .fill {
+  border-radius: 6px;
+}
+
+.district-page .bars .amount {
+  font-weight: 600;
+  color: var(--evergreen);
+}
+
+
+/* ========================================
+   NETWORK EXPLORER
+   ======================================== */
+
+/* Network heading */
+
+.network-page > h1 {
+  color: var(--evergreen-dark);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  letter-spacing: -0.025em;
+}
+
+.network-page > .lede {
+  font-size: 1.2rem;
+  max-width: 75ch;
+  margin: 1.25rem 0 2rem;
+}
+
+/* Network placeholder */
+
+.network-page #network-view.placeholder {
+  max-width: none;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+/* Shared-donor connections */
+
+.network-page .connected {
+  max-width: none;
+}
+
+.network-page .connected li {
+  padding: 1rem 0;
+  align-items: center;
+}
+
+.network-page .connected .count {
+  color: var(--evergreen);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ========================================
+   SHARED TABLE STYLING
+   ======================================== */
+
+.district-page > section,
+.network-page > section {
+  overflow-x: auto;
+}
+
+.district-page table,
+.network-page table {
+  max-width: none;
+}
+
+.district-page th,
+.network-page th {
+  background: var(--note);
+  padding: 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.district-page td,
+.network-page td {
+  padding: 1rem;
+}
+
+.district-page tbody tr:hover,
+.network-page tbody tr:hover {
+  background: var(--paper);
+}
+
+.district-page td.amount,
+.network-page td.amount {
+  color: var(--evergreen);
+  font-weight: 600;
+  padding-right: 1rem;
+}
+
+.district-page th.amount,
+.network-page th.amount {
+  padding-right: 1rem;
+}
+
+.network-page td a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.network-page td a:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   RESPONSIVE LAYOUT
+   ======================================== */
+
+@media (max-width: 850px) {
+
+  .district-page .people {
+    grid-template-columns: 1fr;
+  }
+
+  .district-page .person {
+    padding: 1.5rem;
+  }
+
+}
+
+@media (max-width: 560px) {
+
+  .district-page .district-hero {
+    grid-template-columns: 1fr;
+    padding: 2rem 1.5rem;
+  }
+
+  .district-page .route-number {
+    font-size: 7rem;
+  }
+
+  .district-page .district-hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .district-page > section,
+  .network-page > section {
+    padding: 1.25rem;
+  }
+
+  .district-page .bars li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .district-page td,
+  .network-page td {
+    font-size: 0.9rem;
+    padding: 0.75rem;
+  }
+
+  .network-page .connected li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}
