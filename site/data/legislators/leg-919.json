@@ -167,7 +167,595 @@
     }
   ],
   "personal_network": {
-    "nodes": [],
-    "edges": []
+    "nodes": [
+      {
+        "id": "leg-919",
+        "label": "Debra Lekanoff",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "org-00355",
+        "label": "Campaign For Tribal Self-Reliance By Wa Indian Gaming Assn",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-00567",
+        "label": "Delta Dental of WA",
+        "kind": "org",
+        "type": "Other"
+      },
+      {
+        "id": "org-01537",
+        "label": "Phillips 66 Company",
+        "kind": "org",
+        "type": "Business"
+      },
+      {
+        "id": "org-01689",
+        "label": "Puget Sound Energy",
+        "kind": "org",
+        "type": "Business"
+      },
+      {
+        "id": "org-01692",
+        "label": "Puget Sound Pilots PAC",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-02323",
+        "label": "WA Federation of State Employees SSF",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-02346",
+        "label": "WA Forest Protection Assn PAC",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-02363",
+        "label": "WA Health Care Association PAC",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-02952",
+        "label": "WA State Troopers PAC",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-02283",
+        "label": "Wa Charters Action Pac",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "leg-29559",
+        "label": "Tarra Simmons",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-30397",
+        "label": "Jake Fey",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-25401",
+        "label": "David Hackney",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-30272",
+        "label": "My-Linh Thai",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-30386",
+        "label": "April Berg",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-569",
+        "label": "Larry Springer",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-29831",
+        "label": "Dan Bronoske",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-30311",
+        "label": "Vandana Slatter",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-26669",
+        "label": "Marko Liias",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-542",
+        "label": "Rebecca J. Saldana",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-32291",
+        "label": "Joe Timmons",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-48586",
+        "label": "June Robinson",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-22",
+        "label": "Laurie Jinkins",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-25525",
+        "label": "Drew Stokesbary",
+        "kind": "legislator",
+        "party": "R"
+      },
+      {
+        "id": "leg-452",
+        "label": "Monica Jurado Stonier",
+        "kind": "legislator",
+        "party": "D"
+      }
+    ],
+    "edges": [
+      {
+        "source": "org-00355",
+        "target": "leg-919",
+        "amount": 2400
+      },
+      {
+        "source": "org-00567",
+        "target": "leg-919",
+        "amount": 2400
+      },
+      {
+        "source": "org-01537",
+        "target": "leg-919",
+        "amount": 2400
+      },
+      {
+        "source": "org-01689",
+        "target": "leg-919",
+        "amount": 2400
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-919",
+        "amount": 2400
+      },
+      {
+        "source": "org-02323",
+        "target": "leg-919",
+        "amount": 2400
+      },
+      {
+        "source": "org-02346",
+        "target": "leg-919",
+        "amount": 2400
+      },
+      {
+        "source": "org-02363",
+        "target": "leg-919",
+        "amount": 2400
+      },
+      {
+        "source": "org-02952",
+        "target": "leg-919",
+        "amount": 2400
+      },
+      {
+        "source": "org-02283",
+        "target": "leg-919",
+        "amount": 2200
+      },
+      {
+        "source": "org-00355",
+        "target": "leg-29559",
+        "amount": 2400
+      },
+      {
+        "source": "org-00567",
+        "target": "leg-29559",
+        "amount": 2400
+      },
+      {
+        "source": "org-01689",
+        "target": "leg-29559",
+        "amount": 2400
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-29559",
+        "amount": 2400
+      },
+      {
+        "source": "org-02323",
+        "target": "leg-29559",
+        "amount": 1200
+      },
+      {
+        "source": "org-02363",
+        "target": "leg-29559",
+        "amount": 1200
+      },
+      {
+        "source": "org-02283",
+        "target": "leg-29559",
+        "amount": 1000
+      },
+      {
+        "source": "org-00355",
+        "target": "leg-30397",
+        "amount": 1200
+      },
+      {
+        "source": "org-00567",
+        "target": "leg-30397",
+        "amount": 2400
+      },
+      {
+        "source": "org-01537",
+        "target": "leg-30397",
+        "amount": 2400
+      },
+      {
+        "source": "org-01689",
+        "target": "leg-30397",
+        "amount": 2400
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-30397",
+        "amount": 2400
+      },
+      {
+        "source": "org-02952",
+        "target": "leg-30397",
+        "amount": 1200
+      },
+      {
+        "source": "org-00355",
+        "target": "leg-25401",
+        "amount": 2400
+      },
+      {
+        "source": "org-00567",
+        "target": "leg-25401",
+        "amount": 2400
+      },
+      {
+        "source": "org-01689",
+        "target": "leg-25401",
+        "amount": 2400
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-25401",
+        "amount": 2400
+      },
+      {
+        "source": "org-02323",
+        "target": "leg-25401",
+        "amount": 600
+      },
+      {
+        "source": "org-02363",
+        "target": "leg-25401",
+        "amount": 1200
+      },
+      {
+        "source": "org-00355",
+        "target": "leg-30272",
+        "amount": 2400
+      },
+      {
+        "source": "org-00567",
+        "target": "leg-30272",
+        "amount": 2400
+      },
+      {
+        "source": "org-01689",
+        "target": "leg-30272",
+        "amount": 2400
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-30272",
+        "amount": 2400
+      },
+      {
+        "source": "org-02323",
+        "target": "leg-30272",
+        "amount": 2400
+      },
+      {
+        "source": "org-00355",
+        "target": "leg-30386",
+        "amount": 2400
+      },
+      {
+        "source": "org-01689",
+        "target": "leg-30386",
+        "amount": 2400
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-30386",
+        "amount": 2400
+      },
+      {
+        "source": "org-02323",
+        "target": "leg-30386",
+        "amount": 2400
+      },
+      {
+        "source": "org-02363",
+        "target": "leg-30386",
+        "amount": 2400
+      },
+      {
+        "source": "org-00567",
+        "target": "leg-569",
+        "amount": 2400
+      },
+      {
+        "source": "org-01537",
+        "target": "leg-569",
+        "amount": 2400
+      },
+      {
+        "source": "org-01689",
+        "target": "leg-569",
+        "amount": 2400
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-569",
+        "amount": 2400
+      },
+      {
+        "source": "org-02283",
+        "target": "leg-569",
+        "amount": 2400
+      },
+      {
+        "source": "org-00355",
+        "target": "leg-29831",
+        "amount": 2400
+      },
+      {
+        "source": "org-01689",
+        "target": "leg-29831",
+        "amount": 2400
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-29831",
+        "amount": 2400
+      },
+      {
+        "source": "org-02323",
+        "target": "leg-29831",
+        "amount": 1200
+      },
+      {
+        "source": "org-02952",
+        "target": "leg-29831",
+        "amount": 2400
+      },
+      {
+        "source": "org-00355",
+        "target": "leg-30311",
+        "amount": 1200
+      },
+      {
+        "source": "org-00567",
+        "target": "leg-30311",
+        "amount": 1200
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-30311",
+        "amount": 2400
+      },
+      {
+        "source": "org-02323",
+        "target": "leg-30311",
+        "amount": 2400
+      },
+      {
+        "source": "org-02363",
+        "target": "leg-30311",
+        "amount": 2400
+      },
+      {
+        "source": "org-01689",
+        "target": "leg-26669",
+        "amount": 2000
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-26669",
+        "amount": 2000
+      },
+      {
+        "source": "org-02363",
+        "target": "leg-26669",
+        "amount": 1000
+      },
+      {
+        "source": "org-02952",
+        "target": "leg-26669",
+        "amount": 2000
+      },
+      {
+        "source": "org-02283",
+        "target": "leg-26669",
+        "amount": 1000
+      },
+      {
+        "source": "org-00355",
+        "target": "leg-542",
+        "amount": 2000
+      },
+      {
+        "source": "org-00567",
+        "target": "leg-542",
+        "amount": 1000
+      },
+      {
+        "source": "org-01689",
+        "target": "leg-542",
+        "amount": 500
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-542",
+        "amount": 2000
+      },
+      {
+        "source": "org-02323",
+        "target": "leg-542",
+        "amount": 2000
+      },
+      {
+        "source": "org-00567",
+        "target": "leg-32291",
+        "amount": 2400
+      },
+      {
+        "source": "org-01689",
+        "target": "leg-32291",
+        "amount": 1200
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-32291",
+        "amount": 2200
+      },
+      {
+        "source": "org-02323",
+        "target": "leg-32291",
+        "amount": 600
+      },
+      {
+        "source": "org-02283",
+        "target": "leg-32291",
+        "amount": 1000
+      },
+      {
+        "source": "org-00567",
+        "target": "leg-48586",
+        "amount": 1000
+      },
+      {
+        "source": "org-01689",
+        "target": "leg-48586",
+        "amount": 1000
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-48586",
+        "amount": 1000
+      },
+      {
+        "source": "org-02323",
+        "target": "leg-48586",
+        "amount": 2000
+      },
+      {
+        "source": "org-02283",
+        "target": "leg-48586",
+        "amount": 500
+      },
+      {
+        "source": "org-00567",
+        "target": "leg-22",
+        "amount": 2400
+      },
+      {
+        "source": "org-01537",
+        "target": "leg-22",
+        "amount": 2400
+      },
+      {
+        "source": "org-01689",
+        "target": "leg-22",
+        "amount": 2400
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-22",
+        "amount": 2400
+      },
+      {
+        "source": "org-01537",
+        "target": "leg-25525",
+        "amount": 2400
+      },
+      {
+        "source": "org-01689",
+        "target": "leg-25525",
+        "amount": 2400
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-25525",
+        "amount": 2400
+      },
+      {
+        "source": "org-02283",
+        "target": "leg-25525",
+        "amount": 2400
+      },
+      {
+        "source": "org-00567",
+        "target": "leg-452",
+        "amount": 2400
+      },
+      {
+        "source": "org-01537",
+        "target": "leg-452",
+        "amount": 2400
+      },
+      {
+        "source": "org-01689",
+        "target": "leg-452",
+        "amount": 2400
+      },
+      {
+        "source": "org-01692",
+        "target": "leg-452",
+        "amount": 2400
+      }
+    ]
   }
 }

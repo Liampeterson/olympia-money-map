@@ -54,7 +54,37 @@
     }
   ],
   "personal_network": {
-    "nodes": [],
-    "edges": []
+    "nodes": [
+      {
+        "id": "leg-1748",
+        "label": "John Ley",
+        "kind": "legislator",
+        "party": "R"
+      },
+      {
+        "id": "org-00449",
+        "label": "Clark County Republican Women",
+        "kind": "org",
+        "type": "Other"
+      },
+      {
+        "id": "leg-7195",
+        "label": "Stephanie McClintock",
+        "kind": "legislator",
+        "party": "R"
+      }
+    ],
+    "edges": [
+      {
+        "source": "org-00449",
+        "target": "leg-1748",
+        "amount": 250
+      },
+      {
+        "source": "org-00449",
+        "target": "leg-7195",
+        "amount": 100
+      }
+    ]
   }
 }
