@@ -96,6 +96,18 @@ matched to the Legislature's roster through a hand-checked legislator-to-campaig
 legislators they share the most donors with, and flags ties across parties.
 **Where:** `connected` in `site/data/legislators/<id>.json`; the network explorer.
 
+### The roster: members as of January 12, 2026
+*2026-12-06 · Liam · decided*
+
+**Decision:** the site shows the members seated for the 2026 session (as of January 12, 2026), with
+donations from PDC data for 2022–2025. Each member's money comes from their campaign for the seat: 2024
+for most, 2022 for some senators, 2025 for nine members who won special elections.
+**Why:** the earlier roster still listed members who had left, such as Emily Randall in District 26.
+**Edge case:** an appointed member who hasn't run for the seat yet (Zach Hall, District 5) has no campaign
+year, $0 raised and no donor ties. The pages show "none" for his money, and the map's "Donor ties" button
+explains that instead of drawing an empty map.
+**Where:** `data/reference/roster_2026_session.csv`, `pipeline/build_site_data.py`, `site/data/`.
+
 ---
 
 ## 3. Look and feel (Yousef)
@@ -275,7 +287,13 @@ donut. The district page now uses `.donut-middle`. Proposal: page-specific class
 name (`legislator-…`, `district-…`), so the two stylesheets can't collide again.
 
 ### Emily Randall in District 26
-*2026-12-04 · raised by Angel · open*
+*2026-12-04 · raised by Angel · resolved 2026-12-06*
 
-The roster still lists Emily Randall (leg-1026), who left the Senate in January 2025, which inflates
-District 26's total. Liam's call.
+The roster listed Emily Randall (leg-1026), who left the Senate in January 2025, which inflated
+District 26's total. Fixed by the 2026-session roster (see "The roster: members as of January 12, 2026").
+
+### The site banner still says "2025–26"
+*2026-12-06 · raised by Angel · open*
+
+The data now describes the 2026 session, but `SNAPSHOT_NOTE` in `site/js/common.js` still says the site
+shows the Legislature "as it served in 2025–26". Liam and Yousef to agree on the wording.

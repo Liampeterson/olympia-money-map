@@ -764,6 +764,11 @@ require([
     const ties = (file.connected || []).slice(0, CFG.network.maxTies)
       .map((t) => ({ ...t, district: state.roster.get(t.id)?.district }))
       .filter((t) => t.district);
+    if (!ties.length) {
+      // e.g. a newly appointed member who hasn't run a campaign for this seat yet
+      setStatus(`${leg.name} has no donor ties to show: no campaign donors are recorded for this seat yet.`);
+      return;
+    }
     state.focus = { kind: "legislator", id, ties };
     restyle();
     renderPanel();
