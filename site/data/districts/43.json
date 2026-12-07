@@ -1,6 +1,6 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-11-27",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
   "district": 43,
   "legislators": [
     {
@@ -28,8 +28,8 @@
   "total_raised": 533195,
   "top_donors": [
     {
-      "donor_id": "org-01829",
-      "name": "SEIU Healthcare 1199 NW",
+      "donor_id": "org-01813",
+      "name": "SEIU Healthcare 1199NW",
       "type": "Labor",
       "amount": 6800,
       "funded": [
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "donor_id": "org-01000",
+      "donor_id": "org-00982",
       "name": "Justice for All PAC",
       "type": "PACs",
       "amount": 5600,
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "donor_id": "org-00558",
+      "donor_id": "org-00549",
       "name": "Davita",
       "type": "Business",
       "amount": 4400,
@@ -60,7 +60,17 @@
       ]
     },
     {
-      "donor_id": "org-00401",
+      "donor_id": "org-02101",
+      "name": "UnitedHealth Group Inc",
+      "type": "Business",
+      "amount": 4400,
+      "funded": [
+        "leg-26712",
+        "leg-30402"
+      ]
+    },
+    {
+      "donor_id": "org-00388",
       "name": "Centene Management Company LLC",
       "type": "Business",
       "amount": 4400,
@@ -80,37 +90,7 @@
       ]
     },
     {
-      "donor_id": "org-01668",
-      "name": "Puget Sound Energy",
-      "type": "Business",
-      "amount": 4400,
-      "funded": [
-        "leg-26712",
-        "leg-30402"
-      ]
-    },
-    {
-      "donor_id": "org-02118",
-      "name": "UnitedHealth Group Inc",
-      "type": "Business",
-      "amount": 4400,
-      "funded": [
-        "leg-26712",
-        "leg-30402"
-      ]
-    },
-    {
-      "donor_id": "org-01678",
-      "name": "Puyallup Tribe of Indians",
-      "type": "PACs",
-      "amount": 4400,
-      "funded": [
-        "leg-26712",
-        "leg-30402"
-      ]
-    },
-    {
-      "donor_id": "org-01240",
+      "donor_id": "org-01221",
       "name": "Muckleshoot Indian Tribe",
       "type": "PACs",
       "amount": 4400,
@@ -120,10 +100,30 @@
       ]
     },
     {
-      "donor_id": "org-01219",
-      "name": "Microsoft",
+      "donor_id": "org-01661",
+      "name": "Puyallup Tribe of Indians",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-26712",
+        "leg-30402"
+      ]
+    },
+    {
+      "donor_id": "org-02533",
+      "name": "WA Education Assn PAC / WEA PAC",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-26712",
+        "leg-30402"
+      ]
+    },
+    {
+      "donor_id": "org-01652",
+      "name": "Puget Sound Energy",
       "type": "Business",
-      "amount": 4200,
+      "amount": 4400,
       "funded": [
         "leg-26712",
         "leg-30402"

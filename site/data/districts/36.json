@@ -1,6 +1,6 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-11-27",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
   "district": 36,
   "legislators": [
     {
@@ -28,7 +28,18 @@
   "total_raised": 430536,
   "top_donors": [
     {
-      "donor_id": "org-01240",
+      "donor_id": "org-02533",
+      "name": "WA Education Assn PAC / WEA PAC",
+      "type": "PACs",
+      "amount": 6800,
+      "funded": [
+        "leg-30399",
+        "leg-32436",
+        "leg-449"
+      ]
+    },
+    {
+      "donor_id": "org-01221",
       "name": "Muckleshoot Indian Tribe",
       "type": "PACs",
       "amount": 6800,
@@ -39,7 +50,7 @@
       ]
     },
     {
-      "donor_id": "org-01671",
+      "donor_id": "org-01655",
       "name": "Puget Sound Pilots PAC",
       "type": "PACs",
       "amount": 6300,
@@ -50,8 +61,8 @@
       ]
     },
     {
-      "donor_id": "org-01829",
-      "name": "SEIU Healthcare 1199 NW",
+      "donor_id": "org-01813",
+      "name": "SEIU Healthcare 1199NW",
       "type": "Labor",
       "amount": 5600,
       "funded": [
@@ -61,7 +72,7 @@
       ]
     },
     {
-      "donor_id": "org-01823",
+      "donor_id": "org-01807",
       "name": "SEIU 775 Quality Care Committee",
       "type": "PACs",
       "amount": 5600,
@@ -72,7 +83,7 @@
       ]
     },
     {
-      "donor_id": "org-01668",
+      "donor_id": "org-01652",
       "name": "Puget Sound Energy",
       "type": "Business",
       "amount": 5200,
@@ -83,7 +94,7 @@
       ]
     },
     {
-      "donor_id": "org-00529",
+      "donor_id": "org-00520",
       "name": "Credit Union Legislative Action Fund",
       "type": "PACs",
       "amount": 4400,
@@ -93,17 +104,17 @@
       ]
     },
     {
-      "donor_id": "org-02574",
-      "name": "Washington Education Association PAC",
+      "donor_id": "org-02216",
+      "name": "Wa Beverage Association Pac",
       "type": "PACs",
       "amount": 4400,
       "funded": [
-        "leg-32436",
+        "leg-30399",
         "leg-449"
       ]
     },
     {
-      "donor_id": "org-01678",
+      "donor_id": "org-01661",
       "name": "Puyallup Tribe of Indians",
       "type": "PACs",
       "amount": 3600,
@@ -113,23 +124,13 @@
       ]
     },
     {
-      "donor_id": "org-02136",
+      "donor_id": "org-02118",
       "name": "Usaa",
       "type": "Business",
       "amount": 3400,
       "funded": [
         "leg-30399",
         "leg-449"
-      ]
-    },
-    {
-      "donor_id": "org-00578",
-      "name": "DoorDash Inc",
-      "type": "Business",
-      "amount": 3000,
-      "funded": [
-        "leg-30399",
-        "leg-32436"
       ]
     }
   ],

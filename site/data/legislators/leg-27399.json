@@ -1,6 +1,6 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-11-27",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
   "id": "leg-27399",
   "name": "Steve Conway",
   "party": "D",
@@ -12,61 +12,61 @@
   "self_funding": 0,
   "top_donors": [
     {
-      "donor_id": "org-00441",
+      "donor_id": "org-00429",
       "name": "Citizens To Elect Steve Conway (Surplus Account)",
       "type": "Other",
       "amount": 40000
     },
     {
-      "donor_id": "org-01435",
-      "name": "PAC 48 of Washington",
+      "donor_id": "org-01414",
+      "name": "IBEW Local 48 (PAC 48 of Washington)",
       "type": "PACs",
       "amount": 2000
     },
     {
-      "donor_id": "org-01454",
+      "donor_id": "org-01439",
       "name": "Pacific Northwest Regional Council Of Carpenters",
       "type": "Other",
       "amount": 2000
     },
     {
-      "donor_id": "org-00964",
+      "donor_id": "org-00946",
       "name": "Jackson Legacy Fund",
       "type": "PACs",
       "amount": 2000
     },
     {
-      "donor_id": "org-02238",
+      "donor_id": "org-02216",
       "name": "Wa Beverage Association Pac",
       "type": "PACs",
       "amount": 2000
     },
     {
-      "donor_id": "org-00529",
+      "donor_id": "org-00520",
       "name": "Credit Union Legislative Action Fund",
       "type": "PACs",
       "amount": 2000
     },
     {
-      "donor_id": "org-02511",
+      "donor_id": "org-02471",
       "name": "Washington Association Of Realtors Political Affairs Council",
       "type": "PACs",
       "amount": 2000
     },
     {
-      "donor_id": "org-01702",
+      "donor_id": "org-01685",
       "name": "Regence Blue Shield",
       "type": "Business",
       "amount": 2000
     },
     {
-      "donor_id": "org-00505",
+      "donor_id": "org-00496",
       "name": "Council Of Police Political Support",
       "type": "PACs",
       "amount": 2000
     },
     {
-      "donor_id": "org-02531",
+      "donor_id": "org-02491",
       "name": "Washington Beer And Wine Distributors Assocation",
       "type": "Other",
       "amount": 2000
@@ -97,8 +97,8 @@
       "id": "leg-1080",
       "name": "John Braun",
       "party": "R",
-      "score": 37,
-      "shared_donors": 37,
+      "score": 39,
+      "shared_donors": 39,
       "cross_party": true
     },
     {
@@ -108,6 +108,14 @@
       "score": 37,
       "shared_donors": 37,
       "cross_party": false
+    },
+    {
+      "id": "leg-25525",
+      "name": "Drew Stokesbary",
+      "party": "R",
+      "score": 34,
+      "shared_donors": 34,
+      "cross_party": true
     },
     {
       "id": "leg-32216",
@@ -126,19 +134,11 @@
       "cross_party": false
     },
     {
-      "id": "leg-25525",
-      "name": "Drew Stokesbary",
-      "party": "R",
-      "score": 33,
-      "shared_donors": 33,
-      "cross_party": true
-    },
-    {
       "id": "leg-26712",
       "name": "Jamie Pedersen",
       "party": "D",
-      "score": 32,
-      "shared_donors": 32,
+      "score": 33,
+      "shared_donors": 33,
       "cross_party": false
     },
     {
@@ -153,21 +153,579 @@
       "id": "leg-1123",
       "name": "Curtis King",
       "party": "R",
-      "score": 30,
-      "shared_donors": 30,
+      "score": 31,
+      "shared_donors": 31,
       "cross_party": true
     },
     {
-      "id": "leg-897",
-      "name": "Derek Stanford",
+      "id": "leg-25649",
+      "name": "Mari Leavitt",
       "party": "D",
-      "score": 30,
-      "shared_donors": 30,
+      "score": 31,
+      "shared_donors": 31,
       "cross_party": false
     }
   ],
   "personal_network": {
-    "nodes": [],
-    "edges": []
+    "nodes": [
+      {
+        "id": "leg-27399",
+        "label": "Steve Conway",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "org-00429",
+        "label": "Citizens To Elect Steve Conway (Surplus Account)",
+        "kind": "org",
+        "type": "Other"
+      },
+      {
+        "id": "org-00282",
+        "label": "The Boeing Company Pac",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-00496",
+        "label": "Council Of Police Political Support",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-00520",
+        "label": "Credit Union Legislative Action Fund",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-00867",
+        "label": "International Association Of Firefighters Local 31",
+        "kind": "org",
+        "type": "Labor"
+      },
+      {
+        "id": "org-00946",
+        "label": "Jackson Legacy Fund",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-01009",
+        "label": "Kennedy Fund",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-01221",
+        "label": "Muckleshoot Indian Tribe",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-01414",
+        "label": "IBEW Local 48 (PAC 48 of Washington)",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-01439",
+        "label": "Pacific Northwest Regional Council Of Carpenters",
+        "kind": "org",
+        "type": "Other"
+      },
+      {
+        "id": "leg-1105",
+        "label": "Annette Cleveland",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-48810",
+        "label": "Alicia Rule",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-519",
+        "label": "Joe Fitzgibbon",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-26712",
+        "label": "Jamie Pedersen",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-32291",
+        "label": "Joe Timmons",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-29831",
+        "label": "Dan Bronoske",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-30388",
+        "label": "Dave Paul",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-897",
+        "label": "Derek Stanford",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-26669",
+        "label": "Marko Liias",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-1123",
+        "label": "Curtis King",
+        "kind": "legislator",
+        "party": "R"
+      },
+      {
+        "id": "leg-22",
+        "label": "Laurie Jinkins",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-30363",
+        "label": "Mike Chapman",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-569",
+        "label": "Larry Springer",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-170",
+        "label": "Lillian Ortiz-Self",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-25525",
+        "label": "Drew Stokesbary",
+        "kind": "legislator",
+        "party": "R"
+      }
+    ],
+    "edges": [
+      {
+        "source": "org-00429",
+        "target": "leg-27399",
+        "amount": 40000
+      },
+      {
+        "source": "org-00282",
+        "target": "leg-27399",
+        "amount": 2000
+      },
+      {
+        "source": "org-00496",
+        "target": "leg-27399",
+        "amount": 2000
+      },
+      {
+        "source": "org-00520",
+        "target": "leg-27399",
+        "amount": 2000
+      },
+      {
+        "source": "org-00867",
+        "target": "leg-27399",
+        "amount": 2000
+      },
+      {
+        "source": "org-00946",
+        "target": "leg-27399",
+        "amount": 2000
+      },
+      {
+        "source": "org-01009",
+        "target": "leg-27399",
+        "amount": 2000
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-27399",
+        "amount": 2000
+      },
+      {
+        "source": "org-01414",
+        "target": "leg-27399",
+        "amount": 2000
+      },
+      {
+        "source": "org-01439",
+        "target": "leg-27399",
+        "amount": 2000
+      },
+      {
+        "source": "org-00282",
+        "target": "leg-1105",
+        "amount": 2400
+      },
+      {
+        "source": "org-00520",
+        "target": "leg-1105",
+        "amount": 2400
+      },
+      {
+        "source": "org-00946",
+        "target": "leg-1105",
+        "amount": 1400
+      },
+      {
+        "source": "org-01009",
+        "target": "leg-1105",
+        "amount": 2400
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-1105",
+        "amount": 2400
+      },
+      {
+        "source": "org-01414",
+        "target": "leg-1105",
+        "amount": 2400
+      },
+      {
+        "source": "org-00520",
+        "target": "leg-48810",
+        "amount": 2400
+      },
+      {
+        "source": "org-00946",
+        "target": "leg-48810",
+        "amount": 2400
+      },
+      {
+        "source": "org-01009",
+        "target": "leg-48810",
+        "amount": 2400
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-48810",
+        "amount": 2400
+      },
+      {
+        "source": "org-01414",
+        "target": "leg-48810",
+        "amount": 1200
+      },
+      {
+        "source": "org-00282",
+        "target": "leg-519",
+        "amount": 2400
+      },
+      {
+        "source": "org-00520",
+        "target": "leg-519",
+        "amount": 2400
+      },
+      {
+        "source": "org-00946",
+        "target": "leg-519",
+        "amount": 1200
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-519",
+        "amount": 2400
+      },
+      {
+        "source": "org-01414",
+        "target": "leg-519",
+        "amount": 2400
+      },
+      {
+        "source": "org-00282",
+        "target": "leg-26712",
+        "amount": 2000
+      },
+      {
+        "source": "org-00946",
+        "target": "leg-26712",
+        "amount": 2000
+      },
+      {
+        "source": "org-01009",
+        "target": "leg-26712",
+        "amount": 2000
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-26712",
+        "amount": 2000
+      },
+      {
+        "source": "org-01414",
+        "target": "leg-26712",
+        "amount": 2000
+      },
+      {
+        "source": "org-00282",
+        "target": "leg-32291",
+        "amount": 1400
+      },
+      {
+        "source": "org-00520",
+        "target": "leg-32291",
+        "amount": 2400
+      },
+      {
+        "source": "org-01009",
+        "target": "leg-32291",
+        "amount": 2400
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-32291",
+        "amount": 1200
+      },
+      {
+        "source": "org-01414",
+        "target": "leg-32291",
+        "amount": 2400
+      },
+      {
+        "source": "org-00496",
+        "target": "leg-29831",
+        "amount": 2400
+      },
+      {
+        "source": "org-00520",
+        "target": "leg-29831",
+        "amount": 2400
+      },
+      {
+        "source": "org-00946",
+        "target": "leg-29831",
+        "amount": 1200
+      },
+      {
+        "source": "org-01009",
+        "target": "leg-29831",
+        "amount": 1200
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-29831",
+        "amount": 2400
+      },
+      {
+        "source": "org-00520",
+        "target": "leg-30388",
+        "amount": 2400
+      },
+      {
+        "source": "org-00946",
+        "target": "leg-30388",
+        "amount": 1200
+      },
+      {
+        "source": "org-01009",
+        "target": "leg-30388",
+        "amount": 2400
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-30388",
+        "amount": 1200
+      },
+      {
+        "source": "org-01414",
+        "target": "leg-30388",
+        "amount": 2400
+      },
+      {
+        "source": "org-00282",
+        "target": "leg-897",
+        "amount": 1200
+      },
+      {
+        "source": "org-00496",
+        "target": "leg-897",
+        "amount": 1000
+      },
+      {
+        "source": "org-00520",
+        "target": "leg-897",
+        "amount": 2400
+      },
+      {
+        "source": "org-01009",
+        "target": "leg-897",
+        "amount": 2400
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-897",
+        "amount": 2400
+      },
+      {
+        "source": "org-00282",
+        "target": "leg-26669",
+        "amount": 2000
+      },
+      {
+        "source": "org-00946",
+        "target": "leg-26669",
+        "amount": 1000
+      },
+      {
+        "source": "org-01009",
+        "target": "leg-26669",
+        "amount": 2000
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-26669",
+        "amount": 2000
+      },
+      {
+        "source": "org-01414",
+        "target": "leg-26669",
+        "amount": 2000
+      },
+      {
+        "source": "org-00282",
+        "target": "leg-1123",
+        "amount": 2400
+      },
+      {
+        "source": "org-00496",
+        "target": "leg-1123",
+        "amount": 2400
+      },
+      {
+        "source": "org-00520",
+        "target": "leg-1123",
+        "amount": 2400
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-1123",
+        "amount": 2400
+      },
+      {
+        "source": "org-00282",
+        "target": "leg-22",
+        "amount": 2400
+      },
+      {
+        "source": "org-00520",
+        "target": "leg-22",
+        "amount": 2400
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-22",
+        "amount": 2400
+      },
+      {
+        "source": "org-01414",
+        "target": "leg-22",
+        "amount": 2400
+      },
+      {
+        "source": "org-00282",
+        "target": "leg-30363",
+        "amount": 2400
+      },
+      {
+        "source": "org-00946",
+        "target": "leg-30363",
+        "amount": 2400
+      },
+      {
+        "source": "org-01009",
+        "target": "leg-30363",
+        "amount": 2400
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-30363",
+        "amount": 2400
+      },
+      {
+        "source": "org-00282",
+        "target": "leg-569",
+        "amount": 2400
+      },
+      {
+        "source": "org-00520",
+        "target": "leg-569",
+        "amount": 2400
+      },
+      {
+        "source": "org-00946",
+        "target": "leg-569",
+        "amount": 2400
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-569",
+        "amount": 1800
+      },
+      {
+        "source": "org-00282",
+        "target": "leg-170",
+        "amount": 2400
+      },
+      {
+        "source": "org-00520",
+        "target": "leg-170",
+        "amount": 2400
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-170",
+        "amount": 2400
+      },
+      {
+        "source": "org-01414",
+        "target": "leg-170",
+        "amount": 1200
+      },
+      {
+        "source": "org-00282",
+        "target": "leg-25525",
+        "amount": 2400
+      },
+      {
+        "source": "org-00496",
+        "target": "leg-25525",
+        "amount": 1200
+      },
+      {
+        "source": "org-00520",
+        "target": "leg-25525",
+        "amount": 2400
+      },
+      {
+        "source": "org-01221",
+        "target": "leg-25525",
+        "amount": 2400
+      }
+    ]
   }
 }

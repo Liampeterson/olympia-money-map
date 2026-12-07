@@ -1,21 +1,21 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-11-27",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
   "district": 48,
   "legislators": [
-    {
-      "id": "leg-25512",
-      "name": "Patricia Kuderer",
-      "party": "D",
-      "chamber": "Senate",
-      "cycle": 2022
-    },
     {
       "id": "leg-30311",
       "name": "Vandana Slatter",
       "party": "D",
+      "chamber": "Senate",
+      "cycle": 2025
+    },
+    {
+      "id": "leg-35614",
+      "name": "Osman Salahuddin",
+      "party": "D",
       "chamber": "House",
-      "cycle": 2024
+      "cycle": 2025
     },
     {
       "id": "leg-861",
@@ -25,122 +25,122 @@
       "cycle": 2024
     }
   ],
-  "total_raised": 754834,
+  "total_raised": 1055711,
   "top_donors": [
     {
-      "donor_id": "org-01671",
-      "name": "Puget Sound Pilots PAC",
+      "donor_id": "org-02216",
+      "name": "Wa Beverage Association Pac",
       "type": "PACs",
-      "amount": 6800,
+      "amount": 7200,
       "funded": [
-        "leg-25512",
         "leg-30311",
+        "leg-35614",
         "leg-861"
       ]
     },
     {
-      "donor_id": "org-01219",
+      "donor_id": "org-01655",
+      "name": "Puget Sound Pilots PAC",
+      "type": "PACs",
+      "amount": 6000,
+      "funded": [
+        "leg-30311",
+        "leg-35614",
+        "leg-861"
+      ]
+    },
+    {
+      "donor_id": "org-01202",
       "name": "Microsoft",
       "type": "Business",
-      "amount": 6400,
+      "amount": 5800,
       "funded": [
-        "leg-25512",
         "leg-30311",
+        "leg-35614",
         "leg-861"
+      ]
+    },
+    {
+      "donor_id": "org-00570",
+      "name": "DoorDash Inc",
+      "type": "Business",
+      "amount": 5400,
+      "funded": [
+        "leg-30311",
+        "leg-35614",
+        "leg-861"
+      ]
+    },
+    {
+      "donor_id": "org-00549",
+      "name": "Davita",
+      "type": "Business",
+      "amount": 5400,
+      "funded": [
+        "leg-30311",
+        "leg-35614",
+        "leg-861"
+      ]
+    },
+    {
+      "donor_id": "org-00982",
+      "name": "Justice for All PAC",
+      "type": "PACs",
+      "amount": 5400,
+      "funded": [
+        "leg-30311",
+        "leg-35614",
+        "leg-861"
+      ]
+    },
+    {
+      "donor_id": "org-01381",
+      "name": "NW Regional Council of SMART SSF",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30311",
+        "leg-35614"
       ]
     },
     {
       "donor_id": "org-02118",
-      "name": "UnitedHealth Group Inc",
-      "type": "Business",
-      "amount": 5900,
-      "funded": [
-        "leg-25512",
-        "leg-30311",
-        "leg-861"
-      ]
-    },
-    {
-      "donor_id": "org-00529",
-      "name": "Credit Union Legislative Action Fund",
-      "type": "PACs",
-      "amount": 5600,
-      "funded": [
-        "leg-25512",
-        "leg-30311",
-        "leg-861"
-      ]
-    },
-    {
-      "donor_id": "org-00558",
-      "name": "Davita",
-      "type": "Business",
-      "amount": 5000,
-      "funded": [
-        "leg-25512",
-        "leg-30311",
-        "leg-861"
-      ]
-    },
-    {
-      "donor_id": "org-01000",
-      "name": "Justice for All PAC",
-      "type": "PACs",
-      "amount": 5000,
-      "funded": [
-        "leg-25512",
-        "leg-30311",
-        "leg-861"
-      ]
-    },
-    {
-      "donor_id": "org-00291",
-      "name": "The Boeing Company Pac",
-      "type": "PACs",
-      "amount": 4800,
-      "funded": [
-        "leg-30311",
-        "leg-861"
-      ]
-    },
-    {
-      "donor_id": "org-02022",
-      "name": "T-Mobile USA Inc",
+      "name": "Usaa",
       "type": "Business",
       "amount": 4800,
       "funded": [
-        "leg-30311",
+        "leg-35614",
         "leg-861"
       ]
     },
     {
-      "donor_id": "org-00356",
-      "name": "Campaign for Tribal Self-Reliance by WA Indian Gaming Assn",
-      "type": "PACs",
-      "amount": 4400,
+      "donor_id": "org-01035",
+      "name": "Kroger",
+      "type": "Business",
+      "amount": 4800,
       "funded": [
-        "leg-25512",
-        "leg-30311"
+        "leg-35614",
+        "leg-861"
       ]
     },
     {
-      "donor_id": "org-02342",
-      "name": "WA Health Care Association PAC",
+      "donor_id": "org-00207",
+      "name": "Association Of Washington Business Pac",
       "type": "PACs",
-      "amount": 4400,
+      "amount": 4800,
       "funded": [
-        "leg-25512",
-        "leg-30311"
+        "leg-35614",
+        "leg-861"
       ]
     }
   ],
   "by_type": {
-    "Individuals": 212422,
-    "Business": 271708,
-    "PACs": 191066,
-    "Labor": 1800,
-    "Party/caucus": 1853,
-    "Other": 73474,
-    "Candidate's own money": 2513
+    "Individuals": 409100,
+    "Business": 364343,
+    "PACs": 187937,
+    "Labor": 25150,
+    "Party/caucus": 2332,
+    "Other": 63404,
+    "Candidate's own money": 3445
   }
 }

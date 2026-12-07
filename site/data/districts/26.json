@@ -1,14 +1,14 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-11-27",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
   "district": 26,
   "legislators": [
     {
-      "id": "leg-1026",
-      "name": "Emily Randall",
+      "id": "leg-2688",
+      "name": "Deb Krishnadasan",
       "party": "D",
       "chamber": "Senate",
-      "cycle": 2022
+      "cycle": 2025
     },
     {
       "id": "leg-32322",
@@ -25,47 +25,38 @@
       "cycle": 2024
     }
   ],
-  "total_raised": 1811752,
+  "total_raised": 1663342,
   "top_donors": [
     {
-      "donor_id": "org-00807",
-      "name": "House Democratic Campaign Committee",
-      "type": "Party/caucus",
-      "amount": 220057,
-      "funded": [
-        "leg-1026",
-        "leg-32322"
-      ]
-    },
-    {
-      "donor_id": "org-02758",
+      "donor_id": "org-02708",
       "name": "Washington State Democrats",
       "type": "Party/caucus",
-      "amount": 121948,
+      "amount": 257991,
+      "funded": [
+        "leg-2688",
+        "leg-32322"
+      ]
+    },
+    {
+      "donor_id": "org-03016",
+      "name": "Wsdc",
+      "type": "Party/caucus",
+      "amount": 133354,
+      "funded": [
+        "leg-2688"
+      ]
+    },
+    {
+      "donor_id": "org-00792",
+      "name": "House Democratic Campaign Committee",
+      "type": "Party/caucus",
+      "amount": 130057,
       "funded": [
         "leg-32322"
       ]
     },
     {
-      "donor_id": "org-02879",
-      "name": "WA State Democrats",
-      "type": "Party/caucus",
-      "amount": 112293,
-      "funded": [
-        "leg-1026"
-      ]
-    },
-    {
-      "donor_id": "org-02465",
-      "name": "WA Senate Democratic Campaign",
-      "type": "Party/caucus",
-      "amount": 107417,
-      "funded": [
-        "leg-1026"
-      ]
-    },
-    {
-      "donor_id": "org-02716",
+      "donor_id": "org-02668",
       "name": "Washington Senate Democratic Campaign",
       "type": "Party/caucus",
       "amount": 75803,
@@ -74,7 +65,7 @@
       ]
     },
     {
-      "donor_id": "org-00810",
+      "donor_id": "org-00795",
       "name": "House Republican Organizational Committee",
       "type": "Party/caucus",
       "amount": 42500,
@@ -83,53 +74,64 @@
       ]
     },
     {
-      "donor_id": "org-00012",
-      "name": "26th District Democrats",
-      "type": "Party/caucus",
-      "amount": 19300,
+      "donor_id": "org-01807",
+      "name": "SEIU 775 Quality Care Committee",
+      "type": "PACs",
+      "amount": 6000,
       "funded": [
-        "leg-1026"
+        "leg-2688",
+        "leg-32322"
       ]
     },
     {
-      "donor_id": "org-01000",
+      "donor_id": "org-01813",
+      "name": "SEIU Healthcare 1199NW",
+      "type": "Labor",
+      "amount": 6000,
+      "funded": [
+        "leg-2688",
+        "leg-32322"
+      ]
+    },
+    {
+      "donor_id": "org-00982",
       "name": "Justice for All PAC",
       "type": "PACs",
-      "amount": 5000,
+      "amount": 5400,
       "funded": [
-        "leg-1026",
+        "leg-2688",
         "leg-32322",
         "leg-585"
       ]
     },
     {
-      "donor_id": "org-02759",
-      "name": "Washington State Dental Pac",
+      "donor_id": "org-00632",
+      "name": "Fifty Plus One PAC",
+      "type": "PACs",
+      "amount": 5300,
+      "funded": [
+        "leg-2688",
+        "leg-32322"
+      ]
+    },
+    {
+      "donor_id": "org-02533",
+      "name": "WA Education Assn PAC / WEA PAC",
       "type": "PACs",
       "amount": 4800,
       "funded": [
-        "leg-32322",
-        "leg-585"
-      ]
-    },
-    {
-      "donor_id": "org-01774",
-      "name": "Rpec-Pac",
-      "type": "PACs",
-      "amount": 4400,
-      "funded": [
-        "leg-1026",
+        "leg-2688",
         "leg-32322"
       ]
     }
   ],
   "by_type": {
-    "Individuals": 667529,
-    "Business": 349657,
-    "PACs": 225849,
-    "Labor": 6100,
-    "Party/caucus": 489860,
-    "Other": 71283,
-    "Candidate's own money": 1474
+    "Individuals": 484170,
+    "Business": 412748,
+    "PACs": 150054,
+    "Labor": 44814,
+    "Party/caucus": 379700,
+    "Other": 188126,
+    "Candidate's own money": 3730
   }
 }

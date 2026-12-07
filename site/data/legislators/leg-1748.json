@@ -1,6 +1,6 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-11-27",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
   "id": "leg-1748",
   "name": "John Ley",
   "party": "R",
@@ -12,19 +12,19 @@
   "self_funding": 7350,
   "top_donors": [
     {
-      "donor_id": "org-00815",
+      "donor_id": "org-00800",
       "name": "Hroc",
       "type": "Party/caucus",
       "amount": 5000
     },
     {
-      "donor_id": "org-00448",
+      "donor_id": "org-00437",
       "name": "Clark County Republican Party",
       "type": "Party/caucus",
       "amount": 2000
     },
     {
-      "donor_id": "org-00449",
+      "donor_id": "org-00438",
       "name": "Clark County Republican Women",
       "type": "Other",
       "amount": 250
@@ -54,7 +54,37 @@
     }
   ],
   "personal_network": {
-    "nodes": [],
-    "edges": []
+    "nodes": [
+      {
+        "id": "leg-1748",
+        "label": "John Ley",
+        "kind": "legislator",
+        "party": "R"
+      },
+      {
+        "id": "org-00438",
+        "label": "Clark County Republican Women",
+        "kind": "org",
+        "type": "Other"
+      },
+      {
+        "id": "leg-7195",
+        "label": "Stephanie McClintock",
+        "kind": "legislator",
+        "party": "R"
+      }
+    ],
+    "edges": [
+      {
+        "source": "org-00438",
+        "target": "leg-1748",
+        "amount": 250
+      },
+      {
+        "source": "org-00438",
+        "target": "leg-7195",
+        "amount": 100
+      }
+    ]
   }
 }

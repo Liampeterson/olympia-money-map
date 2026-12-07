@@ -1,6 +1,6 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-11-27",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
   "district": 45,
   "legislators": [
     {
@@ -28,7 +28,7 @@
   "total_raised": 928701,
   "top_donors": [
     {
-      "donor_id": "org-00807",
+      "donor_id": "org-00792",
       "name": "House Democratic Campaign Committee",
       "type": "Party/caucus",
       "amount": 24700,
@@ -37,7 +37,18 @@
       ]
     },
     {
-      "donor_id": "org-01000",
+      "donor_id": "org-00277",
+      "name": "BNSF Railway",
+      "type": "Business",
+      "amount": 6800,
+      "funded": [
+        "leg-569",
+        "leg-570",
+        "leg-572"
+      ]
+    },
+    {
+      "donor_id": "org-00982",
       "name": "Justice for All PAC",
       "type": "PACs",
       "amount": 6800,
@@ -48,7 +59,7 @@
       ]
     },
     {
-      "donor_id": "org-01668",
+      "donor_id": "org-01652",
       "name": "Puget Sound Energy",
       "type": "Business",
       "amount": 5800,
@@ -59,7 +70,7 @@
       ]
     },
     {
-      "donor_id": "org-01219",
+      "donor_id": "org-01202",
       "name": "Microsoft",
       "type": "Business",
       "amount": 5200,
@@ -70,7 +81,7 @@
       ]
     },
     {
-      "donor_id": "org-00529",
+      "donor_id": "org-00520",
       "name": "Credit Union Legislative Action Fund",
       "type": "PACs",
       "amount": 4800,
@@ -80,7 +91,7 @@
       ]
     },
     {
-      "donor_id": "org-01671",
+      "donor_id": "org-01655",
       "name": "Puget Sound Pilots PAC",
       "type": "PACs",
       "amount": 4800,
@@ -90,8 +101,8 @@
       ]
     },
     {
-      "donor_id": "org-02847",
-      "name": "WA State Auto Dealers PAC",
+      "donor_id": "org-01661",
+      "name": "Puyallup Tribe of Indians",
       "type": "PACs",
       "amount": 4400,
       "funded": [
@@ -100,8 +111,8 @@
       ]
     },
     {
-      "donor_id": "org-01678",
-      "name": "Puyallup Tribe of Indians",
+      "donor_id": "org-02792",
+      "name": "WA State Auto Dealers PAC",
       "type": "PACs",
       "amount": 4400,
       "funded": [
@@ -117,16 +128,6 @@
       "funded": [
         "leg-569",
         "leg-570"
-      ]
-    },
-    {
-      "donor_id": "org-02118",
-      "name": "UnitedHealth Group Inc",
-      "type": "Business",
-      "amount": 4200,
-      "funded": [
-        "leg-569",
-        "leg-572"
       ]
     }
   ],

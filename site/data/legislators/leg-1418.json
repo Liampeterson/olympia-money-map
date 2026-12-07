@@ -1,6 +1,6 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-11-27",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
   "id": "leg-1418",
   "name": "Shaun Scott",
   "party": "D",
@@ -12,61 +12,61 @@
   "self_funding": 1100,
   "top_donors": [
     {
-      "donor_id": "org-01744",
+      "donor_id": "org-01728",
       "name": "Retired Public Employees Council of WA PAC / RPEC-PAC",
       "type": "PACs",
       "amount": 3000
     },
     {
-      "donor_id": "org-01846",
+      "donor_id": "org-01830",
       "name": "Service Employees International Union Local (SEIU) 925 Public Service PAC",
       "type": "PACs",
       "amount": 2400
     },
     {
-      "donor_id": "org-02305",
+      "donor_id": "org-02277",
       "name": "WA Federation of State Employees (WFSE) SSF",
       "type": "Other",
       "amount": 2400
     },
     {
-      "donor_id": "org-01847",
+      "donor_id": "org-01831",
       "name": "Service Employees International Union (SEIU) 775 Quality Care Committee",
       "type": "PACs",
       "amount": 2400
     },
     {
-      "donor_id": "org-01829",
-      "name": "SEIU Healthcare 1199 NW",
+      "donor_id": "org-01813",
+      "name": "SEIU Healthcare 1199NW",
       "type": "Labor",
       "amount": 2400
     },
     {
-      "donor_id": "org-03087",
+      "donor_id": "org-03005",
       "name": "Working Families Party",
       "type": "PACs",
       "amount": 2400
     },
     {
-      "donor_id": "org-01000",
+      "donor_id": "org-00982",
       "name": "Justice for All PAC",
       "type": "PACs",
       "amount": 1800
     },
     {
-      "donor_id": "org-02073",
+      "donor_id": "org-02054",
       "name": "UAW Region 5 Western States PAC",
       "type": "PACs",
       "amount": 1700
     },
     {
-      "donor_id": "org-02358",
+      "donor_id": "org-02326",
       "name": "WA Housing Alliance Action Fund PAC",
       "type": "PACs",
       "amount": 1500
     },
     {
-      "donor_id": "org-00082",
+      "donor_id": "org-00083",
       "name": "Alliance for Gun Responsibility (AGR) Victory Fund",
       "type": "Other",
       "amount": 1200
@@ -95,24 +95,16 @@
       "cross_party": false
     },
     {
-      "id": "leg-1305",
-      "name": "Victoria Hunt",
-      "party": "D",
-      "score": 9,
-      "shared_donors": 9,
-      "cross_party": false
-    },
-    {
-      "id": "leg-1026",
-      "name": "Emily Randall",
+      "id": "leg-30402",
+      "name": "Nicole Macri",
       "party": "D",
       "score": 8,
       "shared_donors": 8,
       "cross_party": false
     },
     {
-      "id": "leg-30402",
-      "name": "Nicole Macri",
+      "id": "leg-1305",
+      "name": "Victoria Hunt",
       "party": "D",
       "score": 8,
       "shared_donors": 8,
@@ -165,10 +157,431 @@
       "score": 7,
       "shared_donors": 7,
       "cross_party": false
+    },
+    {
+      "id": "leg-542",
+      "name": "Rebecca J. Saldana",
+      "party": "D",
+      "score": 7,
+      "shared_donors": 7,
+      "cross_party": false
     }
   ],
   "personal_network": {
-    "nodes": [],
-    "edges": []
+    "nodes": [
+      {
+        "id": "leg-1418",
+        "label": "Shaun Scott",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "org-01728",
+        "label": "Retired Public Employees Council of WA PAC / RPEC-PAC",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-01813",
+        "label": "SEIU Healthcare 1199NW",
+        "kind": "org",
+        "type": "Labor"
+      },
+      {
+        "id": "org-01830",
+        "label": "Service Employees International Union Local (SEIU) 925 Public Service PAC",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-01831",
+        "label": "Service Employees International Union (SEIU) 775 Quality Care Committee",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-02277",
+        "label": "WA Federation of State Employees (WFSE) SSF",
+        "kind": "org",
+        "type": "Other"
+      },
+      {
+        "id": "org-03005",
+        "label": "Working Families Party",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-00982",
+        "label": "Justice for All PAC",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-02054",
+        "label": "UAW Region 5 Western States PAC",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-02326",
+        "label": "WA Housing Alliance Action Fund PAC",
+        "kind": "org",
+        "type": "PACs"
+      },
+      {
+        "id": "org-00083",
+        "label": "Alliance for Gun Responsibility (AGR) Victory Fund",
+        "kind": "org",
+        "type": "Other"
+      },
+      {
+        "id": "leg-30420",
+        "label": "Alex Ramel",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-30386",
+        "label": "April Berg",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-30402",
+        "label": "Nicole Macri",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-11450",
+        "label": "T'wina Nobles",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-22",
+        "label": "Laurie Jinkins",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-32291",
+        "label": "Joe Timmons",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-48586",
+        "label": "June Robinson",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-32715",
+        "label": "Chipalo Street",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-25964",
+        "label": "Yasmin Trudeau",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-159",
+        "label": "Strom Peterson",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-2688",
+        "label": "Deb Krishnadasan",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-1288",
+        "label": "Jamila E. Taylor",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-1305",
+        "label": "Victoria Hunt",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-1380",
+        "label": "Janice Zahn",
+        "kind": "legislator",
+        "party": "D"
+      },
+      {
+        "id": "leg-1977",
+        "label": "Lisa Parshley",
+        "kind": "legislator",
+        "party": "D"
+      }
+    ],
+    "edges": [
+      {
+        "source": "org-01728",
+        "target": "leg-1418",
+        "amount": 3000
+      },
+      {
+        "source": "org-01813",
+        "target": "leg-1418",
+        "amount": 2400
+      },
+      {
+        "source": "org-01830",
+        "target": "leg-1418",
+        "amount": 2400
+      },
+      {
+        "source": "org-01831",
+        "target": "leg-1418",
+        "amount": 2400
+      },
+      {
+        "source": "org-02277",
+        "target": "leg-1418",
+        "amount": 2400
+      },
+      {
+        "source": "org-03005",
+        "target": "leg-1418",
+        "amount": 2400
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-1418",
+        "amount": 1800
+      },
+      {
+        "source": "org-02054",
+        "target": "leg-1418",
+        "amount": 1700
+      },
+      {
+        "source": "org-02326",
+        "target": "leg-1418",
+        "amount": 1500
+      },
+      {
+        "source": "org-00083",
+        "target": "leg-1418",
+        "amount": 1200
+      },
+      {
+        "source": "org-01813",
+        "target": "leg-30420",
+        "amount": 1200
+      },
+      {
+        "source": "org-02277",
+        "target": "leg-30420",
+        "amount": 1200
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-30420",
+        "amount": 600
+      },
+      {
+        "source": "org-02326",
+        "target": "leg-30420",
+        "amount": 500
+      },
+      {
+        "source": "org-01813",
+        "target": "leg-30386",
+        "amount": 2400
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-30386",
+        "amount": 1800
+      },
+      {
+        "source": "org-02326",
+        "target": "leg-30386",
+        "amount": 1200
+      },
+      {
+        "source": "org-01813",
+        "target": "leg-30402",
+        "amount": 2400
+      },
+      {
+        "source": "org-02277",
+        "target": "leg-30402",
+        "amount": 1200
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-30402",
+        "amount": 1800
+      },
+      {
+        "source": "org-01813",
+        "target": "leg-11450",
+        "amount": 2400
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-11450",
+        "amount": 2400
+      },
+      {
+        "source": "org-02326",
+        "target": "leg-11450",
+        "amount": 500
+      },
+      {
+        "source": "org-01813",
+        "target": "leg-22",
+        "amount": 2400
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-22",
+        "amount": 2400
+      },
+      {
+        "source": "org-02326",
+        "target": "leg-22",
+        "amount": 500
+      },
+      {
+        "source": "org-01813",
+        "target": "leg-32291",
+        "amount": 2400
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-32291",
+        "amount": 2400
+      },
+      {
+        "source": "org-02326",
+        "target": "leg-32291",
+        "amount": 500
+      },
+      {
+        "source": "org-01813",
+        "target": "leg-48586",
+        "amount": 2000
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-48586",
+        "amount": 2000
+      },
+      {
+        "source": "org-02326",
+        "target": "leg-48586",
+        "amount": 500
+      },
+      {
+        "source": "org-01813",
+        "target": "leg-32715",
+        "amount": 1200
+      },
+      {
+        "source": "org-02277",
+        "target": "leg-32715",
+        "amount": 1200
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-32715",
+        "amount": 1800
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-25964",
+        "amount": 2400
+      },
+      {
+        "source": "org-02326",
+        "target": "leg-25964",
+        "amount": 500
+      },
+      {
+        "source": "org-00083",
+        "target": "leg-25964",
+        "amount": 1200
+      },
+      {
+        "source": "org-01813",
+        "target": "leg-159",
+        "amount": 1200
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-159",
+        "amount": 1800
+      },
+      {
+        "source": "org-02326",
+        "target": "leg-159",
+        "amount": 500
+      },
+      {
+        "source": "org-01813",
+        "target": "leg-2688",
+        "amount": 3600
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-2688",
+        "amount": 2400
+      },
+      {
+        "source": "org-01813",
+        "target": "leg-1288",
+        "amount": 2400
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-1288",
+        "amount": 2400
+      },
+      {
+        "source": "org-01813",
+        "target": "leg-1305",
+        "amount": 2400
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-1305",
+        "amount": 2400
+      },
+      {
+        "source": "org-01813",
+        "target": "leg-1380",
+        "amount": 2400
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-1380",
+        "amount": 2400
+      },
+      {
+        "source": "org-01813",
+        "target": "leg-1977",
+        "amount": 2400
+      },
+      {
+        "source": "org-00982",
+        "target": "leg-1977",
+        "amount": 2400
+      }
+    ]
   }
 }

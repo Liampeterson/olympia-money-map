@@ -1,21 +1,21 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-11-27",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
   "district": 33,
   "legislators": [
-    {
-      "id": "leg-512",
-      "name": "Senator Karen Keiser",
-      "party": "D",
-      "chamber": "Senate",
-      "cycle": 2022
-    },
     {
       "id": "leg-523",
       "name": "Tina L. Orwall",
       "party": "D",
+      "chamber": "Senate",
+      "cycle": 2025
+    },
+    {
+      "id": "leg-48343",
+      "name": "Edwin Obras",
+      "party": "D",
       "chamber": "House",
-      "cycle": 2024
+      "cycle": 2025
     },
     {
       "id": "leg-520",
@@ -25,120 +25,120 @@
       "cycle": 2024
     }
   ],
-  "total_raised": 407082,
+  "total_raised": 465260,
   "top_donors": [
     {
-      "donor_id": "org-01678",
-      "name": "Puyallup Tribe of Indians",
+      "donor_id": "org-01807",
+      "name": "SEIU 775 Quality Care Committee",
       "type": "PACs",
-      "amount": 6800,
+      "amount": 7200,
       "funded": [
-        "leg-512",
+        "leg-48343",
         "leg-520",
         "leg-523"
       ]
     },
     {
-      "donor_id": "org-01000",
+      "donor_id": "org-00982",
       "name": "Justice for All PAC",
       "type": "PACs",
-      "amount": 6300,
+      "amount": 7200,
       "funded": [
-        "leg-512",
+        "leg-48343",
         "leg-520",
         "leg-523"
       ]
     },
     {
-      "donor_id": "org-00076",
+      "donor_id": "org-00784",
+      "name": "Hospitals for a Healthy Future PAC",
+      "type": "PACs",
+      "amount": 6000,
+      "funded": [
+        "leg-48343",
+        "leg-520",
+        "leg-523"
+      ]
+    },
+    {
+      "donor_id": "org-01381",
+      "name": "NW Regional Council of SMART SSF",
+      "type": "PACs",
+      "amount": 5300,
+      "funded": [
+        "leg-48343",
+        "leg-520",
+        "leg-523"
+      ]
+    },
+    {
+      "donor_id": "org-01009",
+      "name": "Kennedy Fund",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-48343",
+        "leg-523"
+      ]
+    },
+    {
+      "donor_id": "org-02533",
+      "name": "WA Education Assn PAC / WEA PAC",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-48343",
+        "leg-523"
+      ]
+    },
+    {
+      "donor_id": "org-00077",
       "name": "Alaska Airlines",
       "type": "Business",
-      "amount": 5800,
+      "amount": 4600,
       "funded": [
-        "leg-512",
         "leg-520",
         "leg-523"
       ]
     },
     {
-      "donor_id": "org-02118",
-      "name": "UnitedHealth Group Inc",
-      "type": "Business",
-      "amount": 5400,
-      "funded": [
-        "leg-512",
-        "leg-520",
-        "leg-523"
-      ]
-    },
-    {
-      "donor_id": "org-02847",
-      "name": "WA State Auto Dealers PAC",
-      "type": "PACs",
-      "amount": 4400,
-      "funded": [
-        "leg-512",
-        "leg-523"
-      ]
-    },
-    {
-      "donor_id": "org-01700",
+      "donor_id": "org-01683",
       "name": "Regence",
       "type": "Business",
-      "amount": 4400,
+      "amount": 3600,
       "funded": [
-        "leg-512",
+        "leg-48343",
         "leg-520"
       ]
     },
     {
-      "donor_id": "org-01240",
-      "name": "Muckleshoot Indian Tribe",
+      "donor_id": "org-01661",
+      "name": "Puyallup Tribe of Indians",
       "type": "PACs",
-      "amount": 4400,
+      "amount": 3600,
       "funded": [
-        "leg-512",
+        "leg-520",
         "leg-523"
       ]
     },
     {
-      "donor_id": "org-00564",
-      "name": "Delta Dental",
-      "type": "Business",
-      "amount": 4400,
-      "funded": [
-        "leg-512",
-        "leg-520"
-      ]
-    },
-    {
-      "donor_id": "org-00529",
-      "name": "Credit Union Legislative Action Fund",
+      "donor_id": "org-01603",
+      "name": "Proliance Surgeons PAC",
       "type": "PACs",
-      "amount": 4400,
+      "amount": 3600,
       "funded": [
-        "leg-512",
-        "leg-523"
-      ]
-    },
-    {
-      "donor_id": "org-00150",
-      "name": "Anheuser Busch",
-      "type": "Business",
-      "amount": 4400,
-      "funded": [
-        "leg-512",
+        "leg-48343",
         "leg-523"
       ]
     }
   ],
   "by_type": {
-    "Individuals": 27545,
-    "Business": 63600,
-    "PACs": 140029,
-    "Labor": 10850,
-    "Party/caucus": 1298,
-    "Other": 146610,
-    "Candidate's own money": 17150
+    "Individuals": 118564,
+    "Business": 67250,
+    "PACs": 201858,
+    "Labor": 26750,
+    "Party/caucus": 4131,
+    "Other": 43106,
+    "Candidate's own money": 3602
   }
 }

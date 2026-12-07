@@ -14,8 +14,8 @@ The pipeline writes these files into `site/data/`. The pages read only these fil
 | `legislators.json` | Map, search, explorer | All 147 legislators: `id`, `name`, `party`, `chamber`, `district` |
 | `districts/<n>.json` | District profile | The district's legislators, money totals, top donors, money by type |
 | `legislators/<id>.json` | Legislator profile | Header, money summary, top donors, money by type, individual donors in aggregate, connected legislators, personal network |
-| `network/legislators.json` | Network explorer | Legislator nodes with measures and positions; shared-donor edges |
-| `network/bipartite.json` | Network explorer | Donor and legislator nodes with positions; contribution edges (organizations funding 3 or more legislators) |
+| `network/legislators.json` | Network explorer | All 147 legislators with measures and positions; each legislator's 8 strongest shared-donor ties |
+| `network/donors.json` | Network explorer | Organizations funding 10+ legislators with measures and positions; each organization's 5 strongest shared-legislator ties |
 
 ## Rules for every file
 
@@ -23,7 +23,7 @@ The pipeline writes these files into `site/data/`. The pages read only these fil
 - Unknown values are `null`, never left out.
 - Legislator ids are `leg-<number>`, from the Legislature's member id. Donor ids are `org-<number>`, assigned by the pipeline.
 - **No field ever holds an individual donor's name, address or employer.** Individuals appear only as counts and totals.
-- Every file includes `"snapshot": "2025–26 Legislature"` and `"pulled"`, the date the data was downloaded.
+- Every file includes `"snapshot": "2026 session (members as of Jan 12, 2026)"` and `"pulled"`, the date the data was downloaded.
 
 ## `legislators.json`
 
@@ -92,37 +92,84 @@ The pipeline writes these files into `site/data/`. The pages read only these fil
 }
 ```
 
-## `network/legislators.json`
+## Network files
+
+Written by `pipeline/build_network.py` (run after `build_site_data.py`). Both are built from the same
+records: each organization's net contributions to each seated legislator (only totals above $0).
+Individual donors and party or caucus committees are never included.
+
+**Tie score (both files).** Newman's collaboration weighting. In the legislator network, every
+organization that funds both legislators adds `1 / (n − 1)` to their tie, where `n` is the number of
+legislators that organization funds. In the donor network, every legislator that both organizations
+fund adds `1 / (m − 1)`, where `m` is the number of drawn organizations funding that legislator.
+A niche donor shared by two legislators adds 1.0; a donor funding 100 legislators adds about 0.01 to each pair.
+
+**Edges are a backbone.** The full networks are nearly complete (about 96% of legislator pairs share a donor),
+so the files keep only each node's strongest ties: a tie is kept if it is among the top 8 (legislators)
+or top 5 (organizations) for either end. `total_ties` is the size of the full network before this step.
+Measures (`weighted_degree`, `betweenness`) are computed on the **full** network, not the backbone.
+
+**Positions.** `x` and `y` run from 0 to 1 (ForceAtlas2 on the backbone, seed 42). Pages scale them; no layout runs in the browser.
+
+### `network/legislators.json`
 
 ```json
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-12-01",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
+  "total_ties": 10269,
   "nodes": [
-    {"id": "leg-1002", "name": "[Name]", "party": "D", "chamber": "House", "district": 36,
-     "degree": 41, "betweenness": 0.012, "eigenvector": 0.08, "community": 2, "x": 120.5, "y": -48.2}
+    {"id": "leg-30267", "name": "Davina Duerr", "party": "D", "chamber": "House", "district": 1,
+     "appointed": false, "weighted_degree": 46.0, "betweenness": 0.0, "x": 0.9408, "y": 0.4039}
   ],
   "edges": [
-    {"source": "leg-1002", "target": "leg-1077", "score": 3.2, "shared_donors": 14}
+    {"source": "leg-1062", "target": "leg-30374", "score": 3.5278, "shared_donors": 26}
   ]
 }
 ```
 
-## `network/bipartite.json`
+| Field | Meaning |
+| --- | --- |
+| `nodes` | All 147 seated legislators, including appointed members with no campaign (they have no edges) |
+| `appointed` | `true` for members appointed with no campaign for their seat; their measures are 0 |
+| `weighted_degree` | Sum of the legislator's tie scores. Equals the number of organizations that gave to this legislator and to at least one colleague |
+| `betweenness` | Normalized betweenness (0–1) on the full network, with distance = 1 / score. 0 when the legislator is never on a shortest route |
+| `edges[].score` | Tie score (see above), 4 decimals |
+| `edges[].shared_donors` | Plain count of organizations funding both legislators |
+| `total_ties` | Number of legislator pairs sharing at least one organization (full network) |
+
+### `network/donors.json`
 
 ```json
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-12-01",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
+  "baseline_dem_share": 0.6054,
+  "min_reach": 10,
+  "total_ties": 60442,
   "nodes": [
-    {"id": "org-0042", "label": "Example Union", "kind": "donor", "type": "Labor", "x": 10.0, "y": 22.4},
-    {"id": "leg-1002", "label": "[Name]", "kind": "legislator", "party": "D", "x": 120.5, "y": -48.2}
+    {"id": "org-00031", "label": "Abc Pac Wa", "type": "PACs", "reach": 11, "betweenness": 0.0,
+     "dem_share": 0.0, "x": 0.2264, "y": 0.3782}
   ],
   "edges": [
-    {"source": "org-0042", "target": "leg-1002", "amount": 2400}
+    {"source": "org-00009", "target": "org-00731", "score": 0.2916, "shared_legislators": 14}
   ]
 }
 ```
+
+| Field | Meaning |
+| --- | --- |
+| `nodes` | Organizations that gave to at least `min_reach` seated legislators |
+| `label` | Organization display name (after the pipeline merges spelling variants). Never a person |
+| `type` | `PACs`, `Business`, `Labor` or `Other` |
+| `reach` | Number of seated legislators the organization gave to |
+| `dem_share` | Share of those legislators who are Democrats (0–1) |
+| `betweenness` | Normalized betweenness (0–1) on the full donor network, with distance = 1 / score |
+| `edges[].score` | Tie score (see above), 4 decimals |
+| `edges[].shared_legislators` | Plain count of legislators both organizations fund |
+| `baseline_dem_share` | Share of all seated legislators who are Democrats. A donor matching it has no partisan lean |
+| `min_reach` | The reach cutoff for this file (10) |
+| `total_ties` | Number of organization pairs sharing at least one legislator (full network) |
 
 ## Notes
 

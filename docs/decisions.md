@@ -14,3 +14,7 @@ One line per decision, newest at the bottom.
 | 2026-11-30 | **Raised:** all money a legislator's campaign received, net of refunds; self-funding shown as its own category. |
 | 2026-11-30 | **Approach:** walking skeleton. A working shell site and a first real data extract both exist on December 1; everyone then improves their own area. |
 | 2026-11-30 | **Done on December 9:** site live with map, district profile, legislator profile, network explorer and About; slide presentation with live demo. |
+| 2026-12-04 | **District boundaries:** WSDOT "Legislative Districts (2024)", the court-ordered Remedial Map 3B used for the 2024 elections. Built into `site/data/districts.geojson` by `scripts/make_districts_geojson.py` (shared borders simplified together, about 210 KB). |
+| 2026-12-04 | **Map library:** the ArcGIS Maps SDK for JavaScript 4.34 replaces Leaflet for the home map and the district locator map (3D view, tour, address search). It uses only Esri services that need no API key. Look and behavior are set in `site/js/map-config.js`. |
+| 2026-12-04 | **Map shading:** the home map opens shaded by the party of each district's three legislators; visitors can switch to money raised or share from individuals. A chosen donor or legislator replaces the shading with a highlight. |
+| 2026-12-04 | **Donor reach on the map** counts a district when the donor is in that district's top-ten list (`top_donors` in `districts/<n>.json`), so it shows where an organization is a major donor, not every district it gave to. |

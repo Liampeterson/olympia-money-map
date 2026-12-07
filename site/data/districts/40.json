@@ -1,6 +1,6 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-11-27",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
   "district": 40,
   "legislators": [
     {
@@ -28,7 +28,7 @@
   "total_raised": 377999,
   "top_donors": [
     {
-      "donor_id": "org-01671",
+      "donor_id": "org-01655",
       "name": "Puget Sound Pilots PAC",
       "type": "PACs",
       "amount": 7200,
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "donor_id": "org-01668",
+      "donor_id": "org-01652",
       "name": "Puget Sound Energy",
       "type": "Business",
       "amount": 6000,
@@ -50,7 +50,18 @@
       ]
     },
     {
-      "donor_id": "org-01000",
+      "donor_id": "org-02216",
+      "name": "Wa Beverage Association Pac",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-30265",
+        "leg-30420",
+        "leg-919"
+      ]
+    },
+    {
+      "donor_id": "org-00982",
       "name": "Justice for All PAC",
       "type": "PACs",
       "amount": 4800,
@@ -61,17 +72,7 @@
       ]
     },
     {
-      "donor_id": "org-00565",
-      "name": "Delta Dental of WA",
-      "type": "Other",
-      "amount": 4800,
-      "funded": [
-        "leg-30420",
-        "leg-919"
-      ]
-    },
-    {
-      "donor_id": "org-02294",
+      "donor_id": "org-02266",
       "name": "WA Electric Cooperative PAC",
       "type": "PACs",
       "amount": 4800,
@@ -82,8 +83,18 @@
       ]
     },
     {
-      "donor_id": "org-01829",
-      "name": "SEIU Healthcare 1199 NW",
+      "donor_id": "org-00556",
+      "name": "Delta Dental of WA",
+      "type": "Other",
+      "amount": 4800,
+      "funded": [
+        "leg-30420",
+        "leg-919"
+      ]
+    },
+    {
+      "donor_id": "org-01813",
+      "name": "SEIU Healthcare 1199NW",
       "type": "Labor",
       "amount": 4600,
       "funded": [
@@ -93,7 +104,7 @@
       ]
     },
     {
-      "donor_id": "org-00453",
+      "donor_id": "org-00444",
       "name": "Climate Solutions Action Fund",
       "type": "PACs",
       "amount": 4398,
@@ -103,7 +114,7 @@
       ]
     },
     {
-      "donor_id": "org-00546",
+      "donor_id": "org-00537",
       "name": "Cypress Creek Renewables LLC",
       "type": "Business",
       "amount": 4300,
@@ -113,7 +124,7 @@
       ]
     },
     {
-      "donor_id": "org-00578",
+      "donor_id": "org-00570",
       "name": "DoorDash Inc",
       "type": "Business",
       "amount": 3900,
@@ -121,16 +132,6 @@
         "leg-30265",
         "leg-30420",
         "leg-919"
-      ]
-    },
-    {
-      "donor_id": "org-01240",
-      "name": "Muckleshoot Indian Tribe",
-      "type": "PACs",
-      "amount": 3600,
-      "funded": [
-        "leg-30265",
-        "leg-30420"
       ]
     }
   ],

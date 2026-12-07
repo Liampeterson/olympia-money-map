@@ -7,11 +7,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/map.css">
 </head>
 <body>
   <main id="app" class="district-page">Loading district…</main>
+  <!-- Chart.js must load before ArcGIS: ArcGIS adds a module loader that Chart.js would otherwise register with -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+          integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"></script>
+  <script src="https://js.arcgis.com/4.34/"></script>
   <script src="js/common.js"></script>
+  <script src="js/donor-types.js"></script>
+  <script src="js/map-config.js"></script>
   <script src="js/district.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-11-27",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
   "district": 13,
   "legislators": [
     {
@@ -28,7 +28,18 @@
   "total_raised": 427797,
   "top_donors": [
     {
-      "donor_id": "org-00291",
+      "donor_id": "org-01651",
+      "name": "NECA Puget Sound Chapter",
+      "type": "PACs",
+      "amount": 6800,
+      "funded": [
+        "leg-1138",
+        "leg-11467",
+        "leg-26539"
+      ]
+    },
+    {
+      "donor_id": "org-00282",
       "name": "The Boeing Company Pac",
       "type": "PACs",
       "amount": 6800,
@@ -39,7 +50,7 @@
       ]
     },
     {
-      "donor_id": "org-02486",
+      "donor_id": "org-02449",
       "name": "Washington Affordable Housing Council",
       "type": "PACs",
       "amount": 6800,
@@ -50,7 +61,7 @@
       ]
     },
     {
-      "donor_id": "org-01778",
+      "donor_id": "org-01764",
       "name": "Sabey Corporation",
       "type": "Business",
       "amount": 6000,
@@ -61,7 +72,7 @@
       ]
     },
     {
-      "donor_id": "org-02238",
+      "donor_id": "org-02216",
       "name": "Wa Beverage Association Pac",
       "type": "PACs",
       "amount": 5600,
@@ -72,7 +83,7 @@
       ]
     },
     {
-      "donor_id": "org-02468",
+      "donor_id": "org-02431",
       "name": "Washbankpac State",
       "type": "PACs",
       "amount": 5600,
@@ -83,7 +94,7 @@
       ]
     },
     {
-      "donor_id": "org-02759",
+      "donor_id": "org-02709",
       "name": "Washington State Dental Pac",
       "type": "PACs",
       "amount": 5600,
@@ -94,7 +105,7 @@
       ]
     },
     {
-      "donor_id": "org-01240",
+      "donor_id": "org-01221",
       "name": "Muckleshoot Indian Tribe",
       "type": "PACs",
       "amount": 5600,
@@ -105,7 +116,7 @@
       ]
     },
     {
-      "donor_id": "org-02597",
+      "donor_id": "org-02556",
       "name": "Washington Food Industry Association Pac",
       "type": "PACs",
       "amount": 5600,
@@ -124,16 +135,6 @@
         "leg-1138",
         "leg-11467",
         "leg-26539"
-      ]
-    },
-    {
-      "donor_id": "org-01668",
-      "name": "Puget Sound Energy",
-      "type": "Business",
-      "amount": 4800,
-      "funded": [
-        "leg-1138",
-        "leg-11467"
       ]
     }
   ],

@@ -1,6 +1,6 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-11-27",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
   "district": 35,
   "legislators": [
     {
@@ -28,7 +28,7 @@
   "total_raised": 492981,
   "top_donors": [
     {
-      "donor_id": "org-02174",
+      "donor_id": "org-02157",
       "name": "WA Affordable Housing Council",
       "type": "Other",
       "amount": 6800,
@@ -39,7 +39,18 @@
       ]
     },
     {
-      "donor_id": "org-02012",
+      "donor_id": "org-01651",
+      "name": "NECA Puget Sound Chapter",
+      "type": "PACs",
+      "amount": 6800,
+      "funded": [
+        "leg-30310",
+        "leg-4477",
+        "leg-821"
+      ]
+    },
+    {
+      "donor_id": "org-01995",
       "name": "Thurston County Republican  Party",
       "type": "Party/caucus",
       "amount": 6000,
@@ -48,7 +59,7 @@
       ]
     },
     {
-      "donor_id": "org-01678",
+      "donor_id": "org-01661",
       "name": "Puyallup Tribe of Indians",
       "type": "PACs",
       "amount": 5800,
@@ -59,7 +70,7 @@
       ]
     },
     {
-      "donor_id": "org-02871",
+      "donor_id": "org-02816",
       "name": "Wa State Council Of Firefighters",
       "type": "PACs",
       "amount": 5600,
@@ -70,47 +81,7 @@
       ]
     },
     {
-      "donor_id": "org-02232",
-      "name": "Wa Beer & Wine Distributors Association",
-      "type": "Other",
-      "amount": 4400,
-      "funded": [
-        "leg-30310",
-        "leg-821"
-      ]
-    },
-    {
-      "donor_id": "org-00291",
-      "name": "The Boeing Company Pac",
-      "type": "PACs",
-      "amount": 4400,
-      "funded": [
-        "leg-30310",
-        "leg-821"
-      ]
-    },
-    {
-      "donor_id": "org-02209",
-      "name": "Wa Association Of Realtors",
-      "type": "PACs",
-      "amount": 4400,
-      "funded": [
-        "leg-30310",
-        "leg-821"
-      ]
-    },
-    {
-      "donor_id": "org-00104",
-      "name": "Amazon.com Services LLC",
-      "type": "Business",
-      "amount": 4400,
-      "funded": [
-        "leg-30310",
-        "leg-821"
-      ]
-    },
-    {
-      "donor_id": "org-02353",
+      "donor_id": "org-02321",
       "name": "Wa Hospitality Association",
       "type": "Other",
       "amount": 4400,
@@ -120,12 +91,41 @@
       ]
     },
     {
-      "donor_id": "org-00090",
-      "name": "Altria Client Services Llc",
-      "type": "Business",
-      "amount": 4000,
+      "donor_id": "org-00282",
+      "name": "The Boeing Company Pac",
+      "type": "PACs",
+      "amount": 4400,
       "funded": [
         "leg-30310",
+        "leg-821"
+      ]
+    },
+    {
+      "donor_id": "org-02191",
+      "name": "Wa Association Of Realtors",
+      "type": "PACs",
+      "amount": 4400,
+      "funded": [
+        "leg-30310",
+        "leg-821"
+      ]
+    },
+    {
+      "donor_id": "org-02212",
+      "name": "Wa Beer & Wine Distributors Association",
+      "type": "Other",
+      "amount": 4400,
+      "funded": [
+        "leg-30310",
+        "leg-821"
+      ]
+    },
+    {
+      "donor_id": "org-00277",
+      "name": "BNSF Railway",
+      "type": "Business",
+      "amount": 4400,
+      "funded": [
         "leg-4477",
         "leg-821"
       ]
