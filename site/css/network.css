@@ -1,0 +1,287 @@
+/* Network explorer page. Owner: data lead.
+   Uses the variables, fonts and header from style.css; only adds what this page needs. */
+
+.page-network main { max-width: 1320px; }
+
+.net-intro { color: var(--muted); max-width: 72ch; margin-top: var(--space-2); }
+
+/* ---------- Tabs and reset ---------- */
+
+.net-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-3);
+}
+.net-tabs { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--rule); }
+.net-tab {
+  font: inherit;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  padding: 0.35rem 1rem 0.45rem;
+  margin-bottom: -2px;
+  background: none;
+  border: none;
+  border-bottom: 4px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.net-tab:hover { color: var(--ink); }
+.net-tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--evergreen); }
+
+.net-button {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.net-button:hover { border-color: var(--evergreen); color: var(--evergreen-dark); }
+
+/* ---------- Main area: graph card + side panel ---------- */
+
+.net-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .net-main { grid-template-columns: minmax(0, 1fr); }
+}
+
+.net-card,
+.net-panel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+.net-panel { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.net-explainer { color: var(--muted); margin: 0 0 var(--space-1); }
+.net-headline {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  margin: 0 0 var(--space-2);
+  max-width: none;
+}
+.net-note { color: var(--muted); font-size: 0.9rem; margin: var(--space-1) 0 0; }
+
+/* ---------- Legend ---------- */
+
+.net-legend {
+  list-style: none;
+  margin: 0 0 var(--space-1);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.net-legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.net-swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+}
+.net-legend .net-size-note { color: var(--muted); }
+
+/* ---------- Graph ---------- */
+
+.net-graph-wrap { position: relative; }
+.net-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fbfcfa;
+  border: 1px solid var(--note);
+  border-radius: 6px;
+  touch-action: manipulation;
+}
+.net-edges { fill: none; stroke: #8d968f; stroke-linecap: round; }
+.net-edges-hl { fill: none; stroke: var(--ink); stroke-linecap: round; }
+.net-node { stroke: #fff; }
+.net-node.is-faded,
+.net-label.is-faded { opacity: 0.15; }
+.net-node.is-selected { stroke: var(--ink); }
+.net-hit { fill: transparent; cursor: pointer; }
+.net-label {
+  fill: var(--ink);
+  font-family: var(--font);
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.net-tooltip {
+  position: absolute;
+  z-index: 2;
+  max-width: 18rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.net-tooltip strong { display: block; }
+.net-tooltip[hidden] { display: none; }
+
+/* ---------- Side panel controls ---------- */
+
+.net-control h2,
+.net-detail h2 {
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+.net-toggle { display: flex; flex-wrap: wrap; gap: 0; }
+.net-toggle button {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  margin-left: -1px;
+}
+.net-toggle button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.net-toggle button:last-child { border-radius: 0 6px 6px 0; }
+.net-toggle button:hover { border-color: var(--evergreen); position: relative; }
+.net-toggle button[aria-pressed="true"] {
+  background: var(--evergreen);
+  border-color: var(--evergreen);
+  color: #fff;
+  position: relative;
+}
+.net-toggle button:focus-visible { position: relative; z-index: 1; }
+.net-help { font-size: 0.9rem; color: var(--muted); margin: 0.5rem 0 0; }
+
+.net-search label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+.net-search input {
+  width: 100%;
+  font: inherit;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #8a958d;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.net-results { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.net-results:empty { display: none; }
+.net-results p { font-size: 0.9rem; color: var(--muted); margin: 0.25rem 0; }
+
+/* Rows shared by search results, the top-10 list and "strongest ties" */
+.net-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  padding: 0.4rem 0.35rem;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--note);
+  color: var(--ink);
+  cursor: pointer;
+}
+.net-row:hover { background: var(--paper); }
+.net-row .net-rank { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 1.5rem; text-align: right; }
+.net-row .net-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.net-row .net-sub { color: var(--muted); font-size: 0.85rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.net-row .net-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.net-toplist { list-style: none; margin: 0; padding: 0; }
+.net-toplist .net-row { grid-template-columns: 1.5rem minmax(0, 1fr) 3.5rem 3.25rem; }
+.net-toplist .net-name { white-space: normal; line-height: 1.25; }
+.net-bar-track { display: block; height: 0.55rem; background: var(--note); border-radius: 2px; overflow: hidden; }
+.net-bar-fill { display: block; height: 100%; }
+
+/* ---------- Details card ---------- */
+
+.net-detail-card { position: relative; }
+.net-detail-card h3 { font-size: 1.6rem; padding-right: 2.5rem; }
+.net-detail-card h3:focus { outline: none; }
+.net-detail-card h3:focus-visible { outline: 3px solid var(--evergreen); }
+.net-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2rem;
+  height: 2rem;
+  font: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.net-close:hover { border-color: var(--evergreen); }
+.net-meta-line { color: var(--muted); margin: 0.25rem 0 var(--space-2); }
+.net-facts { margin: 0 0 var(--space-2); display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1rem; }
+.net-facts dt { color: var(--muted); }
+.net-facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+.net-detail-card h4 { font-size: 1rem; margin: var(--space-2) 0 0.35rem; }
+.net-ties { list-style: none; margin: 0; padding: 0; }
+.net-ties .net-row { grid-template-columns: 0.7rem minmax(0, 1fr) auto; }
+.net-note-box { background: var(--note); padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.95rem; }
+.net-profile-link { display: inline-block; margin-top: var(--space-2); font-weight: 600; }
+
+/* ---------- Methods: "How these measures are calculated" ---------- */
+
+.net-method-link { white-space: nowrap; font-weight: 500; }
+
+.net-methods { margin-top: var(--space-4); max-width: 860px; }
+.net-methods h2 { margin-bottom: var(--space-1); }
+.net-method { border-bottom: 1px solid var(--rule); scroll-margin-top: var(--space-2); }
+.net-method:first-of-type { border-top: 1px solid var(--rule); }
+.net-method summary {
+  cursor: pointer;
+  padding: 0.7rem 0;
+  font-weight: 600;
+  font-size: 1.05rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.net-method summary::-webkit-details-marker { display: none; }
+.net-method summary::before {
+  content: "+";
+  width: 1.2rem;
+  flex-shrink: 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--evergreen);
+}
+.net-method[open] summary::before { content: "−"; }
+.net-method summary:hover { color: var(--evergreen-dark); }
+.net-method p { margin: 0 0 var(--space-2) 1.8rem; color: var(--ink); }
