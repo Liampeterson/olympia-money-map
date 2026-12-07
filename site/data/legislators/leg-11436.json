@@ -168,489 +168,149 @@
     }
   ],
   "personal_network": {
-    "nodes": [
+    "ties": [
       {
-        "id": "leg-11436",
-        "label": "Matt Marshall",
-        "kind": "legislator",
-        "party": "R"
+        "id": "leg-967",
+        "name": "Chris Corry",
+        "party": "R",
+        "chamber": "House",
+        "district": 15,
+        "score": 0.1669,
+        "shared_donors": 5,
+        "top_donors": [
+          "org-02653",
+          "org-01282",
+          "org-02492"
+        ]
       },
       {
-        "id": "org-01076",
-        "label": "Leewens Corporation",
-        "kind": "org",
-        "type": "Business"
+        "id": "leg-841",
+        "name": "Marcus Riccelli",
+        "party": "D",
+        "chamber": "Senate",
+        "district": 3,
+        "score": 0.1669,
+        "shared_donors": 5,
+        "top_donors": [
+          "org-02653",
+          "org-01282",
+          "org-02492"
+        ]
       },
       {
-        "id": "org-01683",
-        "label": "Regence",
-        "kind": "org",
-        "type": "Business"
+        "id": "leg-4477",
+        "name": "Travis Couture",
+        "party": "R",
+        "chamber": "House",
+        "district": 35,
+        "score": 0.1451,
+        "shared_donors": 4,
+        "top_donors": [
+          "org-02653",
+          "org-01282",
+          "org-02492"
+        ]
       },
       {
-        "id": "org-02216",
-        "label": "Wa Beverage Association Pac",
-        "kind": "org",
-        "type": "PACs"
+        "id": "leg-1093",
+        "name": "Mark G. Schoesler",
+        "party": "R",
+        "chamber": "Senate",
+        "district": 9,
+        "score": 0.1425,
+        "shared_donors": 4,
+        "top_donors": [
+          "org-02653",
+          "org-01282",
+          "org-01683"
+        ]
       },
       {
-        "id": "org-02492",
-        "label": "Washington Beer & Wine Distributors Association",
-        "kind": "org",
-        "type": "PACs"
+        "id": "leg-324",
+        "name": "Jeremie Dufault",
+        "party": "R",
+        "chamber": "House",
+        "district": 15,
+        "score": 0.1343,
+        "shared_donors": 3,
+        "top_donors": [
+          "org-02653",
+          "org-01282",
+          "org-02492"
+        ]
       },
       {
-        "id": "org-02658",
-        "label": "Washington Sate Auto Dealers PAC",
-        "kind": "org",
-        "type": "PACs"
+        "id": "leg-1518",
+        "name": "Adrian Cortes",
+        "party": "D",
+        "chamber": "Senate",
+        "district": 18,
+        "score": 0.1099,
+        "shared_donors": 2,
+        "top_donors": [
+          "org-02653",
+          "org-01282"
+        ]
       },
       {
-        "id": "org-02009",
-        "label": "Tooker Home Group",
-        "kind": "org",
-        "type": "Business"
+        "id": "leg-885",
+        "name": "Jim Walsh",
+        "party": "R",
+        "chamber": "House",
+        "district": 19,
+        "score": 0.1067,
+        "shared_donors": 3,
+        "top_donors": [
+          "org-02653",
+          "org-02492",
+          "org-02216"
+        ]
+      },
+      {
+        "id": "leg-476",
+        "name": "Sharon Tomiko Santos",
+        "party": "D",
+        "chamber": "House",
+        "district": 37,
+        "score": 0.1067,
+        "shared_donors": 3,
+        "top_donors": [
+          "org-02653",
+          "org-02492",
+          "org-02216"
+        ]
+      }
+    ],
+    "donors": [
+      {
+        "id": "org-02653",
+        "label": "Washington Refuse and Recycling Assoc PAC",
+        "type": "PACs",
+        "reach": 15
       },
       {
         "id": "org-01282",
         "label": "The Nichols Group Government Relations",
-        "kind": "org",
-        "type": "Business"
+        "type": "Business",
+        "reach": 27
       },
       {
-        "id": "org-01996",
-        "label": "Thurston County Republicans",
-        "kind": "org",
-        "type": "Other"
+        "id": "org-02492",
+        "label": "Washington Beer & Wine Distributors Association",
+        "type": "PACs",
+        "reach": 42
       },
       {
-        "id": "org-02653",
-        "label": "Washington Refuse and Recycling Assoc PAC",
-        "kind": "org",
-        "type": "PACs"
+        "id": "org-01683",
+        "label": "Regence",
+        "type": "Business",
+        "reach": 47
       },
       {
-        "id": "org-00965",
-        "label": "Jim's Wild Seafood",
-        "kind": "org",
-        "type": "Business"
-      },
-      {
-        "id": "leg-967",
-        "label": "Chris Corry",
-        "kind": "legislator",
-        "party": "R"
-      },
-      {
-        "id": "leg-841",
-        "label": "Marcus Riccelli",
-        "kind": "legislator",
-        "party": "D"
-      },
-      {
-        "id": "leg-1123",
-        "label": "Curtis King",
-        "kind": "legislator",
-        "party": "R"
-      },
-      {
-        "id": "leg-29571",
-        "label": "Ron Muzzall",
-        "kind": "legislator",
-        "party": "R"
-      },
-      {
-        "id": "leg-519",
-        "label": "Joe Fitzgibbon",
-        "kind": "legislator",
-        "party": "D"
-      },
-      {
-        "id": "leg-1093",
-        "label": "Mark G. Schoesler",
-        "kind": "legislator",
-        "party": "R"
-      },
-      {
-        "id": "leg-4477",
-        "label": "Travis Couture",
-        "kind": "legislator",
-        "party": "R"
-      },
-      {
-        "id": "leg-43279",
-        "label": "Adam Bernbaum",
-        "kind": "legislator",
-        "party": "D"
-      },
-      {
-        "id": "leg-25525",
-        "label": "Drew Stokesbary",
-        "kind": "legislator",
-        "party": "R"
-      },
-      {
-        "id": "leg-897",
-        "label": "Derek Stanford",
-        "kind": "legislator",
-        "party": "D"
-      },
-      {
-        "id": "leg-22",
-        "label": "Laurie Jinkins",
-        "kind": "legislator",
-        "party": "D"
-      },
-      {
-        "id": "leg-30274",
-        "label": "Melanie Morgan",
-        "kind": "legislator",
-        "party": "D"
-      },
-      {
-        "id": "leg-32216",
-        "label": "Paul Harris",
-        "kind": "legislator",
-        "party": "R"
-      },
-      {
-        "id": "leg-476",
-        "label": "Sharon Tomiko Santos",
-        "kind": "legislator",
-        "party": "D"
-      },
-      {
-        "id": "leg-48810",
-        "label": "Alicia Rule",
-        "kind": "legislator",
-        "party": "D"
-      }
-    ],
-    "edges": [
-      {
-        "source": "org-01076",
-        "target": "leg-11436",
-        "amount": 2400
-      },
-      {
-        "source": "org-01683",
-        "target": "leg-11436",
-        "amount": 1200
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-11436",
-        "amount": 1200
-      },
-      {
-        "source": "org-02492",
-        "target": "leg-11436",
-        "amount": 1200
-      },
-      {
-        "source": "org-02658",
-        "target": "leg-11436",
-        "amount": 1200
-      },
-      {
-        "source": "org-02009",
-        "target": "leg-11436",
-        "amount": 1000
-      },
-      {
-        "source": "org-01282",
-        "target": "leg-11436",
-        "amount": 600
-      },
-      {
-        "source": "org-01996",
-        "target": "leg-11436",
-        "amount": 500
-      },
-      {
-        "source": "org-02653",
-        "target": "leg-11436",
-        "amount": 300
-      },
-      {
-        "source": "org-00965",
-        "target": "leg-11436",
-        "amount": 225
-      },
-      {
-        "source": "org-01683",
-        "target": "leg-967",
-        "amount": 2400
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-967",
-        "amount": 2400
-      },
-      {
-        "source": "org-02492",
-        "target": "leg-967",
-        "amount": 2400
-      },
-      {
-        "source": "org-01282",
-        "target": "leg-967",
-        "amount": 600
-      },
-      {
-        "source": "org-02653",
-        "target": "leg-967",
-        "amount": 2400
-      },
-      {
-        "source": "org-01683",
-        "target": "leg-841",
-        "amount": 2400
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-841",
-        "amount": 2400
-      },
-      {
-        "source": "org-02492",
-        "target": "leg-841",
-        "amount": 2400
-      },
-      {
-        "source": "org-01282",
-        "target": "leg-841",
-        "amount": 1000
-      },
-      {
-        "source": "org-02653",
-        "target": "leg-841",
-        "amount": 600
-      },
-      {
-        "source": "org-01683",
-        "target": "leg-1123",
-        "amount": 2400
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-1123",
-        "amount": 2400
-      },
-      {
-        "source": "org-02492",
-        "target": "leg-1123",
-        "amount": 2400
-      },
-      {
-        "source": "org-01282",
-        "target": "leg-1123",
-        "amount": 1200
-      },
-      {
-        "source": "org-01683",
-        "target": "leg-29571",
-        "amount": 2400
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-29571",
-        "amount": 2400
-      },
-      {
-        "source": "org-02492",
-        "target": "leg-29571",
-        "amount": 2400
-      },
-      {
-        "source": "org-01282",
-        "target": "leg-29571",
-        "amount": 1200
-      },
-      {
-        "source": "org-01683",
-        "target": "leg-519",
-        "amount": 2400
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-519",
-        "amount": 2400
-      },
-      {
-        "source": "org-02492",
-        "target": "leg-519",
-        "amount": 2400
-      },
-      {
-        "source": "org-01282",
-        "target": "leg-519",
-        "amount": 1000
-      },
-      {
-        "source": "org-01683",
-        "target": "leg-1093",
-        "amount": 2400
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-1093",
-        "amount": 2400
-      },
-      {
-        "source": "org-01282",
-        "target": "leg-1093",
-        "amount": 1100
-      },
-      {
-        "source": "org-02653",
-        "target": "leg-1093",
-        "amount": 1200
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-4477",
-        "amount": 1200
-      },
-      {
-        "source": "org-02492",
-        "target": "leg-4477",
-        "amount": 2400
-      },
-      {
-        "source": "org-01282",
-        "target": "leg-4477",
-        "amount": 1200
-      },
-      {
-        "source": "org-02653",
-        "target": "leg-4477",
-        "amount": 1200
-      },
-      {
-        "source": "org-01683",
-        "target": "leg-43279",
-        "amount": 1200
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-43279",
-        "amount": 1200
-      },
-      {
-        "source": "org-02492",
-        "target": "leg-43279",
-        "amount": 1200
-      },
-      {
-        "source": "org-01282",
-        "target": "leg-43279",
-        "amount": 600
-      },
-      {
-        "source": "org-01683",
-        "target": "leg-25525",
-        "amount": 2400
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-25525",
-        "amount": 2400
-      },
-      {
-        "source": "org-02492",
-        "target": "leg-25525",
-        "amount": 2400
-      },
-      {
-        "source": "org-01683",
-        "target": "leg-897",
-        "amount": 2400
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-897",
-        "amount": 2400
-      },
-      {
-        "source": "org-02492",
-        "target": "leg-897",
-        "amount": 2400
-      },
-      {
-        "source": "org-01683",
-        "target": "leg-22",
-        "amount": 2400
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-22",
-        "amount": 2400
-      },
-      {
-        "source": "org-01282",
-        "target": "leg-22",
-        "amount": 1200
-      },
-      {
-        "source": "org-01683",
-        "target": "leg-30274",
-        "amount": 2400
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-30274",
-        "amount": 2400
-      },
-      {
-        "source": "org-01282",
-        "target": "leg-30274",
-        "amount": 1200
-      },
-      {
-        "source": "org-01683",
-        "target": "leg-32216",
-        "amount": 1200
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-32216",
-        "amount": 2400
-      },
-      {
-        "source": "org-02492",
-        "target": "leg-32216",
-        "amount": 2400
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-476",
-        "amount": 2400
-      },
-      {
-        "source": "org-02492",
-        "target": "leg-476",
-        "amount": 2400
-      },
-      {
-        "source": "org-02653",
-        "target": "leg-476",
-        "amount": 1200
-      },
-      {
-        "source": "org-01683",
-        "target": "leg-48810",
-        "amount": 2400
-      },
-      {
-        "source": "org-02216",
-        "target": "leg-48810",
-        "amount": 2400
-      },
-      {
-        "source": "org-01282",
-        "target": "leg-48810",
-        "amount": 1200
+        "id": "org-02216",
+        "label": "Wa Beverage Association Pac",
+        "type": "PACs",
+        "reach": 93
       }
     ]
   }
