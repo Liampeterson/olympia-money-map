@@ -1,6 +1,6 @@
 # Decisions
 
-One line per decision, newest at the bottom.
+One line per decision, newest at the bottom. The reasons and alternatives behind them are in [`design-decisions.md`](design-decisions.md).
 
 | Date | Decision |
 | --- | --- |
@@ -18,3 +18,6 @@ One line per decision, newest at the bottom.
 | 2026-12-04 | **Map library:** the ArcGIS Maps SDK for JavaScript 4.34 replaces Leaflet for the home map and the district locator map (3D view, tour, address search). It uses only Esri services that need no API key. Look and behavior are set in `site/js/map-config.js`. |
 | 2026-12-04 | **Map shading:** the home map opens shaded by the party of each district's three legislators; visitors can switch to money raised or share from individuals. A chosen donor or legislator replaces the shading with a highlight. |
 | 2026-12-04 | **Donor reach on the map** counts a district when the donor is in that district's top-ten list (`top_donors` in `districts/<n>.json`), so it shows where an organization is a major donor, not every district it gave to. |
+| 2026-12-06 | **Washington only:** both maps cover everything outside the state (outline in `site/data/washington.geojson`, built by `scripts/make_districts_geojson.py`) and stop visitors from zooming or dragging away from it. |
+| 2026-12-06 | **Full-width map:** the home map spans the window; on wide screens the district panel and legend float over its right side. |
+| 2026-12-06 | **District donut:** hovering a slice fades the others; clicking a slice opens a report on that donor type (who received it, its largest named donors, how much of it they cover). Built from each legislator's `top_donors`, `by_type`, `individuals` and `self_funding`. |

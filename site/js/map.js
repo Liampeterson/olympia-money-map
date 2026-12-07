@@ -14,8 +14,9 @@
 //   2D | 3D, basemap and height controls sit in the map's top-right corner
 //
 // Page addresses: index.html?d=36  ?shade=money  ?view=2d  (combine them with &)
-// Reads data/districts.geojson, data/legislators.json, data/districts/<n>.json and, on demand,
-// data/legislators/<id>.json (for the shared-donor lines).
+// Reads data/districts.geojson, data/washington.geojson, data/legislators.json, data/districts/<n>.json
+// and, on demand, data/legislators/<id>.json (for the shared-donor lines).
+// Needs js/map-shared.js (ring conversion, the Washington-only cover) loaded first.
 
 renderChrome("map");
 
@@ -58,7 +59,10 @@ const state = {
   youAreHere: null,       // [lng, lat]
   map: null,
   view: null,
-  layer: null,
+  layer: null,            // the 49 districts
+  places: null,           // the basemap's place names (see referenceLayer in map-shared.js)
+  frame: null,            // the cover outside Washington and the border glow
+  outline: null,          // data/washington.geojson
   layerView: null,
   hoverHandle: null,
   selectHandle: null,
@@ -122,23 +126,6 @@ function partyColor(party) {
   return party === "D" ? CFG.colors.allDem : party === "R" ? CFG.colors.allRep : PARTY_COLORS.Other;
 }
 
-// ArcGIS wants outer rings clockwise and holes counter-clockwise; GeoJSON is the other way round
-function toRings(geometry) {
-  const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
-  const signedArea = (ring) => ring.reduce((sum, [x1, y1], i) => {
-    const [x2, y2] = ring[(i + 1) % ring.length];
-    return sum + (x1 * y2 - x2 * y1);
-  }, 0);
-  const rings = [];
-  for (const polygon of polygons) {
-    polygon.forEach((ring, i) => {
-      const clockwise = signedArea(ring) < 0;
-      rings.push(clockwise === (i === 0) ? ring : [...ring].reverse());
-    });
-  }
-  return rings;
-}
-
 // Even-odd ray casting over every ring, so holes and islands are handled
 function containsPoint(geometry, lng, lat) {
   const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
@@ -192,14 +179,17 @@ require([
   "esri/Basemap",
   "esri/layers/TileLayer",
   "esri/layers/FeatureLayer",
+  "esri/layers/GraphicsLayer",
   "esri/layers/ElevationLayer",
   "esri/Ground",
   "esri/Graphic",
   "esri/Color",
   "esri/geometry/Extent",
   "esri/rest/locator",
-], (esriConfig, EsriMap, MapView, SceneView, Basemap, TileLayer, FeatureLayer, ElevationLayer, Ground, Graphic,
-    Color, Extent, locator) => {
+  "esri/core/reactiveUtils",
+  "esri/geometry/support/webMercatorUtils",
+], (esriConfig, EsriMap, MapView, SceneView, Basemap, TileLayer, FeatureLayer, GraphicsLayer, ElevationLayer, Ground,
+    Graphic, Color, Extent, locator, reactiveUtils, webMercatorUtils) => {
 
   if (CFG.apiKey) esriConfig.apiKey = CFG.apiKey;
 
@@ -218,17 +208,30 @@ require([
 
   // ---------- Basemaps ----------
 
+  // The basemap holds only the imagery; its place names go in an ordinary layer (state.places) that sits
+  // under the Washington-only cover. Layer order, bottom to top: districts, place names, cover and border.
   function makeBasemap(name) {
     const def = CFG.basemaps[name];
     if (!def) return name; // an Esri style name such as "arcgis/community" (needs apiKey)
-    return new Basemap({
-      baseLayers: [new TileLayer({ url: def.base })],
-      referenceLayers: def.reference ? [new TileLayer({ url: def.reference })] : [],
-      title: def.label,
-    });
+    return new Basemap({ baseLayers: [new TileLayer({ url: def.base })], title: def.label });
   }
 
   const isDarkBasemap = () => state.basemap === "dark" || state.basemap === "satellite";
+
+  function setBasemap(name) {
+    state.basemap = name;
+    state.map.basemap = makeBasemap(name);
+    if (state.places) state.map.remove(state.places);
+    if (state.frame) state.map.remove(state.frame);
+    state.places = CFG.basemaps[name] ? referenceLayer(TileLayer, CFG.basemaps[name]) : null;
+    state.frame = stateFrameLayer({ GraphicsLayer, Graphic, Color }, state.outline, { dark: isDarkBasemap() });
+    state.map.addMany([state.places, state.frame].filter(Boolean));
+    document.getElementById("map").classList.toggle("map-dark", isDarkBasemap());
+    if (state.view && state.view.type === "3d") state.view.environment.background = skyColor();
+  }
+
+  // In 3D, the sky matches the cover, so the state floats on the page with no horizon behind it
+  const skyColor = () => ({ type: "color", color: isDarkBasemap() ? CFG.outside.dark : CFG.outside.light });
 
   // ---------- Symbols, renderer and labels ----------
 
@@ -419,7 +422,7 @@ require([
     const old = state.view;
     const lastExtent = old && old.ready ? old.extent.clone() : null;
     if (old) {
-      old.map = null; // keep the map and its layer; only the view is replaced
+      old.map = null; // keep the map and its layers; only the view is replaced
       old.destroy();
     }
     state.hoverHandle = state.selectHandle = state.layerView = null;
@@ -430,14 +433,12 @@ require([
       ? new SceneView({
           ...common,
           qualityProfile: "high",
-          environment: { atmosphereEnabled: true, starsEnabled: false, lighting: { type: "virtual" } },
-          camera: { position: { longitude: -120.6, latitude: 40.8, z: 1300000 }, tilt: 35, heading: 0 },
+          environment: { atmosphereEnabled: false, starsEnabled: false, background: skyColor(), lighting: { type: "virtual" } },
+          constraints: { tilt: { mode: "manual", max: CFG.maxTilt } },
         })
-      : new MapView({ ...common, extent: WA_EXTENT, constraints: { minZoom: 5, snapToZoom: false } });
+      : new MapView({ ...common, extent: WA_EXTENT, constraints: { snapToZoom: false, rotationEnabled: false } });
     state.view = view;
-    // Keep what the camera frames clear of the buttons in the corners (wide screens only)
-    // A little room at the top so camera moves don't tuck districts under the corner controls
-    if (view.container.clientWidth > 700) view.padding = { top: 40, left: 0, right: 0, bottom: 0 };
+    view.padding = framePadding();
     setHighlightColor(view);
     addControls(view);
     wireEvents(view);
@@ -445,22 +446,80 @@ require([
 
     await view.when();
     state.layerView = await view.whenLayerView(state.layer);
+    view.padding = framePadding(); // again, now the legend has its content
+    const home = await keepInWashington(view);
     hideLoading();
 
     if (state.selected) {
       highlightSelected();
       goToDistrict(state.selected, { instant: !intro });
     } else if (intro && CFG.introFlight && !prefersReducedMotion()) {
-      if (kind === "2d") view.zoom = 4;
-      goHome({ seconds: CFG.introSeconds });
+      // Start high above the state, looking straight down and turned a little, then settle into place
+      if (kind === "3d") {
+        const start = home.clone();
+        start.position.z *= CFG.zoomOutLimit;
+        Object.assign(start, { tilt: 0, heading: -25 });
+        view.camera = start;
+        view.goTo(home, { duration: CFG.introSeconds * 1000, easing: "in-out-cubic" }).catch(() => {});
+      } else {
+        view.scale = view.constraints.minScale;
+        goHome({ seconds: CFG.introSeconds });
+      }
     } else if (lastExtent) {
       goToTarget(lastExtent, { instant: true, tilt: 38 });
-    } else {
-      goHome({ instant: true });
     }
     drawYouAreHere();
     drawTies();
   }
+
+  // Leave room for the floating column on the right (panel above, legend below), so "fit the state"
+  // means fit it in the part of the map you can actually see
+  function framePadding() {
+    const map = document.getElementById("map");
+    const panel = document.getElementById("district-panel");
+    const legend = document.getElementById("map-legend");
+    // The panel stops above the legend; CSS reads the legend's height from this variable
+    document.querySelector(".map-layout").style.setProperty("--legend-space", `${legend.offsetHeight}px`);
+    if (map.clientWidth <= CFG.phoneWidth) return { top: 0, left: 0, right: 0, bottom: 0 };
+    const floating = getComputedStyle(panel).position === "absolute";
+    return { top: 40, left: 0, right: floating ? panel.offsetWidth + 24 : 0, bottom: 0 };
+  }
+
+  // Visitors stay in Washington: they can zoom out only a little past the whole state (CFG.zoomOutLimit)
+  // and the map won't move its center outside the state. Returns the "whole state" camera (3D).
+  async function keepInWashington(view) {
+    await goHome({ instant: true });
+    if (view.type === "2d") {
+      // A 2D map rounds its zoom-out limit to one of the basemap's zoom levels, toward zoomed in, which
+      // would stop visitors short of the whole state. Round outward instead, to the next level out.
+      const wanted = view.scale * CFG.zoomOutLimit;
+      const levels = view.constraints.effectiveLODs || [];
+      const outward = levels.map((lod) => lod.scale).filter((scale) => scale >= wanted);
+      view.constraints.minScale = outward.length ? Math.min(...outward) : wanted;
+      view.constraints.geometry = webMercatorUtils.geographicToWebMercator(WA_EXTENT);
+      return null;
+    }
+    const home = view.camera.clone();
+    view.constraints.altitude = { max: home.position.z * CFG.zoomOutLimit };
+    // SceneView has no center limit, so pull the camera back once it stops outside the state
+    reactiveUtils.when(() => view.stationary, () => {
+      const c = view.center;
+      if (!c || view.destroyed) return;
+      const [xmin, ymin, xmax, ymax] = CFG.extent;
+      const lng = Math.min(Math.max(c.longitude, xmin), xmax);
+      const lat = Math.min(Math.max(c.latitude, ymin), ymax);
+      if (lng !== c.longitude || lat !== c.latitude) {
+        view.goTo({ center: [lng, lat] }, { duration: 500, easing: "out-cubic" }).catch(() => {});
+      }
+    });
+    return home;
+  }
+
+  // The panel floats over the map on wide screens and moves below it on narrow ones
+  const resized = new ResizeObserver(() => {
+    if (state.view && !state.view.destroyed) state.view.padding = framePadding();
+  });
+  for (const id of ["map", "map-legend"]) resized.observe(document.getElementById(id));
 
   function goToTarget(target, { instant = false, seconds = CFG.zoomSeconds, tilt, heading } = {}) {
     const goal = is3d() ? { target, tilt: tilt ?? CFG.tilt, heading: heading ?? CFG.heading } : { target };
@@ -513,8 +572,7 @@ require([
       Object.entries(CFG.basemaps).map(([id, b]) => el("option", { value: id }, b.label)));
     basemapSelect.value = state.basemap in CFG.basemaps ? state.basemap : Object.keys(CFG.basemaps)[0];
     basemapSelect.addEventListener("change", () => {
-      state.basemap = basemapSelect.value;
-      state.map.basemap = makeBasemap(state.basemap);
+      setBasemap(basemapSelect.value);
       restyle(); // label colors flip on dark basemaps
     });
 
@@ -1199,7 +1257,12 @@ require([
 
   (async () => {
     try {
-      const [geo, roster] = await Promise.all([loadJSON("data/districts.geojson"), loadJSON("data/legislators.json")]);
+      const [geo, outline, roster] = await Promise.all([
+        loadJSON("data/districts.geojson"),
+        loadJSON("data/washington.geojson"),
+        loadJSON("data/legislators.json"),
+      ]);
+      state.outline = outline;
       const order = { Senate: 0, House: 1 };
       for (const leg of roster.legislators) state.roster.set(leg.id, leg);
       for (const feature of geo.features) {
@@ -1240,10 +1303,10 @@ require([
 
       state.layer = buildLayer(geo);
       state.map = new EsriMap({
-        basemap: makeBasemap(state.basemap),
         ground: new Ground({ layers: CFG.terrain3d ? [new ElevationLayer({ url: TERRAIN })] : [] }),
         layers: [state.layer],
       });
+      setBasemap(state.basemap);
       await makeView(kind, { intro: true });
     } catch (error) {
       console.error(error);

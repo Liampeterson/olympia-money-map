@@ -1,6 +1,7 @@
 // District profile. Owner: map lead.
 // district.html?d=36: the district on a locator map, its three legislators, money raised,
-// a donut chart of money by donor type, top organizational donors and neighbouring districts.
+// a donut chart of money by donor type (click a slice for a report on that kind of money), top
+// organizational donors and neighbouring districts.
 // Works before the pipeline has produced the district's money file: it then shows the map and the roster.
 
 renderChrome("map");
@@ -21,25 +22,15 @@ function shortName(leg) {
 
 // ---------- Locator map (ArcGIS) ----------
 
-// ArcGIS wants outer rings clockwise and holes counter-clockwise; GeoJSON is the other way round
-function toRings(geometry) {
-  const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
-  const area = (ring) => ring.reduce((sum, [x1, y1], i) => {
-    const [x2, y2] = ring[(i + 1) % ring.length];
-    return sum + (x1 * y2 - x2 * y1);
-  }, 0);
-  return polygons.flatMap((polygon) => polygon.map((ring, i) => ((area(ring) < 0) === (i === 0) ? ring : [...ring].reverse())));
-}
-
-function locatorMap(container, geo, n) {
+// Like the home map, it shows Washington only (stateFrameLayer and referenceLayer are in map-shared.js)
+function locatorMap(container, geo, outline, n) {
   const cfg = window.MAP_CONFIG;
-  require(["esri/Map", "esri/views/MapView", "esri/Basemap", "esri/layers/TileLayer", "esri/layers/GraphicsLayer", "esri/Graphic"],
-    (EsriMap, MapView, Basemap, TileLayer, GraphicsLayer, Graphic) => {
+  require(["esri/Map", "esri/views/MapView", "esri/Basemap", "esri/layers/TileLayer", "esri/layers/GraphicsLayer",
+    "esri/Graphic", "esri/Color", "esri/geometry/Extent", "esri/geometry/support/webMercatorUtils"],
+    (EsriMap, MapView, Basemap, TileLayer, GraphicsLayer, Graphic, Color, Extent, webMercatorUtils) => {
       const look = cfg.basemaps[cfg.basemap] || cfg.basemaps.light;
-      const basemap = new Basemap({
-        baseLayers: [new TileLayer({ url: look.base })],
-        referenceLayers: look.reference ? [new TileLayer({ url: look.reference })] : [],
-      });
+      const dark = cfg.basemap === "dark" || cfg.basemap === "satellite";
+      const basemap = new Basemap({ baseLayers: [new TileLayer({ url: look.base })] });
       const quiet = { type: "simple-fill", color: [255, 255, 255, 0.08], outline: { color: [85, 99, 107, 0.9], width: 1, style: "short-dash" } };
       const lit = { type: "simple-fill", color: [156, 200, 176, 0.45], outline: { color: [47, 93, 70, 1], width: 2 } };
       const focus = { type: "simple-fill", color: [47, 93, 70, 0.35], outline: { color: [31, 66, 50, 1], width: 3 } };
@@ -58,11 +49,19 @@ function locatorMap(container, geo, n) {
       }
       layer.add(current); // drawn last, so its outline sits on top
 
+      const [xmin, ymin, xmax, ymax] = cfg.extent;
+      const washington = new Extent({ xmin, ymin, xmax, ymax, spatialReference: { wkid: 4326 } });
+      const layers = [layer, referenceLayer(TileLayer, look), stateFrameLayer({ GraphicsLayer, Graphic, Color }, outline, { dark })];
       const view = new MapView({
         container,
-        map: new EsriMap({ basemap, layers: [layer] }),
+        map: new EsriMap({ basemap, layers: layers.filter(Boolean) }),
         popupEnabled: false,
-        constraints: { snapToZoom: false },
+        constraints: {
+          snapToZoom: false,
+          rotationEnabled: false,
+          geometry: webMercatorUtils.geographicToWebMercator(washington), // the center stays inside the state
+          minZoom: 6,                                                      // and you can't zoom out past it
+        },
       });
       view.on("mouse-wheel", (event) => event.stopPropagation()); // let the page scroll past the map
 
@@ -95,22 +94,42 @@ function locatorMap(container, geo, n) {
 }
 
 // ---------- Donut chart ----------
+//
+// Hover a slice: the other slices fade away, so the one under the pointer stands out, and the
+// centre shows its amount. Click it, or its row in the table: a report on that kind of money opens
+// below the chart. Click it again, or "Close", to put the chart back.
 
-function donut(byType, total) {
-  const entries = typeEntries(byType);
+// How each donor type reads in a sentence ("came from labor unions")
+const TYPE_NOUN = {
+  Business: "businesses",
+  Labor: "labor unions",
+  "Party/caucus": "party and caucus committees",
+  PACs: "political action committees (PACs)",
+  Individuals: "individual donors",
+  "Candidate's own money": "the candidates themselves",
+  Other: "other sources",
+};
+
+// "#257de0" -> "rgba(37, 125, 224, 0.14)": how faded the other slices get
+const FADED = 0.14;
+function fadeColor(hex, alpha) {
+  const n = Number.parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
+
+function donut(data, members, files) {
+  const total = data.total_raised;
+  const entries = typeEntries(data.by_type);
   const individuals = entries.find((e) => e.type === "Individuals");
   const summary = entries.map((e) => `${e.type} ${money(e.amount)} (${percent(e.share)})`).join(", ");
 
   const canvas = el("canvas", { role: "img", "aria-label": `Money by donor type: ${summary}.` });
-  const figure = el("div", { class: "donut" },
-    canvas,
-    el("div", { class: "donut-center", "aria-hidden": "true" },
-      el("span", { class: "donut-figure" }, money(total)),
-      el("span", { class: "donut-caption" }, "raised in all")
-    )
-  );
+  const center = el("div", { class: "donut-middle", "aria-hidden": "true" });
+  const figure = el("div", { class: "donut" }, canvas, center);
+  const report = el("section", { id: "type-report", class: "type-report", hidden: true, "aria-live": "polite" });
 
-  // The legend doubles as the table view: every slice's name, amount and share in text
+  // The table doubles as the chart's text version: every slice's name, amount and share.
+  // Each name is a button, so the report opens from the keyboard too.
   const rows = [...entries].sort((a, b) => b.amount - a.amount);
   const legend = el("table", { class: "type-legend" },
     el("caption", { class: "visually-hidden" }, "Money by donor type"),
@@ -120,25 +139,31 @@ function donut(byType, total) {
       el("th", { scope: "col", class: "amount" }, "Share")
     )),
     el("tbody", {}, rows.map((e) =>
-      el("tr", { "data-type": e.type, tabindex: "0" },
-        el("td", {}, el("span", { class: "swatch", style: `background: ${e.color}` }), e.type),
+      el("tr", { "data-type": e.type },
+        el("td", {}, el("button", { type: "button", class: "type-button", "data-type": e.type, "aria-expanded": "false", "aria-controls": "type-report" },
+          el("span", { class: "swatch", style: `background: ${e.color}` }), e.type)),
         el("td", { class: "amount" }, money(e.amount)),
         el("td", { class: "amount" }, percent(e.share))
       )
     ))
   );
 
-  const block = el("div", { class: "donut-block" },
-    el("div", {},
-      individuals ? el("p", { class: "donut-headline" },
-        el("strong", {}, percent(individuals.share)), " came from individual donors, who are counted but never named.") : null,
-      figure
+  const block = el("div", { class: "donut-area" },
+    el("div", { class: "donut-block" },
+      el("div", {},
+        individuals ? el("p", { class: "donut-headline" },
+          el("strong", {}, percent(individuals.share)), " came from individual donors, who are counted but never named.") : null,
+        figure
+      ),
+      legend
     ),
-    legend
+    report
   );
 
-  // Chart.js draws once the canvas is on the page
   block.draw = () => {
+    let hovered = null; // index of the slice under the pointer
+    let chosen = null;  // index of the slice whose report is open
+
     const chart = new Chart(canvas, {
       type: "doughnut",
       data: {
@@ -155,42 +180,210 @@ function donut(byType, total) {
       options: {
         cutout: "64%",
         maintainAspectRatio: true,
-        animation: prefersReducedMotion() ? false : { animateRotate: true, duration: 700 },
-        layout: { padding: 12 },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: "#18252b",
-            padding: 10,
-            titleFont: { family: "Barlow", weight: "600", size: 14 },
-            bodyFont: { family: "Barlow", size: 14 },
-            callbacks: { label: (ctx) => ` ${money(ctx.parsed)} · ${percent(entries[ctx.dataIndex].share)}` },
-          },
+        animation: prefersReducedMotion() ? false : { animateRotate: true, duration: 450 },
+        layout: { padding: 14 },
+        plugins: { legend: { display: false }, tooltip: { enabled: false } }, // the centre shows the figures
+        onHover: (event, active) => {
+          const index = active.length ? active[0].index : null;
+          canvas.style.cursor = index === null ? "" : "pointer";
+          if (index !== hovered) { hovered = index; paint(); }
         },
-        onHover: (event, active) => highlightRow(active.length ? entries[active[0].index].type : null),
+        onClick: (event, active) => choose(active.length ? active[0].index : null),
       },
     });
 
-    // Hovering or focusing a legend row lights up its slice
-    const highlightRow = (type) => {
-      for (const row of legend.querySelectorAll("tbody tr")) row.classList.toggle("active", row.dataset.type === type);
-    };
-    const showSlice = (type) => {
-      const index = entries.findIndex((e) => e.type === type);
-      const active = index < 0 ? [] : [{ datasetIndex: 0, index }];
-      chart.setActiveElements(active);
-      chart.tooltip.setActiveElements(active, { x: chart.width / 2, y: chart.height / 2 });
+    // Lit slice: the hovered one, else the chosen one. Every other slice fades back.
+    function paint() {
+      const lit = hovered ?? chosen;
+      const dataset = chart.data.datasets[0];
+      dataset.backgroundColor = entries.map((e, i) => (lit === null || i === lit ? e.color : fadeColor(e.color, FADED)));
+      dataset.offset = entries.map((e, i) => (i === chosen ? 14 : 0));
       chart.update();
-      highlightRow(type);
-    };
-    for (const row of legend.querySelectorAll("tbody tr")) {
-      row.addEventListener("mouseenter", () => showSlice(row.dataset.type));
-      row.addEventListener("focus", () => showSlice(row.dataset.type));
-      row.addEventListener("mouseleave", () => showSlice(null));
-      row.addEventListener("blur", () => showSlice(null));
+      for (const row of legend.querySelectorAll("tbody tr")) {
+        row.classList.toggle("active", lit !== null && row.dataset.type === entries[lit].type);
+      }
+      const e = lit === null ? null : entries[lit];
+      fill(center,
+        el("span", { class: "donut-figure" }, money(e ? e.amount : total)),
+        el("span", { class: "donut-caption" }, e ? `${e.type} · ${percent(e.share)}` : "raised in all"),
+        e && lit !== chosen ? el("span", { class: "donut-hint" }, "Click for the report") : null
+      );
     }
+
+    function choose(index) {
+      chosen = index === chosen ? null : index;
+      for (const button of legend.querySelectorAll(".type-button")) {
+        button.setAttribute("aria-expanded", String(chosen !== null && button.dataset.type === entries[chosen].type));
+      }
+      if (chosen === null) {
+        report.hidden = true;
+        report.replaceChildren();
+      } else {
+        fill(report, typeReport(entries[chosen], data, members, files));
+        report.hidden = false;
+        report.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "nearest" });
+      }
+      paint();
+    }
+
+    canvas.addEventListener("mouseleave", () => { if (hovered !== null) { hovered = null; paint(); } });
+    for (const button of legend.querySelectorAll(".type-button")) {
+      const index = entries.findIndex((e) => e.type === button.dataset.type);
+      button.addEventListener("click", () => choose(index));
+      button.addEventListener("mouseenter", () => { hovered = index; paint(); });
+      button.addEventListener("mouseleave", () => { hovered = null; paint(); });
+      button.addEventListener("focus", () => { hovered = index; paint(); });
+      button.addEventListener("blur", () => { hovered = null; paint(); });
+    }
+    report.addEventListener("click", (event) => {
+      if (event.target.closest("[data-close-report]")) {
+        const button = legend.querySelector(`.type-button[data-type="${CSS.escape(entries[chosen].type)}"]`);
+        choose(chosen);
+        button.focus();
+      }
+    });
+    paint();
   };
   return block;
+}
+
+// ---------- The report on one kind of money ----------
+//
+// Built from what the pipeline publishes: the district's by_type totals, and from each legislator's
+// file their own by_type, their ten largest donors (with types), their individual-donor count and total,
+// and their self-funding. Donors outside a legislator's ten largest aren't named anywhere, so the
+// report says how much of the money the named donors cover.
+
+function typeReport(entry, data, members, files) {
+  const type = entry.type;
+  const noun = TYPE_NOUN[type] || type.toLowerCase();
+  const fileOf = (m) => files.get(m.id) || null;
+
+  return [
+    el("div", { class: "report-head" },
+      el("span", { class: "swatch", style: `background: ${entry.color}` }),
+      el("h3", {}, type),
+      el("button", { type: "button", class: "report-close", "data-close-report": "" }, "Close")
+    ),
+    el("p", { class: "report-lede" },
+      el("strong", {}, money(entry.amount)), ` came from ${noun}: ${percent(entry.share)} of the ${money(data.total_raised)} these three campaigns raised.`),
+    recipients(type, members, fileOf),
+    type === "Individuals" ? peopleCount(members, fileOf)
+      : type === "Candidate's own money" ? selfFunding(members, fileOf)
+      : namedDonors(entry, data, members, files),
+  ];
+}
+
+// How much of this kind of money each legislator got, and what share of their own money it was
+function recipients(type, members, fileOf) {
+  const got = members.map((m) => {
+    const file = fileOf(m);
+    const amount = file && file.by_type ? file.by_type[type] || 0 : null;
+    return { m, amount, share: amount !== null && file.total_raised ? amount / file.total_raised : null };
+  });
+  if (got.every((g) => g.amount === null)) return null;
+  const most = Math.max(...got.map((g) => g.amount || 0), 1);
+  return el("div", { class: "report-part" },
+    el("h4", {}, "Who received it"),
+    el("ul", { class: "recipients" }, got.map((g) =>
+      el("li", { class: `party-${g.m.party}` },
+        el("a", { href: `legislator.html?id=${encodeURIComponent(g.m.id)}` }, shortName(g.m)),
+        el("span", { class: "recipient-bar", "aria-hidden": "true" },
+          el("span", { style: `width: ${((g.amount || 0) / most) * 100}%; background: ${donorTypeColor(type)}` })),
+        el("span", { class: "amount" }, g.amount === null ? "not loaded" : g.amount === 0 ? "none" : money(g.amount)),
+        el("span", { class: "recipient-share" }, g.share ? `${percent(g.share)} of their money` : "")
+      )
+    ))
+  );
+}
+
+// Organizations of this type among the three legislators' ten largest donors, added up across the three
+function namedDonors(entry, data, members, files) {
+  const byId = new Map(members.map((m) => [m.id, m]));
+  const donors = new Map();
+  const add = (d, recipientIds, amount) => {
+    const row = donors.get(d.donor_id) || { name: d.name, amount: 0, to: new Set() };
+    row.amount += amount;
+    for (const id of recipientIds) row.to.add(id);
+    donors.set(d.donor_id, row);
+  };
+  if (files.size) {
+    for (const m of members) {
+      const file = files.get(m.id);
+      for (const d of (file && file.top_donors) || []) if (d.type === entry.type) add(d, [m.id], d.amount);
+    }
+  } else {
+    // Legislator files missing: fall back to the district's own top-ten list
+    for (const d of data.top_donors || []) if (d.type === entry.type) add(d, d.funded || [], d.amount);
+  }
+  const list = [...donors.values()].sort((a, b) => b.amount - a.amount);
+  const noun = TYPE_NOUN[entry.type] || "donors of this type";
+
+  if (!list.length) {
+    return el("div", { class: "report-part" },
+      el("p", { class: "report-note" }, `None of the three legislators' ten largest donors were ${noun}. This money came from smaller donors, who aren't listed by name.`));
+  }
+
+  const named = list.reduce((sum, d) => sum + d.amount, 0);
+  const parties = (d) => new Set([...d.to].map((id) => byId.get(id)?.party));
+  const mixedDistrict = new Set(members.map((m) => m.party)).size > 1;
+  const facts = [
+    [String(list.length), list.length === 1 ? "named donor" : "named donors"],
+    [percent(Math.min(named / entry.amount, 1)), "of this money, from them"],
+    members.length > 1 ? [String(list.filter((d) => d.to.size === members.length).length), `gave to all ${members.length}`] : null,
+    mixedDistrict ? [String(list.filter((d) => parties(d).size > 1).length), "gave to both parties"] : null,
+  ].filter(Boolean);
+
+  return el("div", { class: "report-part" },
+    el("h4", {}, "At a glance"),
+    el("dl", { class: "report-facts" }, facts.map(([value, label]) => el("div", {}, el("dt", {}, label), el("dd", {}, value)))),
+    el("h4", {}, `Largest ${noun}`),
+    el("table", { class: "donors report-donors" },
+      el("thead", {}, el("tr", {},
+        el("th", { scope: "col" }, el("span", { class: "visually-hidden" }, "Rank")),
+        el("th", { scope: "col" }, "Donor"),
+        el("th", { scope: "col" }, "Gave to"),
+        el("th", { scope: "col", class: "amount" }, "Given")
+      )),
+      el("tbody", {}, list.slice(0, 10).map((d, i) =>
+        el("tr", {},
+          el("td", { class: "rank" }, i + 1),
+          el("td", {}, el("span", { class: "donor-name" }, d.name)),
+          el("td", {}, el("ul", { class: "funded" }, [...d.to].map((id) => byId.get(id)).filter(Boolean).map((m) =>
+            el("li", { class: `party-${m.party}` }, el("a", { href: `legislator.html?id=${encodeURIComponent(m.id)}` }, shortName(m)))))),
+          el("td", { class: "amount" }, money(d.amount))
+        )
+      ))
+    ),
+    el("p", { class: "report-note" },
+      `Named donors are the ones in each legislator's ten largest; the other ${percent(Math.max(1 - named / entry.amount, 0))} came from smaller ${noun}.`)
+  );
+}
+
+// Individual donors are never named on this site: only how many gave and how much
+function peopleCount(members, fileOf) {
+  const rows = members.map((m) => ({ m, people: fileOf(m)?.individuals })).filter((r) => r.people && r.people.count);
+  if (!rows.length) return null;
+  const people = rows.reduce((sum, r) => sum + r.people.count, 0);
+  const given = rows.reduce((sum, r) => sum + r.people.total, 0);
+  return el("div", { class: "report-part" },
+    el("h4", {}, "At a glance"),
+    el("dl", { class: "report-facts" },
+      el("div", {}, el("dt", {}, "people who gave"), el("dd", {}, people.toLocaleString("en-US"))),
+      el("div", {}, el("dt", {}, "average per person"), el("dd", {}, money(Math.round(given / people))))
+    ),
+    el("ul", { class: "people-counts" }, rows.map((r) =>
+      el("li", {}, `${r.people.count.toLocaleString("en-US")} people gave ${shortName(r.m)} ${money(r.people.total)}, about ${money(Math.round(r.people.total / r.people.count))} each.`))),
+    el("p", { class: "report-note" }, "Individual donors are counted but never named. Someone who gave to two of the three is counted twice.")
+  );
+}
+
+function selfFunding(members, fileOf) {
+  const rows = members.map((m) => ({ m, own: fileOf(m)?.self_funding || 0 })).filter((r) => r.own > 0);
+  if (!rows.length) return null;
+  return el("div", { class: "report-part" },
+    el("ul", { class: "people-counts" }, rows.map((r) => el("li", {}, `${shortName(r.m)} put ${money(r.own)} of their own money into the campaign.`)))
+  );
 }
 
 // ---------- Donor table ----------
@@ -232,8 +425,9 @@ function donorRows(donors, members) {
     const n = Number.parseInt(getParam("d"), 10);
     if (!(n >= 1 && n <= 49)) throw new Error("No district chosen. Pick one from the map on the home page.");
 
-    const [geo, roster, data] = await Promise.all([
+    const [geo, outline, roster, data] = await Promise.all([
       loadJSON("data/districts.geojson"),
+      loadJSON("data/washington.geojson"),
       loadOptional("data/legislators.json"),
       loadOptional(`data/districts/${n}.json`),
     ]);
@@ -246,7 +440,13 @@ function donorRows(donors, members) {
     const neighbors = feature.properties.neighbors;
 
     const locator = el("div", { class: "locator", role: "region", "aria-label": `Map of District ${n} and the districts around it` });
-    const chart = data && data.by_type ? donut(data.by_type, data.total_raised) : null;
+    // Each legislator's own file feeds the donut's report (their donors by type); the page works without them
+    const files = new Map();
+    if (data) {
+      const loaded = await Promise.all(members.map((m) => loadOptional(`data/legislators/${encodeURIComponent(m.id)}.json`)));
+      members.forEach((m, i) => { if (loaded[i]) files.set(m.id, loaded[i]); });
+    }
+    const chart = data && data.by_type ? donut(data, members, files) : null;
 
     fill(document.getElementById("app"),
       el("a", { class: "back", href: `index.html?d=${n}` }, "← Back to the map"),
@@ -283,7 +483,7 @@ function donorRows(donors, members) {
             ),
             chart ? el("section", {},
               el("h2", {}, "Where the money came from"),
-              el("p", {}, "Each slice is one type of donor. Hover a slice or a row for its amount."),
+              el("p", {}, "Each slice is one type of donor. Hover a slice to see its amount; click it, or its name in the table, for a report on who gave that money and who got it."),
               chart
             ) : null,
             el("section", {},
@@ -313,7 +513,7 @@ function donorRows(donors, members) {
       )
     );
 
-    locatorMap(locator, geo, n);
+    locatorMap(locator, geo, outline, n);
     if (chart) chart.draw();
   } catch (error) {
     showError(error);

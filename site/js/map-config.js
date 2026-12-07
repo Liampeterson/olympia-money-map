@@ -46,6 +46,21 @@ window.MAP_CONFIG = {
   // Leave it empty unless the team agrees: a key in a public repo can be used by anyone.
   apiKey: "",
 
+  // ---------- Washington only ----------
+
+  // Everything outside Washington is covered, so the state stands on its own and visitors can't
+  // wander off to Oregon or British Columbia. The cover uses `light` on light basemaps and `dark` on
+  // the dark and satellite ones; match it to the page background so the state seems to sit on the page.
+  outside: { light: "#f2f4f0", dark: "#11191d" },
+
+  // The line around the state: a crisp line over a soft glow.
+  border: { light: "#2f5d46", dark: "#e8f2ec", glow: "#9cc8b0", width: 2, glowWidth: 10 },
+
+  // How far visitors can zoom out: 1 = exactly the whole state, 1.2 = a little room around it.
+  zoomOutLimit: 1.15,
+  // 3D only: how far the camera can tip toward the horizon, in degrees (0 = straight down).
+  maxTilt: 65,
+
   // ---------- Colors and shading ----------
 
   // How districts are colored when the page opens: "party", "money", "individuals" or "plain".

@@ -1,4 +1,6 @@
-"""Builds site/data/districts.geojson: Washington's 49 legislative districts, simplified for the web map.
+"""Builds site/data/districts.geojson: Washington's 49 legislative districts, simplified for the web map,
+and site/data/washington.geojson: the state's outline (the districts merged), which the map uses to
+hide everything outside Washington.
 
 Owner: map lead. Run from the repo root:
 
@@ -27,6 +29,7 @@ SOURCE = (
 )
 RAW = Path("data/raw/districts/wsdot_ld2024_full.geojson")
 OUT = Path("site/data/districts.geojson")
+OUTLINE = Path("site/data/washington.geojson")
 
 TOLERANCE = 0.0025  # degrees (about 200 m). Small enough to keep Puget Sound shorelines readable.
 DECIMALS = 4        # about 10 m of precision, plenty for a statewide map
@@ -89,6 +92,19 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(collection, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Wrote {len(out_features)} districts to {OUT} ({OUT.stat().st_size / 1024:.0f} KB)")
+
+    # The state outline: the simplified districts merged, so it lines up exactly with their outer edges.
+    # Inner holes are dropped: the map only needs the coastline and the state line.
+    state = shapely.union_all([rounded(g) for g in simple], grid_size=10 ** -DECIMALS)
+    parts = [shapely.Polygon(p.exterior) for p in getattr(state, "geoms", [state])]
+    outline = {
+        "type": "FeatureCollection",
+        "source": collection["source"] + ", districts merged",
+        "features": [{"type": "Feature", "properties": {"name": "Washington"},
+                      "geometry": mapping(rounded(shapely.MultiPolygon(parts)))}],
+    }
+    OUTLINE.write_text(json.dumps(outline, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"Wrote the state outline ({len(parts)} parts) to {OUTLINE} ({OUTLINE.stat().st_size / 1024:.0f} KB)")
 
 
 if __name__ == "__main__":
