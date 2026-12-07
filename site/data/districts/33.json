@@ -28,7 +28,7 @@
   "total_raised": 465260,
   "top_donors": [
     {
-      "donor_id": "org-01846",
+      "donor_id": "org-01807",
       "name": "SEIU 775 Quality Care Committee",
       "type": "PACs",
       "amount": 7200,
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "donor_id": "org-00997",
+      "donor_id": "org-00982",
       "name": "Justice for All PAC",
       "type": "PACs",
       "amount": 7200,
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "donor_id": "org-00796",
+      "donor_id": "org-00784",
       "name": "Hospitals for a Healthy Future PAC",
       "type": "PACs",
       "amount": 6000,
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "donor_id": "org-01405",
+      "donor_id": "org-01381",
       "name": "NW Regional Council of SMART SSF",
       "type": "PACs",
       "amount": 5300,
@@ -72,8 +72,18 @@
       ]
     },
     {
-      "donor_id": "org-01024",
+      "donor_id": "org-01009",
       "name": "Kennedy Fund",
+      "type": "PACs",
+      "amount": 4800,
+      "funded": [
+        "leg-48343",
+        "leg-523"
+      ]
+    },
+    {
+      "donor_id": "org-02533",
+      "name": "WA Education Assn PAC / WEA PAC",
       "type": "PACs",
       "amount": 4800,
       "funded": [
@@ -92,7 +102,7 @@
       ]
     },
     {
-      "donor_id": "org-01722",
+      "donor_id": "org-01683",
       "name": "Regence",
       "type": "Business",
       "amount": 3600,
@@ -102,32 +112,22 @@
       ]
     },
     {
-      "donor_id": "org-02259",
-      "name": "Wa Beverage Association Pac",
-      "type": "PACs",
-      "amount": 3600,
-      "funded": [
-        "leg-520",
-        "leg-523"
-      ]
-    },
-    {
-      "donor_id": "org-01633",
-      "name": "Proliance Surgeons PAC",
-      "type": "PACs",
-      "amount": 3600,
-      "funded": [
-        "leg-48343",
-        "leg-523"
-      ]
-    },
-    {
-      "donor_id": "org-01699",
+      "donor_id": "org-01661",
       "name": "Puyallup Tribe of Indians",
       "type": "PACs",
       "amount": 3600,
       "funded": [
         "leg-520",
+        "leg-523"
+      ]
+    },
+    {
+      "donor_id": "org-01603",
+      "name": "Proliance Surgeons PAC",
+      "type": "PACs",
+      "amount": 3600,
+      "funded": [
+        "leg-48343",
         "leg-523"
       ]
     }
