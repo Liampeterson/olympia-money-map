@@ -1183,3 +1183,305 @@ td.rank { color: var(--muted); width: 2.5rem; }
     flex-direction: column;
   }
 }
+
+.district-page,
+.network-page {
+  max-width: 1280px;
+}
+
+/* Shared content panels */
+
+.district-page > section,
+.network-page > section {
+  margin-top: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+
+.district-page section h2,
+.network-page section h2 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin-bottom: 1.5rem;
+}
+
+.district-page section p,
+.network-page section p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ========================================
+   DISTRICT PAGE
+   ======================================== */
+
+/* District hero */
+
+.district-page .district-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 4rem);
+  background: linear-gradient(
+    135deg,
+    #182f28,
+    #2f5d46
+  );
+  border-radius: 16px;
+  color: white;
+  align-items: center;
+}
+
+.district-page .route-number {
+  color: var(--evergreen-light);
+  font-size: clamp(7rem, 16vw, 12rem);
+  line-height: 0.9;
+}
+
+.district-page .district-hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+}
+
+.district-page .district-hero p {
+  color: #dce8df;
+  font-size: 1.15rem;
+  margin-top: 1rem;
+}
+
+/* Legislator cards */
+
+.district-page .people {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.district-page .person {
+  padding: 1.75rem;
+  background: var(--paper);
+  border-radius: 10px;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.district-page .person:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(24, 37, 43, 0.08);
+}
+
+.district-page .person .name {
+  display: block;
+  font-size: 1.8rem;
+  line-height: 1.15;
+  margin: 1rem 0 0.75rem;
+  text-decoration: none;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.district-page .person .name:hover {
+  color: var(--evergreen);
+  text-decoration: underline;
+}
+
+.district-page .person .party {
+  font-size: 0.85rem;
+}
+
+.district-page .person .detail {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Total campaign contributions */
+
+.district-page .figure {
+  color: var(--evergreen);
+  font-size: clamp(3.5rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  margin: 1.5rem 0 1rem;
+  overflow-wrap: anywhere;
+}
+
+/* Funding breakdown */
+
+.district-page .bars {
+  max-width: none;
+  margin-top: 1.5rem;
+}
+
+.district-page .bars li {
+  padding: 0.8rem 0;
+}
+
+.district-page .bars .track {
+  height: 12px;
+  border-radius: 6px;
+}
+
+.district-page .bars .fill {
+  border-radius: 6px;
+}
+
+.district-page .bars .amount {
+  font-weight: 600;
+  color: var(--evergreen);
+}
+
+
+/* ========================================
+   NETWORK EXPLORER
+   ======================================== */
+
+/* Network heading */
+
+.network-page > h1 {
+  color: var(--evergreen-dark);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  letter-spacing: -0.025em;
+}
+
+.network-page > .lede {
+  font-size: 1.2rem;
+  max-width: 75ch;
+  margin: 1.25rem 0 2rem;
+}
+
+/* Network placeholder */
+
+.network-page #network-view.placeholder {
+  max-width: none;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+/* Shared-donor connections */
+
+.network-page .connected {
+  max-width: none;
+}
+
+.network-page .connected li {
+  padding: 1rem 0;
+  align-items: center;
+}
+
+.network-page .connected .count {
+  color: var(--evergreen);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ========================================
+   SHARED TABLE STYLING
+   ======================================== */
+
+.district-page > section,
+.network-page > section {
+  overflow-x: auto;
+}
+
+.district-page table,
+.network-page table {
+  max-width: none;
+}
+
+.district-page th,
+.network-page th {
+  background: var(--note);
+  padding: 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.district-page td,
+.network-page td {
+  padding: 1rem;
+}
+
+.district-page tbody tr:hover,
+.network-page tbody tr:hover {
+  background: var(--paper);
+}
+
+.district-page td.amount,
+.network-page td.amount {
+  color: var(--evergreen);
+  font-weight: 600;
+  padding-right: 1rem;
+}
+
+.district-page th.amount,
+.network-page th.amount {
+  padding-right: 1rem;
+}
+
+.network-page td a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.network-page td a:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   RESPONSIVE LAYOUT
+   ======================================== */
+
+@media (max-width: 850px) {
+
+  .district-page .people {
+    grid-template-columns: 1fr;
+  }
+
+  .district-page .person {
+    padding: 1.5rem;
+  }
+
+}
+
+@media (max-width: 560px) {
+
+  .district-page .district-hero {
+    grid-template-columns: 1fr;
+    padding: 2rem 1.5rem;
+  }
+
+  .district-page .route-number {
+    font-size: 7rem;
+  }
+
+  .district-page .district-hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .district-page > section,
+  .network-page > section {
+    padding: 1.25rem;
+  }
+
+  .district-page .bars li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .district-page td,
+  .network-page td {
+    font-size: 0.9rem;
+    padding: 0.75rem;
+  }
+
+  .network-page .connected li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}
