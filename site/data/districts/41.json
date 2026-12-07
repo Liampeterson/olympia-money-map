@@ -1,6 +1,6 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "2026-11-27",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
   "district": 41,
   "legislators": [
     {
@@ -11,11 +11,11 @@
       "cycle": 2024
     },
     {
-      "id": "leg-514",
-      "name": "Tana Senn",
+      "id": "leg-1380",
+      "name": "Janice Zahn",
       "party": "D",
       "chamber": "House",
-      "cycle": 2024
+      "cycle": 2025
     },
     {
       "id": "leg-30272",
@@ -25,120 +25,123 @@
       "cycle": 2024
     }
   ],
-  "total_raised": 389886,
+  "total_raised": 376398,
   "top_donors": [
     {
-      "donor_id": "org-01000",
+      "donor_id": "org-00997",
       "name": "Justice for All PAC",
       "type": "PACs",
       "amount": 7200,
       "funded": [
-        "leg-30266",
-        "leg-30272",
-        "leg-514"
-      ]
-    },
-    {
-      "donor_id": "org-01668",
-      "name": "Puget Sound Energy",
-      "type": "Business",
-      "amount": 4800,
-      "funded": [
+        "leg-1380",
         "leg-30266",
         "leg-30272"
       ]
     },
     {
-      "donor_id": "org-00401",
-      "name": "Centene Management Company LLC",
+      "donor_id": "org-01692",
+      "name": "Puget Sound Pilots PAC",
+      "type": "PACs",
+      "amount": 6500,
+      "funded": [
+        "leg-1380",
+        "leg-30266",
+        "leg-30272"
+      ]
+    },
+    {
+      "donor_id": "org-02259",
+      "name": "Wa Beverage Association Pac",
+      "type": "PACs",
+      "amount": 6200,
+      "funded": [
+        "leg-1380",
+        "leg-30266",
+        "leg-30272"
+      ]
+    },
+    {
+      "donor_id": "org-01852",
+      "name": "SEIU Healthcare 1199NW",
+      "type": "Labor",
+      "amount": 6000,
+      "funded": [
+        "leg-1380",
+        "leg-30266",
+        "leg-30272"
+      ]
+    },
+    {
+      "donor_id": "org-01689",
+      "name": "Puget Sound Energy",
       "type": "Business",
-      "amount": 4800,
+      "amount": 6000,
       "funded": [
-        "leg-30272",
-        "leg-514"
+        "leg-1380",
+        "leg-30266",
+        "leg-30272"
       ]
     },
     {
-      "donor_id": "org-00529",
-      "name": "Credit Union Legislative Action Fund",
+      "donor_id": "org-01846",
+      "name": "SEIU 775 Quality Care Committee",
+      "type": "PACs",
+      "amount": 6000,
+      "funded": [
+        "leg-1380",
+        "leg-30266",
+        "leg-30272"
+      ]
+    },
+    {
+      "donor_id": "org-02414",
+      "name": "WA Medical PAC",
       "type": "PACs",
       "amount": 4800,
       "funded": [
-        "leg-30272",
-        "leg-514"
+        "leg-1380",
+        "leg-30272"
       ]
     },
     {
-      "donor_id": "org-02847",
-      "name": "WA State Auto Dealers PAC",
-      "type": "PACs",
-      "amount": 4800,
-      "funded": [
-        "leg-30272",
-        "leg-514"
-      ]
-    },
-    {
-      "donor_id": "org-00565",
+      "donor_id": "org-00567",
       "name": "Delta Dental of WA",
       "type": "Other",
       "amount": 4800,
       "funded": [
-        "leg-30272",
-        "leg-514"
-      ]
-    },
-    {
-      "donor_id": "org-02238",
-      "name": "Wa Beverage Association Pac",
-      "type": "PACs",
-      "amount": 4800,
-      "funded": [
-        "leg-30266",
+        "leg-1380",
         "leg-30272"
       ]
     },
     {
-      "donor_id": "org-01823",
-      "name": "SEIU 775 Quality Care Committee",
+      "donor_id": "org-02309",
+      "name": "Wa Education Association Pac",
       "type": "PACs",
       "amount": 4800,
       "funded": [
-        "leg-30266",
-        "leg-30272",
-        "leg-514"
+        "leg-1380",
+        "leg-30272"
       ]
     },
     {
-      "donor_id": "org-01829",
-      "name": "SEIU Healthcare 1199 NW",
-      "type": "Labor",
+      "donor_id": "org-00104",
+      "name": "Amazon.com Services LLC",
+      "type": "Business",
       "amount": 4800,
       "funded": [
+        "leg-1380",
         "leg-30266",
-        "leg-30272",
-        "leg-514"
-      ]
-    },
-    {
-      "donor_id": "org-01240",
-      "name": "Muckleshoot Indian Tribe",
-      "type": "PACs",
-      "amount": 4800,
-      "funded": [
-        "leg-30266",
-        "leg-30272",
-        "leg-514"
+        "leg-30272"
       ]
     }
   ],
   "by_type": {
-    "Individuals": 59172,
-    "Business": 97950,
-    "PACs": 142412,
-    "Labor": 8300,
-    "Party/caucus": 1629,
-    "Other": 78974,
-    "Candidate's own money": 1450
+    "Individuals": 55681,
+    "Business": 107150,
+    "PACs": 174926,
+    "Labor": 9850,
+    "Party/caucus": 2515,
+    "Other": 25958,
+    "Candidate's own money": 318
   }
 }
