@@ -19,7 +19,8 @@
 // Reads data/districts.geojson, data/washington.geojson, data/legislators.json, data/districts/<n>.json;
 // on demand, data/places.json (search) and data/legislators/<id>.json (the shared-donor lines).
 // Needs js/map-shared.js (ring conversion, the Washington-only cover, basemap layers) loaded first.
-// The 3D code (SceneView) is only downloaded when someone switches to 3D.
+// The 3D code (SceneView) isn't part of the first load: it's fetched once the page is idle, or when the
+// pointer reaches the 3D button. Each view is built once and kept, so switching back and forth is quick.
 
 renderChrome("map");
 
@@ -203,13 +204,20 @@ require([
   function require3d() {
     load3d ??= new Promise((resolve, reject) =>
       require(["esri/views/SceneView", "esri/layers/ElevationLayer", "esri/Ground"],
-        (SceneView, ElevationLayer, Ground) => resolve({ SceneView, ElevationLayer, Ground }), reject));
+        (SceneView, ElevationLayer, Ground) => resolve({ SceneView, ElevationLayer, Ground }), reject))
+      .catch((error) => {
+        load3d = null; // try the download again next time
+        throw error;
+      });
     return load3d;
   }
 
   const extentOf = ([xmin, ymin, xmax, ymax]) => new Extent({ xmin, ymin, xmax, ymax, spatialReference: { wkid: 4326 } });
   const WA_EXTENT = extentOf(CFG.extent);
   const PUGET_EXTENT = extentOf(CFG.pugetSound);
+  // "The whole state" view: Washington with a margin around it, so the coast and the southern tip clear the
+  // map's edges and its credits line
+  const HOME_EXTENT = WA_EXTENT.clone().expand(1.1);
 
   function withAlpha(css, alpha) {
     const color = new Color(css);
@@ -518,42 +526,61 @@ require([
     }
   }
 
-  async function makeView(kind, { intro = false } = {}) {
-    stopTour();
-    const old = state.view;
-    const lastExtent = old && old.ready ? old.extent.clone() : null;
-    if (old) {
-      old.map = null; // keep the map and its layers; only the view is replaced
-      old.destroy();
-    }
-    state.hoverHandle = state.selectHandle = state.layerView = null;
-    showLoading();
+  // Both views are kept once built, each in its own box inside #map; switching between 2D and 3D hides one
+  // box and shows the other. Building a view takes about a second and freezes the page while it does, and
+  // even detaching one makes it rebuild its layers when it comes back; a hidden view just pauses.
+  const views = {};
 
-    const common = { container: "map", map: state.map, popupEnabled: false };
-    if (CFG.basemaps[state.basemap] && CFG.basemaps[state.basemap].relief) state.map.basemap = makeBasemap(state.basemap, kind);
-    let view;
-    if (kind === "3d") {
-      const { SceneView, ElevationLayer, Ground } = await require3d();
-      if (!state.spikes) {
-        state.spikes = buildSpikeLayer();
-        state.map.add(state.spikes, state.map.layers.indexOf(state.layer) + 1);
-      }
+  function createView(kind) {
+    const container = el("div", { class: "map-view" });
+    document.getElementById("map").append(container);
+    const common = { container, map: state.map, popupEnabled: false };
+    if (kind === "2d") {
+      return new MapView({ ...common, extent: WA_EXTENT, constraints: { snapToZoom: false, rotationEnabled: false } });
+    }
+    return require3d().then(({ SceneView, ElevationLayer, Ground }) => {
+      state.spikes = buildSpikeLayer();
+      state.map.add(state.spikes, state.map.layers.indexOf(state.layer) + 1);
       state.map.ground = new Ground({ layers: CFG.terrain3d ? [new ElevationLayer({ url: TERRAIN })] : [] });
-      view = new SceneView({
+      return new SceneView({
         ...common,
         qualityProfile: CFG.quality3d || "medium",
         environment: { atmosphereEnabled: false, starsEnabled: false, background: skyColor(), lighting: { type: "virtual" } },
         constraints: { tilt: { mode: "manual", max: CFG.maxTilt } },
       });
-    } else {
-      view = new MapView({ ...common, extent: WA_EXTENT, constraints: { snapToZoom: false, rotationEnabled: false } });
+    });
+  }
+
+  // Shows the 2D or 3D view, building it the first time. `intro`: the page has just opened.
+  async function showView(kind, { intro = false } = {}) {
+    stopTour();
+    const old = state.view;
+    const lastExtent = old && old.ready ? old.extent.clone() : null;
+    if (old) old.container.hidden = true; // kept, with its layers, for switching back
+    if (state.hoverHandle) state.hoverHandle.remove();
+    if (state.selectHandle) state.selectHandle.remove();
+    state.hoverHandle = state.selectHandle = state.layerView = null;
+    if (CFG.basemaps[state.basemap] && CFG.basemaps[state.basemap].relief) state.map.basemap = makeBasemap(state.basemap, kind);
+
+    const fresh = !views[kind];
+    if (fresh) {
+      showLoading();
+      views[kind] = await createView(kind);
     }
+    const view = views[kind];
+    view.container.hidden = false;
     state.view = view;
     view.padding = framePadding();
-    setHighlightColor(view);
-    addControls(view);
-    wireEvents(view);
+    if (fresh) {
+      setHighlightColor(view);
+      addControls(view);
+      wireEvents(view);
+    } else {
+      syncControls(view);
+      if (kind === "3d") view.environment.background = skyColor(); // the basemap may have changed meanwhile
+    }
     restyle();
+
     const drawIn = intro && animated("border");
     // Both district animations work in 2D only (3D can't fade the district numbers, and logs a warning)
     const fillIn = intro && kind === "2d" && animated("districts");
@@ -564,17 +591,22 @@ require([
     await view.when();
     state.layerView = await view.whenLayerView(state.layer);
     view.padding = framePadding(); // again, now the legend has its content
-    const home = await keepInWashington(view);
+    const home = fresh ? await keepInWashington(view) : null;
+    // Let the basemap draw before the districts draw themselves in, so the two don't compete
+    if (fillIn) await Promise.race([reactiveUtils.whenOnce(() => !view.updating), wait(2500)]);
     hideLoading();
     if (drawIn) drawStateIn({ fade: fadeIn });
     if (fillIn) drawDistrictsIn();
     growSpikes();
 
+    highlightHover();
+    highlightSelected();
     if (state.selected) {
-      highlightSelected();
       goToDistrict(state.selected, { instant: !intro });
-    } else if (intro && CFG.introFlight && !prefersReducedMotion()) {
-      // Start high above the state, looking straight down and turned a little, then settle into place
+    } else if (intro && CFG.introFlight && !fillIn && !prefersReducedMotion()) {
+      // Start high above the state, looking straight down and turned a little, then settle into place.
+      // (Not while the districts draw themselves in: that is the opening, and the flight would make the
+      // map load its tiles over and over while it runs.)
       if (kind === "3d") {
         const start = home.clone();
         start.position.z *= CFG.zoomOutLimit;
@@ -590,6 +622,12 @@ require([
     }
     drawYouAreHere();
     drawTies({ animate: false });
+  }
+
+  // The 3D code is large, so it isn't part of the first load. Fetch it once the page is idle (on wider
+  // screens; phones start in 2D and rarely switch), or as soon as the pointer reaches the 3D button.
+  function preload3d() {
+    require3d().catch(() => {}); // a failed download is retried, and reported, when 3D is chosen
   }
 
   // ---------- Animation helpers ----------
@@ -655,7 +693,7 @@ require([
   // The state border draws itself clockwise (and, if `fade`, the districts fade in under it)
   async function drawStateIn({ fade = false } = {}) {
     const lines = state.frame.graphics.filter((g) => g.geometry.type === "polyline").toArray();
-    await drawLines(lines, 1.8, (t) => { if (fade) state.layer.opacity = Math.min(1, t * 1.4); });
+    await drawLines(lines, 1.4, (t) => { if (fade) state.layer.opacity = Math.min(1, t * 1.4); });
     if (fade) state.layer.opacity = 1;
   }
 
@@ -665,17 +703,20 @@ require([
     state.layer.labelsVisible = false; // labels ignore the layer's opacity
   }
 
-  // Each district's timeline, as fractions of the whole sequence: the districts start one after another
-  // over the first STAGGER, each outline takes TRACE to draw itself, and the color fades in over FILL,
-  // starting just before the outline closes.
-  const TRACE = 0.22;
+  // Each district's timeline, as fractions of the whole sequence. A district starts between 0 (on the state's
+  // west or east edge) and STAGGER (in the middle), so two fronts sweep in from both sides and meet in the
+  // middle. Its outline takes TRACE to draw itself, and its color fades in over FILL, starting just before
+  // the outline closes.
+  const TRACE = 0.25;
   const FILL = 0.3;
   const STAGGER = 1 - TRACE - FILL;
 
-  // After hideDistricts(): district by district, west to east, the outline traces itself like the state
-  // border, then the color fills in. Then the real layer, with the district numbers, takes over.
-  // It's drawn on a plain canvas over the map: redrawing 49 changing shapes through ArcGIS every frame
-  // is too slow (the lines freeze, then everything pops in at once).
+  // After hideDistricts(): district by district, from both edges of the state toward the middle, the outline
+  // traces itself like the state border, then the color fills in. Then the real layer, with the district
+  // numbers, takes over.
+  // It's drawn on a plain canvas over the map: redrawing 49 changing shapes through ArcGIS every frame is
+  // too slow (the lines freeze, then everything pops in at once). Each shape is built once as a Path2D in
+  // map meters; a frame only moves and scales the canvas to match the map.
   async function drawDistrictsIn() {
     const view = state.view;
     const shapes = await districtShapes();
@@ -686,82 +727,99 @@ require([
     // Picking a district, a place or a donor (or switching to 3D) skips to the finished map
     const interrupted = () => state.view !== view || state.selected || state.place || state.focus;
 
-    await animate(CFG.animation.districtSeconds ?? 4.5, (t) => {
+    await animate(CFG.animation.districtSeconds ?? 3.5, (t) => {
       if (interrupted()) return false;
-      const toCanvas = fitCanvas(canvas, view);
+      const pixelsPerMeter = fitCanvas(canvas, ctx, view);
       ctx.lineJoin = ctx.lineCap = "round";
-      ctx.lineWidth = (CFG.outlineWidth + 0.75) * (window.devicePixelRatio || 1);
-      shapes.forEach((shape, i) => {
-        const start = (i / (shapes.length - 1)) * STAGGER;
-        const traced = smoothstep(clamp01((t - start) / TRACE));
-        const filled = smoothstep(clamp01((t - start - TRACE * 0.8) / FILL));
-        if (traced > 0) drawDistrict(ctx, shape, { traced, filled, toCanvas, traceColor });
-      });
+      ctx.lineWidth = ((CFG.outlineWidth + 0.75) * (window.devicePixelRatio || 1)) / pixelsPerMeter;
+      for (const shape of shapes) {
+        const traced = smoothstep(clamp01((t - shape.start) / TRACE));
+        const filled = smoothstep(clamp01((t - shape.start - TRACE * 0.8) / FILL));
+        if (traced > 0) drawDistrict(ctx, shape, { traced, filled, traceColor });
+      }
     }, (t) => t);
 
     state.layer.opacity = 1;
     state.layer.labelsVisible = CFG.labels.show;
     // Fade the canvas out over the real layer, so the hand-over doesn't blink
-    await animate(0.35, (t) => { canvas.style.opacity = String(1 - t); });
+    await animate(0.3, (t) => { canvas.style.opacity = String(1 - t); });
     canvas.remove();
   }
 
-  // The districts west to east, each with its fill color and its rings in Web Mercator meters (what the
-  // 2D map is drawn in), plus the distance along each ring for tracing it
+  // Where the canvas drawing is anchored, in Web Mercator meters: the middle of Washington. Points are kept
+  // relative to it, so the numbers stay small enough to draw precisely.
+  const drawOrigin = () => {
+    const [west, south, east, north] = CFG.extent;
+    return webMercatorUtils.lngLatToXY((west + east) / 2, (south + north) / 2);
+  };
+
+  // Every district, with its fill color, its start time, a Path2D of its whole shape, and its rings (with
+  // the distance along each, for tracing part of one)
   async function districtShapes() {
     const renderer = state.layer.renderer;
-    const graphics = [...state.graphics.values()]
-      .sort((a, b) => a.geometry.extent.center.x - b.geometry.extent.center.x);
-    return Promise.all(graphics.map(async (g) => {
+    const [ox, oy] = drawOrigin();
+    const [west, , east] = CFG.extent;
+    const middle = (west + east) / 2;
+    return Promise.all([...state.graphics.values()].map(async (g) => {
       // Ask about a detached copy: for a graphic in the hidden layer, the color comes back with its opacity of 0
       const symbol = await symbolUtils.getDisplayedSymbol(new Graphic({ attributes: { ...g.attributes } }), { renderer });
       const rings = g.geometry.rings.map((ring) => {
-        const points = ring.map(([lng, lat]) => webMercatorUtils.lngLatToXY(lng, lat));
+        const points = ring.map(([lng, lat]) => {
+          const [x, y] = webMercatorUtils.lngLatToXY(lng, lat);
+          return [x - ox, y - oy];
+        });
         return { points, lengths: cumulativeLengths(points) };
       });
-      return { color: symbol.color.toRgba(), rings };
+      const path = new Path2D();
+      for (const ring of rings) addRing(path, ring.points, true);
+      // 0 on the west or east edge of the state, 1 in the middle
+      const x = g.geometry.extent.center.x;
+      const inward = x < middle ? (x - west) / (middle - west) : (east - x) / (east - middle);
+      return { color: symbol.color.toRgba(), rings, path, start: clamp01(inward) * STAGGER };
     }));
   }
 
-  // Sizes the canvas to the map (clearing it) and returns a function from Web Mercator meters to canvas
-  // pixels. The 2D map never rotates, so that's a scale and an offset, anchored on the map's center.
-  function fitCanvas(canvas, view) {
+  function addRing(path, points, close) {
+    points.forEach(([x, y], i) => (i === 0 ? path.moveTo(x, y) : path.lineTo(x, y)));
+    if (close) path.closePath();
+  }
+
+  // Sizes the canvas to the map, clears it, and sets its transform so drawing in meters (relative to
+  // drawOrigin) lands on the map. The 2D map never rotates: it's a scale, a flip and an offset.
+  // Returns the scale, in canvas pixels per meter.
+  function fitCanvas(canvas, ctx, view) {
     const ratio = window.devicePixelRatio || 1;
     const width = Math.round(view.width * ratio);
     const height = Math.round(view.height * ratio);
     if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
-    else canvas.getContext("2d").clearRect(0, 0, width, height);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    const [ox, oy] = drawOrigin();
     const center = view.center;
     const anchor = view.toScreen(center);
     const scale = ratio / view.resolution;
-    return ([x, y]) => [(x - center.x) * scale + anchor.x * ratio, (center.y - y) * scale + anchor.y * ratio];
+    ctx.setTransform(scale, 0, 0, -scale, (ox - center.x) * scale + anchor.x * ratio, (center.y - oy) * scale + anchor.y * ratio);
+    return scale;
   }
 
   // One district: its color at `filled` (0 to 1) of full strength, and the first `traced` of its outline,
   // in the border's color while it draws, turning into the white district edge as the color comes in
-  function drawDistrict(ctx, shape, { traced, filled, toCanvas, traceColor }) {
-    const trace = (points, close) => {
-      points.forEach((point, i) => {
-        const [x, y] = toCanvas(point);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      if (close) ctx.closePath();
-    };
+  function drawDistrict(ctx, shape, { traced, filled, traceColor }) {
     if (filled > 0) {
       const [r, g, b, a] = shape.color;
-      ctx.beginPath();
-      for (const ring of shape.rings) trace(ring.points, true);
       ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${a * filled})`;
-      ctx.fill("evenodd");
+      ctx.fill(shape.path, "evenodd");
     }
-    ctx.beginPath();
-    for (const ring of shape.rings) trace(pathPrefix(ring.points, ring.lengths, traced), false);
+    let outline = shape.path;
+    if (traced < 1) {
+      outline = new Path2D();
+      for (const ring of shape.rings) addRing(outline, pathPrefix(ring.points, ring.lengths, traced), false);
+    }
     ctx.strokeStyle = CFG.colors.outline;
-    ctx.stroke();
+    ctx.stroke(outline);
     ctx.globalAlpha = 1 - filled;
     ctx.strokeStyle = traceColor;
-    ctx.stroke();
+    ctx.stroke(outline);
     ctx.globalAlpha = 1;
   }
 
@@ -775,7 +833,7 @@ require([
     document.querySelector(".map-layout").style.setProperty("--legend-space", `${legend.offsetHeight}px`);
     if (map.clientWidth <= CFG.phoneWidth) return { top: 0, left: 0, right: 0, bottom: 0 };
     const floating = getComputedStyle(panel).position === "absolute";
-    return { top: 40, left: 0, right: floating ? panel.offsetWidth + 24 : 0, bottom: 0 };
+    return { top: 0, left: 0, right: floating ? panel.offsetWidth + 24 : 0, bottom: 0 };
   }
 
   // Visitors stay in Washington: they can zoom out only a little past the whole state (CFG.zoomOutLimit)
@@ -814,6 +872,14 @@ require([
   });
   for (const id of ["map", "map-legend"]) resized.observe(document.getElementById(id));
 
+  // The map fills the window below the search bar. CSS sizes it from --map-top: where the map starts on
+  // the page, which depends on the header and on how the search bar wraps.
+  function measureMapTop() {
+    const top = document.getElementById("map").getBoundingClientRect().top + window.scrollY;
+    document.documentElement.style.setProperty("--map-top", `${Math.round(top)}px`);
+  }
+  window.addEventListener("resize", measureMapTop);
+
   // A full-width map would catch every scroll on the way down the page. Until the visitor clicks the map,
   // the wheel scrolls the page and a hint says how to zoom; after a click (or with Ctrl) it zooms the map.
   function wireWheel() {
@@ -843,7 +909,7 @@ require([
   }
 
   function goHome(options = {}) {
-    return goToTarget(WA_EXTENT, { tilt: 38, heading: 0, ...options });
+    return goToTarget(HOME_EXTENT, { tilt: 38, heading: 0, ...options });
   }
 
   function goToDistrict(n, options = {}) {
@@ -883,7 +949,7 @@ require([
 
     if (!CFG.showStyleControls) return;
 
-    const basemapSelect = el("select", { id: "basemap-select" },
+    const basemapSelect = el("select", { id: `basemap-select-${view.type}` },
       Object.entries(CFG.basemaps).map(([id, b]) => el("option", { value: id }, b.label)));
     basemapSelect.value = state.basemap in CFG.basemaps ? state.basemap : Object.keys(CFG.basemaps)[0];
     basemapSelect.addEventListener("change", () => {
@@ -891,7 +957,7 @@ require([
       restyle(); // label colors flip on dark basemaps
     });
 
-    const heightSelect = el("select", { id: "height-select", disabled: view.type !== "3d" },
+    const heightSelect = el("select", { id: `height-select-${view.type}`, disabled: view.type !== "3d" },
       HEIGHTS.map((h) => el("option", { value: h.id }, h.label)));
     heightSelect.value = state.extrude;
     heightSelect.addEventListener("change", () => { state.extrude = heightSelect.value; restyle(); growSpikes(); });
@@ -902,22 +968,37 @@ require([
         b.addEventListener("click", () => {
           if (kind === state.view.type) return;
           setParam("view", kind);
-          makeView(kind);
+          showView(kind);
         });
+        if (kind === "3d") {
+          b.addEventListener("pointerenter", preload3d, { once: true });
+          b.addEventListener("focus", preload3d, { once: true });
+        }
         return b;
       })
     );
 
     const more = el("details", { class: "map-style-more" },
       el("summary", {}, "Map style"),
-      el("label", { for: "basemap-select" }, "Basemap"),
+      el("label", { for: `basemap-select-${view.type}` }, "Basemap"),
       basemapSelect,
-      el("label", { for: "height-select" }, CFG.heightStyle === "blocks" ? "Height (3D only)" : "Spikes show (3D only)"),
+      el("label", { for: `height-select-${view.type}` }, CFG.heightStyle === "blocks" ? "Height (3D only)" : "Spikes show (3D only)"),
       heightSelect
     );
     more.open = state.styleOpen;
     more.addEventListener("toggle", () => { state.styleOpen = more.open; });
     view.ui.add(el("div", { class: "esri-widget map-style" }, toggle, more), "top-right");
+    styleControls.set(view, { basemapSelect, heightSelect, more });
+  }
+
+  // Each view has its own copy of the style box. When a kept view comes back, bring its copy up to date.
+  const styleControls = new WeakMap();
+  function syncControls(view) {
+    const controls = styleControls.get(view);
+    if (!controls) return;
+    controls.basemapSelect.value = state.basemap;
+    controls.heightSelect.value = state.extrude;
+    controls.more.open = state.styleOpen;
   }
 
   // ---------- Hover, click, highlight ----------
@@ -1820,6 +1901,8 @@ require([
         : window.innerWidth < CFG.phoneWidth ? "2d" : CFG.view;
 
       renderShadeOptions();
+      measureMapTop();
+      document.fonts.ready.then(measureMapTop); // the header's height changes once its fonts arrive
       renderList();
       renderPanel();
       wirePanel();
@@ -1831,9 +1914,12 @@ require([
       state.layer = buildLayer(geo);
       state.map = new EsriMap({ layers: [state.layer] });
       setBasemap(state.basemap);
-      await makeView(kind, { intro: true });
-      // Fetch the search data while the visitor looks at the map, so the first suggestion is instant
-      (window.requestIdleCallback || setTimeout)(loadPlaces);
+      await showView(kind, { intro: true });
+      // Fetch the search data (and, on wider screens, the 3D code) while the visitor looks at the map,
+      // so the first suggestion and the first switch to 3D don't wait for a download
+      const whenIdle = window.requestIdleCallback || setTimeout;
+      whenIdle(loadPlaces);
+      if (window.innerWidth > CFG.phoneWidth) whenIdle(preload3d, { timeout: 8000 });
     } catch (error) {
       console.error(error);
       hideLoading();

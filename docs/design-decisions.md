@@ -331,7 +331,9 @@ land in one of its six districts and hide the other five).
 **Decision:** the map opens in 2D over **shaded relief** (Esri's hillshade blended over the light gray
 map, so the Cascades and Olympics show through the districts). 3D is one click away and now shows a
 thin **spike** rising from each district, its height the money raised, instead of raising whole districts
-into blocks. Real 3D terrain is off. The 3D code only downloads when someone picks 3D.
+into blocks. Real 3D terrain is off. The 3D code isn't part of the first load: it downloads once the page
+is idle (on wider screens) or when the pointer reaches the 3D button. Each view is built once and kept, so
+after the first switch, going between 2D and 3D only hides one and shows the other.
 **Why:** the 3D map felt clunky, and we measured why (Chrome, 1440×900, same machine):
 
 | | Ready | Frames per second while dragging | Map code files |
@@ -348,6 +350,19 @@ leave the map readable and work like a bar chart standing on it, a common look i
 `terrain3d: true`).
 **Where:** `heightStyle`, `spike`, `terrain3d`, `quality3d`, `basemap: "relief"` in `site/js/map-config.js`.
 
+### The map comes first on the home page
+*2026-12-07 · Angel · decided*
+
+**Decision:** under the site header, the home page opens on the search bar and the map, which fills the
+rest of the window. The title ("Follow the money in Olympia"), the three headline numbers, the list of all
+49 districts and "Our purpose" follow below the map.
+**Why:** the map is what visitors come for; before, it started about 600 px down, under text.
+**How:** `site/js/map.js` measures where the map starts (`measureMapTop()`, into the CSS variable
+`--map-top`) and the map is sized to the bottom of the window from there. On phones the map keeps a fixed
+62% of the screen height, with the legend and panel below it.
+**Where:** `site/index.html`; "Home layout" in `site/css/map.css`. For Yousef: the sections below the map
+are styled in `map.css` (scoped to the home page) until he moves them into the site styles.
+
 ### The page scrolls past the map
 *2026-12-06 · Angel · decided*
 
@@ -362,20 +377,24 @@ stuck. This is the same convention as embedded Google Maps.
 *2026-12-06 · Angel · decided*
 
 **Decision:** three animations, each showing something the visitor needs to see:
-- when the page opens, the state border and every district's outline **draw themselves**, then the
-  district colors **fill in** one by one from west to east (2D; in 3D the districts are simply there);
+- when the page opens, the state border **draws itself**, and the district outlines **trace themselves**
+  and their colors **fill in**, sweeping in from both edges of the state and meeting in the middle (2D; in 3D
+  the districts are simply there);
 - "Donor ties" lines **grow out of** the legislator's district, strongest tie first;
 - in 3D, the spikes **rise out of** the map, again whenever "Spikes show" changes.
 
-The fly-in, the camera flights between districts and the tour were already there.
+The camera flights between districts and the tour were already there. The 2D fly-in at the start is skipped
+while the districts draw themselves in: the drawing is the opening, and flying in at the same time made the
+map load its tiles at several zoom levels at once, which is what made the start feel laggy.
 **Why:** motion draws the eye to where the story is (the ties start *here* and reach *there*), in the
 spirit of Johnny Harris's animated maps. Decoration for its own sake would only slow the page.
 **Accessibility:** visitors who turn on "reduce motion" get no animation; each can be turned off in `animation`.
-**How the fill works:** the districts go in west-to-east order. One after another, each outline traces
-itself in the border's dark green, then its color fades in and the line turns into the white district edge;
-the whole sequence takes `animation.districtSeconds` (4.5). It's drawn on a plain canvas over
-the map, because redrawing 49 changing shapes through ArcGIS every frame was too slow (the lines froze, then
-everything popped in at once). Then the real district layer, with the numbers, takes over.
+**How the fill works:** a district starts sooner the closer it is to the west or east edge of the state.
+Each outline traces itself in the border's dark green, then its color fades in and the line turns into the
+white district edge; the whole sequence takes `animation.districtSeconds` (3.5). It starts once the basemap
+has drawn. It's drawn on a plain canvas over the map, because redrawing 49 changing shapes through ArcGIS
+every frame was too slow (the lines froze, then everything popped in at once); each shape is built once and
+the canvas only moves and scales to follow the map. Then the real district layer, with the numbers, takes over.
 **Where:** `drawStateIn()`, `drawDistrictsIn()`, `drawTies()`, `growSpikes()` in `site/js/map.js`.
 
 ---

@@ -3,9 +3,12 @@
 
 /* ---------- Home layout ---------- */
 
-main.home { max-width: 1280px; }
+/* The map comes first: the search bar, then the map filling the rest of the window. The title, numbers,
+   district list and purpose follow below it. */
+main.home { max-width: 1280px; padding-top: var(--space-2); }
 /* The map runs edge to edge, wider than main; clip the sideways overflow 100vw causes with a scrollbar */
 html:has(main.home) { overflow-x: clip; }
+.home .explore-section { margin-top: 0; }
 
 .map-tools {
   display: flex;
@@ -13,8 +16,56 @@ html:has(main.home) { overflow-x: clip; }
   align-items: end;
   justify-content: space-between;
   gap: var(--space-2) var(--space-3);
-  margin-top: var(--space-4);
 }
+
+/* Below the map */
+.home .section-label {
+  margin: 0 0 var(--space-1);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--evergreen);
+}
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+}
+.home-intro h2 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 700; }
+.home-intro-text p:last-child { margin-bottom: 0; font-size: 1.1rem; }
+.home-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.home-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--evergreen);
+  border-radius: 8px;
+}
+.home-stats strong {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1;
+  color: var(--evergreen);
+}
+.home-stats span { color: var(--muted); font-size: 0.92rem; line-height: 1.3; }
+.home .all-districts h2, .home .mission-section h2 { font-size: 2rem; }
+.home .mission-section { padding-top: var(--space-4); border-top: 1px solid var(--rule); }
+.home .mission-section p { color: var(--ink); }
+.text-link { font-weight: 600; color: var(--evergreen); text-underline-offset: 0.2em; }
+.text-link:hover { color: var(--evergreen-dark); }
 
 .find { flex: 1 1 26rem; }
 .find label, .shade-by legend {
@@ -132,13 +183,18 @@ html:has(main.home) { overflow-x: clip; }
 
 .map-frame { position: relative; min-width: 0; }
 
+/* Fills the window from where the map starts (map.js measures that into --map-top) to the bottom */
 .map {
-  height: clamp(460px, 82vh, 900px);
+  height: max(460px, calc(100svh - var(--map-top, 240px)));
   border-block: 1px solid var(--rule);
   background: var(--paper); /* the same color as the cover outside Washington (map-config.js: outside) */
   font-family: var(--font);
 }
 .map.map-dark { background: #11191d; }
+/* The 2D and 3D views each have a box inside the map; the one not in use is hidden */
+.map { position: relative; }
+.map-view { position: absolute; inset: 0; }
+.map-view[hidden] { display: none; }
 
 /* ---------- ArcGIS map details ---------- */
 
@@ -686,7 +742,7 @@ button.map-quick:hover { background: var(--note); }
   .map { height: 62vh; min-height: 340px; }
   .map-legend { position: static; width: auto; margin: var(--space-1) clamp(1rem, 4vw, 2.5rem) 0; box-shadow: none; }
   .district-panel { position: static; width: auto; max-height: none; margin: var(--space-2) clamp(1rem, 4vw, 2.5rem) 0; box-shadow: none; }
-  .district-overview, .donut-block { grid-template-columns: 1fr; }
+  .district-overview, .donut-block, .home-intro { grid-template-columns: 1fr; }
   .recipients li { grid-template-columns: 1fr auto; }
   .recipient-bar { grid-column: 1 / -1; grid-row: 2; }
   .donut { margin: 0 auto; }
@@ -694,7 +750,8 @@ button.map-quick:hover { background: var(--note); }
 
 @media (max-width: 560px) {
   .map-style { width: 10rem; padding: 0.5rem; }
-  .map-tools { margin-top: var(--space-3); }
+  .home-stats { gap: var(--space-1); }
+  .home-stats li { padding: var(--space-1) 0.75rem; }
   .find-row button { flex: 1 1 auto; }
   .segmented { display: flex; }
   .segmented span { flex: 1 1 50%; }
