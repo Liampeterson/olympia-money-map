@@ -108,6 +108,19 @@ year, $0 raised and no donor ties. The pages show "none" for his money, and the 
 explains that instead of drawing an empty map.
 **Where:** `data/reference/roster_2026_session.csv`, `pipeline/build_site_data.py`, `site/data/`.
 
+### Donor networks: weighted ties and merged donor names
+*2026-12-06 · Liam · decided*
+
+**Decision:** the legislator network weights each shared donor (Newman weighting), so a donor who gives to
+nearly everyone counts for less than one who gives to a few. A second network links donors to each other.
+Spelling variants of the same donor ("WA Realtors PAC" and "Washington Realtors PAC") are merged after three
+rounds of review, so one donor isn't counted as two.
+**Why:** without the merge, shared-donor counts were too low; without the weighting, giant donors made
+everyone look connected.
+**Where:** `pipeline/build_network.py`, `scripts/find_donor_variants.py`, `data/reference/donor_merges.csv`,
+`site/data/network/legislators.json` and `donors.json`. The legislator files kept their format, so the map's
+"Donor ties" lines needed no change.
+
 ---
 
 ## 3. Look and feel (Yousef)
@@ -142,6 +155,13 @@ cards are waiting on their styles.
 
 **Decision:** stat cards for the headline numbers and a funding donut with its own legend.
 **Where:** `site/js/legislator.js`, `site/css/style.css`.
+
+### The About page
+*2026-12-06 · Yousef · trying*
+
+**Decision:** an editorial layout of six numbered panels (what the site is, data sources, how it works,
+privacy, scope, team), ending in a call to action that links to the map and the network explorer.
+**Where:** `site/about.html`; styles under `.about-*` and `.editorial-*` in `site/css/style.css`.
 
 ---
 
@@ -297,3 +317,13 @@ District 26's total. Fixed by the 2026-session roster (see "The roster: members 
 
 The data now describes the 2026 session, but `SNAPSHOT_NOTE` in `site/js/common.js` still says the site
 shows the Legislature "as it served in 2025–26". Liam and Yousef to agree on the wording.
+The About page's "Scope" panel says the same and needs the same fix.
+
+### About page: missing boundary source and hard-to-read closing panel
+*2026-12-06 · raised by Angel · open*
+
+- "Data sources" still says the boundary source is "to be recorded". Suggested text: *WSDOT "Legislative
+  Districts (2024)": the court-ordered map in use since 2024 (Soto Palmer v. Hobbs)*; details are in
+  "District boundaries" above.
+- In the closing green panel, the "Built with help from Claude Code…" line and the "Find your district" link
+  are dark text on dark green and almost invisible.
