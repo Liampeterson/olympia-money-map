@@ -362,7 +362,8 @@ stuck. This is the same convention as embedded Google Maps.
 *2026-12-06 · Angel · decided*
 
 **Decision:** three animations, each showing something the visitor needs to see:
-- when the page opens, the state border **draws itself** and the districts fade in;
+- when the page opens, the state border and every district's outline **draw themselves**, then the
+  district colors **fill in** one by one from west to east (2D; in 3D the districts are simply there);
 - "Donor ties" lines **grow out of** the legislator's district, strongest tie first;
 - in 3D, the spikes **rise out of** the map, again whenever "Spikes show" changes.
 
@@ -370,7 +371,10 @@ The fly-in, the camera flights between districts and the tour were already there
 **Why:** motion draws the eye to where the story is (the ties start *here* and reach *there*), in the
 spirit of Johnny Harris's animated maps. Decoration for its own sake would only slow the page.
 **Accessibility:** visitors who turn on "reduce motion" get no animation; each can be turned off in `animation`.
-**Where:** `drawStateIn()`, `drawTies()`, `growSpikes()` in `site/js/map.js`.
+**How the fill works:** each district gets a `reveal` number (its west-to-east order), and a feature effect
+hides every district whose number is still too high. The outlines are a temporary layer that fades away once
+the colors are in.
+**Where:** `drawStateIn()`, `drawDistrictsIn()`, `drawTies()`, `growSpikes()` in `site/js/map.js`.
 
 ---
 

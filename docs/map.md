@@ -20,7 +20,7 @@ Every setting is in this one file, with a comment above it. Save, refresh <http:
 | Party, money, hover and highlight colors | `colors` |
 | Camera angle on a clicked district | `tilt`, `heading` |
 | The fly-in when the page opens | `introFlight`, `introSeconds` |
-| Animations (border drawing, tie lines, rising spikes) | `animation` |
+| Animations (border and district outlines drawing, colors filling in, tie lines, rising spikes) | `animation` |
 | Mouse wheel scrolls the page until the map is clicked | `wheelZoomNeedsClick` |
 | Tour stops and speed | `tour` (`"top-money"` or a list like `[22, 36, 7]`) |
 | Shared-donor lines | `network` (how many, thickness, arc height) |

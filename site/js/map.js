@@ -482,6 +482,10 @@ require([
       state.graphics.set(d.n, graphic);
       return graphic;
     });
+    // The order the colors fill in when the page opens: west to east
+    [...graphics]
+      .sort((a, b) => a.geometry.extent.center.x - b.geometry.extent.center.x)
+      .forEach((g, i) => { g.attributes.reveal = i + 1; });
 
     return new FeatureLayer({
       title: "Washington legislative districts",
@@ -495,6 +499,7 @@ require([
         { name: "party_key", type: "string" },
         { name: "total_raised", type: "double" },
         { name: "ind_share", type: "double" },
+        { name: "reveal", type: "integer" },
       ],
       outFields: ["*"],
       popupEnabled: false,
@@ -550,15 +555,19 @@ require([
     wireEvents(view);
     restyle();
     const drawIn = intro && animated("border");
-    // Fading the districts in works in 2D only (3D can't fade the district numbers, and logs a warning)
-    if (drawIn && kind === "2d") state.layer.opacity = 0;
+    // Both district animations work in 2D only (3D can't fade the district numbers, and logs a warning)
+    const fillIn = intro && kind === "2d" && animated("districts");
+    const fadeIn = drawIn && kind === "2d" && !fillIn;
+    if (fillIn) hideDistricts();
+    if (fadeIn) state.layer.opacity = 0;
 
     await view.when();
     state.layerView = await view.whenLayerView(state.layer);
     view.padding = framePadding(); // again, now the legend has its content
     const home = await keepInWashington(view);
     hideLoading();
-    if (drawIn) drawStateIn();
+    if (drawIn) drawStateIn({ fade: fadeIn });
+    if (fillIn) drawDistrictsIn();
     growSpikes();
 
     if (state.selected) {
@@ -617,19 +626,67 @@ require([
     return out.length > 1 ? out : [path[0], path[0]];
   }
 
-  // Opening: the state border draws itself clockwise while the districts fade in under it
-  async function drawStateIn() {
-    const lines = state.frame.graphics.filter((g) => g.geometry.type === "polyline").toArray();
+  // Grows each polyline graphic from the start of its paths to its end over `seconds`
+  function drawLines(lines, seconds, onStep = () => {}) {
     const full = lines.map((g) => g.geometry.paths);
-    await animate(1.8, (t) => {
+    return animate(seconds, (t) => {
       lines.forEach((g, i) => {
         const geometry = g.geometry.clone();
         geometry.paths = full[i].map((path) => partialPath(path, t));
         g.geometry = geometry;
       });
-      if (!is3d()) state.layer.opacity = Math.min(1, t * 1.4);
+      onStep(t);
     });
+  }
+
+  // Opening: the state border draws itself clockwise (and, if `fade`, the districts fade in under it)
+  async function drawStateIn({ fade = false } = {}) {
+    const lines = state.frame.graphics.filter((g) => g.geometry.type === "polyline").toArray();
+    await drawLines(lines, 1.8, (t) => { if (fade) state.layer.opacity = Math.min(1, t * 1.4); });
     state.layer.opacity = 1;
+  }
+
+  // Districts with a `reveal` number up to n are drawn; the rest are invisible (2D only)
+  function showDistrictsUpTo(n) {
+    state.layer.featureEffect = { filter: { where: `reveal <= ${n}` }, excludedEffect: "opacity(0%)" };
+  }
+  function hideDistricts() {
+    showDistrictsUpTo(0);
+    state.layer.labelsVisible = false;
+  }
+  function showAllDistricts() {
+    state.layer.featureEffect = null;
+    state.layer.labelsVisible = CFG.labels.show;
+  }
+
+  // Opening, after hideDistricts(): every district's outline draws itself alongside the state border,
+  // then the colors fill in district by district from west to east, and the numbers appear
+  async function drawDistrictsIn() {
+    const view = state.view;
+    const sketch = new GraphicsLayer({ listMode: "hide" });
+    const symbol = { type: "simple-line", color: CFG.colors.outline, width: CFG.outlineWidth + 0.5 };
+    const lines = [...state.graphics.values()].map((g) => new Graphic({
+      geometry: { type: "polyline", paths: g.geometry.rings, spatialReference: g.geometry.spatialReference },
+      symbol,
+    }));
+    sketch.addMany(lines);
+    state.map.add(sketch, state.map.layers.indexOf(state.layer) + 1);
+    const stillHere = () => state.view === view && !is3d();
+
+    const outlines = drawLines(lines, 1.6);
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    let shown = 0;
+    if (stillHere()) {
+      await animate(1.5, (t) => {
+        const n = Math.round(t * state.graphics.size);
+        if (n !== shown && stillHere()) showDistrictsUpTo((shown = n));
+      }, (t) => t);
+    }
+    showAllDistricts();
+    await outlines;
+    await animate(0.5, (t) => { sketch.opacity = 1 - t; });
+    state.map.remove(sketch);
+    sketch.destroy();
   }
 
   // Leave room for the floating column on the right (panel above, legend below), so "fit the state"
