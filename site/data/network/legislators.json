@@ -1,158 +1,7335 @@
 {
-  "snapshot": "2025–26 Legislature",
-  "pulled": "SAMPLE DATA",
+  "snapshot": "2026 session (members as of Jan 12, 2026)",
+  "pulled": "2026-12-06",
+  "total_ties": 10269,
   "nodes": [
     {
-      "id": "leg-1001",
-      "name": "Sample Senator A",
+      "id": "leg-897",
+      "name": "Derek Stanford",
       "party": "D",
       "chamber": "Senate",
       "district": 1,
-      "degree": 5,
+      "appointed": false,
+      "weighted_degree": 147.0,
+      "betweenness": 0.01615,
+      "x": 0.7546,
+      "y": 0.5574
+    },
+    {
+      "id": "leg-30267",
+      "name": "Davina Duerr",
+      "party": "D",
+      "chamber": "House",
+      "district": 1,
+      "appointed": false,
+      "weighted_degree": 46.0,
       "betweenness": 0.0,
-      "eigenvector": 0.0,
-      "community": 0,
+      "x": 0.9408,
+      "y": 0.4039
+    },
+    {
+      "id": "leg-566",
+      "name": "Shelley Kloba",
+      "party": "D",
+      "chamber": "House",
+      "district": 1,
+      "appointed": false,
+      "weighted_degree": 34.0,
+      "betweenness": 0.0,
+      "x": 0.8837,
+      "y": 0.5936
+    },
+    {
+      "id": "leg-27193",
+      "name": "Jim McCune",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 2,
+      "appointed": false,
+      "weighted_degree": 16.0,
+      "betweenness": 0.0,
+      "x": 0.7064,
+      "y": 0.294
+    },
+    {
+      "id": "leg-64",
+      "name": "Andrew Barkis",
+      "party": "R",
+      "chamber": "House",
+      "district": 2,
+      "appointed": false,
+      "weighted_degree": 133.0,
+      "betweenness": 0.00491,
+      "x": 0.7676,
+      "y": 0.7331
+    },
+    {
+      "id": "leg-11436",
+      "name": "Matt Marshall",
+      "party": "R",
+      "chamber": "House",
+      "district": 2,
+      "appointed": false,
+      "weighted_degree": 5.0,
+      "betweenness": 0.0,
+      "x": 0.5223,
+      "y": 0.824
+    },
+    {
+      "id": "leg-841",
+      "name": "Marcus Riccelli",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 3,
+      "appointed": false,
+      "weighted_degree": 147.0,
+      "betweenness": 0.01332,
+      "x": 0.7988,
+      "y": 0.5621
+    },
+    {
+      "id": "leg-45033",
+      "name": "Natasha Hill",
+      "party": "D",
+      "chamber": "House",
+      "district": 3,
+      "appointed": false,
+      "weighted_degree": 31.0,
+      "betweenness": 0.0,
+      "x": 0.7561,
+      "y": 0.3322
+    },
+    {
+      "id": "leg-230",
+      "name": "Timm Ormsby",
+      "party": "D",
+      "chamber": "House",
+      "district": 3,
+      "appointed": false,
+      "weighted_degree": 94.0,
+      "betweenness": 0.00047,
+      "x": 0.7982,
+      "y": 0.4736
+    },
+    {
+      "id": "leg-52",
+      "name": "Leonard Christian",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 4,
+      "appointed": false,
+      "weighted_degree": 27.0,
+      "betweenness": 0.0,
+      "x": 0.6706,
+      "y": 0.5954
+    },
+    {
+      "id": "leg-32369",
+      "name": "Suzanne Schmidt",
+      "party": "R",
+      "chamber": "House",
+      "district": 4,
+      "appointed": false,
+      "weighted_degree": 77.0,
+      "betweenness": 0.00028,
+      "x": 0.7212,
+      "y": 0.524
+    },
+    {
+      "id": "leg-35985",
+      "name": "Rob Chase",
+      "party": "R",
+      "chamber": "House",
+      "district": 4,
+      "appointed": false,
+      "weighted_degree": 8.0,
+      "betweenness": 0.0,
+      "x": 0.6131,
+      "y": 0.6122
+    },
+    {
+      "id": "leg-1305",
+      "name": "Victoria Hunt",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 5,
+      "appointed": false,
+      "weighted_degree": 85.0,
+      "betweenness": 0.01823,
+      "x": 0.9315,
+      "y": 0.1538
+    },
+    {
+      "id": "leg-11647",
+      "name": "Zach Hall",
+      "party": "D",
+      "chamber": "House",
+      "district": 5,
+      "appointed": true,
+      "weighted_degree": 0,
+      "betweenness": 0.0,
       "x": 0.0,
-      "y": 0.0
+      "y": 0.199
     },
     {
-      "id": "leg-1002",
-      "name": "Sample Representative B",
+      "id": "leg-30264",
+      "name": "Lisa Callan",
       "party": "D",
       "chamber": "House",
-      "district": 1,
-      "degree": 5,
+      "district": 5,
+      "appointed": false,
+      "weighted_degree": 75.0,
       "betweenness": 0.0,
-      "eigenvector": 0.0,
-      "community": 0,
-      "x": 10.0,
-      "y": 0.0
+      "x": 0.7508,
+      "y": 0.3725
     },
     {
-      "id": "leg-1003",
-      "name": "Sample Representative C",
-      "party": "R",
-      "chamber": "House",
-      "district": 1,
-      "degree": 4,
-      "betweenness": 0.0,
-      "eigenvector": 0.0,
-      "community": 1,
-      "x": 20.0,
-      "y": 0.0
-    },
-    {
-      "id": "leg-1004",
-      "name": "Sample Senator D",
+      "id": "leg-35520",
+      "name": "Jeff Holy",
       "party": "R",
       "chamber": "Senate",
-      "district": 36,
-      "degree": 4,
-      "betweenness": 0.0,
-      "eigenvector": 0.0,
-      "community": 1,
-      "x": 30.0,
-      "y": 0.0
+      "district": 6,
+      "appointed": false,
+      "weighted_degree": 137.0,
+      "betweenness": 0.0085,
+      "x": 0.8613,
+      "y": 0.4832
     },
     {
-      "id": "leg-1005",
-      "name": "Sample Representative E",
+      "id": "leg-25020",
+      "name": "Mike Volz",
+      "party": "R",
+      "chamber": "House",
+      "district": 6,
+      "appointed": false,
+      "weighted_degree": 61.0,
+      "betweenness": 0.01266,
+      "x": 0.7176,
+      "y": 0.4683
+    },
+    {
+      "id": "leg-32643",
+      "name": "Jenny Graham",
+      "party": "R",
+      "chamber": "House",
+      "district": 6,
+      "appointed": false,
+      "weighted_degree": 40.0,
+      "betweenness": 0.0,
+      "x": 0.7862,
+      "y": 0.8277
+    },
+    {
+      "id": "leg-616",
+      "name": "Shelly Short",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 7,
+      "appointed": false,
+      "weighted_degree": 176.0,
+      "betweenness": 0.07208,
+      "x": 0.7852,
+      "y": 0.5299
+    },
+    {
+      "id": "leg-45050",
+      "name": "Andrew Engell",
+      "party": "R",
+      "chamber": "House",
+      "district": 7,
+      "appointed": false,
+      "weighted_degree": 34.0,
+      "betweenness": 0.0136,
+      "x": 0.6801,
+      "y": 0.5021
+    },
+    {
+      "id": "leg-45083",
+      "name": "Hunter Abell",
+      "party": "R",
+      "chamber": "House",
+      "district": 7,
+      "appointed": false,
+      "weighted_degree": 28.0,
+      "betweenness": 0.0,
+      "x": 0.6695,
+      "y": 0.4768
+    },
+    {
+      "id": "leg-365",
+      "name": "Matt Boehnke",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 8,
+      "appointed": false,
+      "weighted_degree": 133.0,
+      "betweenness": 0.00274,
+      "x": 0.7473,
+      "y": 0.6252
+    },
+    {
+      "id": "leg-32614",
+      "name": "Stephanie Barnard",
+      "party": "R",
+      "chamber": "House",
+      "district": 8,
+      "appointed": false,
+      "weighted_degree": 83.0,
+      "betweenness": 0.00954,
+      "x": 0.7378,
+      "y": 0.7635
+    },
+    {
+      "id": "leg-32309",
+      "name": "April Connors",
+      "party": "R",
+      "chamber": "House",
+      "district": 8,
+      "appointed": false,
+      "weighted_degree": 131.0,
+      "betweenness": 0.00595,
+      "x": 0.7647,
+      "y": 0.7788
+    },
+    {
+      "id": "leg-1093",
+      "name": "Mark G. Schoesler",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 9,
+      "appointed": false,
+      "weighted_degree": 125.0,
+      "betweenness": 0.00964,
+      "x": 0.7475,
+      "y": 0.7098
+    },
+    {
+      "id": "leg-25635",
+      "name": "Mary Dye",
+      "party": "R",
+      "chamber": "House",
+      "district": 9,
+      "appointed": false,
+      "weighted_degree": 73.0,
+      "betweenness": 0.0,
+      "x": 0.8272,
+      "y": 0.5358
+    },
+    {
+      "id": "leg-30414",
+      "name": "Joe Schmick",
+      "party": "R",
+      "chamber": "House",
+      "district": 9,
+      "appointed": false,
+      "weighted_degree": 133.0,
+      "betweenness": 0.00482,
+      "x": 0.8232,
+      "y": 0.6114
+    },
+    {
+      "id": "leg-29571",
+      "name": "Ron Muzzall",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 10,
+      "appointed": false,
+      "weighted_degree": 210.0,
+      "betweenness": 0.03581,
+      "x": 0.7916,
+      "y": 0.6685
+    },
+    {
+      "id": "leg-32327",
+      "name": "Clyde Shavers",
+      "party": "D",
+      "chamber": "House",
+      "district": 10,
+      "appointed": false,
+      "weighted_degree": 71.0,
+      "betweenness": 0.00425,
+      "x": 0.8096,
+      "y": 0.1506
+    },
+    {
+      "id": "leg-30388",
+      "name": "Dave Paul",
+      "party": "D",
+      "chamber": "House",
+      "district": 10,
+      "appointed": false,
+      "weighted_degree": 107.0,
+      "betweenness": 0.01058,
+      "x": 0.8673,
+      "y": 0.2848
+    },
+    {
+      "id": "leg-1066",
+      "name": "Bob Hasegawa",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 11,
+      "appointed": false,
+      "weighted_degree": 52.0,
+      "betweenness": 9e-05,
+      "x": 0.7059,
+      "y": 0.5633
+    },
+    {
+      "id": "leg-25401",
+      "name": "David Hackney",
+      "party": "D",
+      "chamber": "House",
+      "district": 11,
+      "appointed": false,
+      "weighted_degree": 105.0,
+      "betweenness": 0.00217,
+      "x": 0.9068,
+      "y": 0.1921
+    },
+    {
+      "id": "leg-30328",
+      "name": "Steve Bergquist",
+      "party": "D",
+      "chamber": "House",
+      "district": 11,
+      "appointed": false,
+      "weighted_degree": 83.0,
+      "betweenness": 0.0,
+      "x": 0.7763,
+      "y": 0.4355
+    },
+    {
+      "id": "leg-45524",
+      "name": "Keith W. Goehner",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 12,
+      "appointed": false,
+      "weighted_degree": 74.0,
+      "betweenness": 0.00397,
+      "x": 0.7386,
+      "y": 0.5215
+    },
+    {
+      "id": "leg-900",
+      "name": "Brian Burnett",
+      "party": "R",
+      "chamber": "House",
+      "district": 12,
+      "appointed": false,
+      "weighted_degree": 19.0,
+      "betweenness": 0.0,
+      "x": 0.6634,
+      "y": 0.7616
+    },
+    {
+      "id": "leg-30580",
+      "name": "Mike Steele",
+      "party": "R",
+      "chamber": "House",
+      "district": 12,
+      "appointed": false,
+      "weighted_degree": 124.0,
+      "betweenness": 0.00236,
+      "x": 0.8351,
+      "y": 0.4846
+    },
+    {
+      "id": "leg-26539",
+      "name": "Judith Warnick",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 13,
+      "appointed": false,
+      "weighted_degree": 146.0,
+      "betweenness": 0.0153,
+      "x": 0.7534,
+      "y": 0.5827
+    },
+    {
+      "id": "leg-11467",
+      "name": "Tom Dent",
+      "party": "R",
+      "chamber": "House",
+      "district": 13,
+      "appointed": false,
+      "weighted_degree": 58.0,
+      "betweenness": 0.0136,
+      "x": 0.6997,
+      "y": 0.7162
+    },
+    {
+      "id": "leg-1138",
+      "name": "Alex Ybarra",
+      "party": "R",
+      "chamber": "House",
+      "district": 13,
+      "appointed": false,
+      "weighted_degree": 95.0,
+      "betweenness": 9e-05,
+      "x": 0.7271,
+      "y": 0.7373
+    },
+    {
+      "id": "leg-1123",
+      "name": "Curtis King",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 14,
+      "appointed": false,
+      "weighted_degree": 219.0,
+      "betweenness": 0.12244,
+      "x": 0.7676,
+      "y": 0.6592
+    },
+    {
+      "id": "leg-24049",
+      "name": "Gloria Mendoza",
+      "party": "R",
+      "chamber": "House",
+      "district": 14,
+      "appointed": false,
+      "weighted_degree": 61.0,
+      "betweenness": 0.0,
+      "x": 0.7421,
+      "y": 0.7997
+    },
+    {
+      "id": "leg-3708",
+      "name": "Deb Manjarrez",
+      "party": "R",
+      "chamber": "House",
+      "district": 14,
+      "appointed": false,
+      "weighted_degree": 62.0,
+      "betweenness": 0.00066,
+      "x": 0.7249,
+      "y": 0.8012
+    },
+    {
+      "id": "leg-31599",
+      "name": "Nikki Torres",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 15,
+      "appointed": false,
+      "weighted_degree": 81.0,
+      "betweenness": 0.0,
+      "x": 0.7327,
+      "y": 0.6506
+    },
+    {
+      "id": "leg-967",
+      "name": "Chris Corry",
+      "party": "R",
+      "chamber": "House",
+      "district": 15,
+      "appointed": false,
+      "weighted_degree": 163.0,
+      "betweenness": 0.01171,
+      "x": 0.759,
+      "y": 0.6993
+    },
+    {
+      "id": "leg-324",
+      "name": "Jeremie Dufault",
+      "party": "R",
+      "chamber": "House",
+      "district": 15,
+      "appointed": false,
+      "weighted_degree": 69.0,
+      "betweenness": 0.0,
+      "x": 0.735,
+      "y": 0.6158
+    },
+    {
+      "id": "leg-7744",
+      "name": "Perry Dozier",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 16,
+      "appointed": false,
+      "weighted_degree": 108.0,
+      "betweenness": 0.0086,
+      "x": 0.743,
+      "y": 0.6705
+    },
+    {
+      "id": "leg-30516",
+      "name": "Mark Klicker",
+      "party": "R",
+      "chamber": "House",
+      "district": 16,
+      "appointed": false,
+      "weighted_degree": 56.0,
+      "betweenness": 0.0,
+      "x": 0.8092,
+      "y": 0.7207
+    },
+    {
+      "id": "leg-25246",
+      "name": "Skyler Rude",
+      "party": "R",
+      "chamber": "House",
+      "district": 16,
+      "appointed": false,
+      "weighted_degree": 86.0,
+      "betweenness": 0.00028,
+      "x": 0.7215,
+      "y": 0.6445
+    },
+    {
+      "id": "leg-32216",
+      "name": "Paul Harris",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 17,
+      "appointed": false,
+      "weighted_degree": 174.0,
+      "betweenness": 0.01313,
+      "x": 0.7686,
+      "y": 0.624
+    },
+    {
+      "id": "leg-16723",
+      "name": "Kevin Waters",
+      "party": "R",
+      "chamber": "House",
+      "district": 17,
+      "appointed": false,
+      "weighted_degree": 76.0,
+      "betweenness": 0.0,
+      "x": 0.8194,
+      "y": 0.7324
+    },
+    {
+      "id": "leg-31136",
+      "name": "David Stuebe",
+      "party": "R",
+      "chamber": "House",
+      "district": 17,
+      "appointed": false,
+      "weighted_degree": 51.0,
+      "betweenness": 0.0,
+      "x": 0.6985,
+      "y": 0.6702
+    },
+    {
+      "id": "leg-1518",
+      "name": "Adrian Cortes",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 18,
+      "appointed": false,
+      "weighted_degree": 48.0,
+      "betweenness": 9e-05,
+      "x": 0.765,
+      "y": 0.2632
+    },
+    {
+      "id": "leg-7195",
+      "name": "Stephanie McClintock",
+      "party": "R",
+      "chamber": "House",
+      "district": 18,
+      "appointed": false,
+      "weighted_degree": 107.0,
+      "betweenness": 0.01436,
+      "x": 0.7823,
+      "y": 0.7786
+    },
+    {
+      "id": "leg-1748",
+      "name": "John Ley",
+      "party": "R",
+      "chamber": "House",
+      "district": 18,
+      "appointed": false,
+      "weighted_degree": 1.0,
+      "betweenness": 0.0,
+      "x": 0.77,
+      "y": 1.0
+    },
+    {
+      "id": "leg-30745",
+      "name": "Jeff Wilson",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 19,
+      "appointed": false,
+      "weighted_degree": 59.0,
+      "betweenness": 0.0,
+      "x": 0.7594,
+      "y": 0.8092
+    },
+    {
+      "id": "leg-885",
+      "name": "Jim Walsh",
+      "party": "R",
+      "chamber": "House",
+      "district": 19,
+      "appointed": false,
+      "weighted_degree": 36.0,
+      "betweenness": 0.0,
+      "x": 0.7335,
+      "y": 0.8217
+    },
+    {
+      "id": "leg-829",
+      "name": "Joel McEntire",
+      "party": "R",
+      "chamber": "House",
+      "district": 19,
+      "appointed": false,
+      "weighted_degree": 20.0,
+      "betweenness": 0.0,
+      "x": 0.7605,
+      "y": 0.9606
+    },
+    {
+      "id": "leg-1080",
+      "name": "John Braun",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 20,
+      "appointed": false,
+      "weighted_degree": 239.0,
+      "betweenness": 0.1744,
+      "x": 0.8014,
+      "y": 0.6013
+    },
+    {
+      "id": "leg-1688",
+      "name": "Peter Abbarno",
+      "party": "R",
+      "chamber": "House",
+      "district": 20,
+      "appointed": false,
+      "weighted_degree": 121.0,
+      "betweenness": 0.0017,
+      "x": 0.8178,
+      "y": 0.433
+    },
+    {
+      "id": "leg-23902",
+      "name": "Ed Orcutt",
+      "party": "R",
+      "chamber": "House",
+      "district": 20,
+      "appointed": false,
+      "weighted_degree": 90.0,
+      "betweenness": 0.0,
+      "x": 0.8003,
+      "y": 0.435
+    },
+    {
+      "id": "leg-26669",
+      "name": "Marko Liias",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 21,
+      "appointed": false,
+      "weighted_degree": 168.0,
+      "betweenness": 0.05272,
+      "x": 0.8733,
+      "y": 0.4085
+    },
+    {
+      "id": "leg-159",
+      "name": "Strom Peterson",
+      "party": "D",
+      "chamber": "House",
+      "district": 21,
+      "appointed": false,
+      "weighted_degree": 52.0,
+      "betweenness": 0.0,
+      "x": 0.9189,
+      "y": 0.1688
+    },
+    {
+      "id": "leg-170",
+      "name": "Lillian Ortiz-Self",
+      "party": "D",
+      "chamber": "House",
+      "district": 21,
+      "appointed": false,
+      "weighted_degree": 57.0,
+      "betweenness": 0.0,
+      "x": 0.8814,
+      "y": 0.1979
+    },
+    {
+      "id": "leg-30382",
+      "name": "Jessica Bateman",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 22,
+      "appointed": false,
+      "weighted_degree": 109.0,
+      "betweenness": 0.02324,
+      "x": 0.9605,
+      "y": 0.4674
+    },
+    {
+      "id": "leg-30353",
+      "name": "Beth Doglio",
+      "party": "D",
+      "chamber": "House",
+      "district": 22,
+      "appointed": false,
+      "weighted_degree": 77.0,
+      "betweenness": 0.00085,
+      "x": 0.8348,
+      "y": 0.4242
+    },
+    {
+      "id": "leg-1977",
+      "name": "Lisa Parshley",
+      "party": "D",
+      "chamber": "House",
+      "district": 22,
+      "appointed": false,
+      "weighted_degree": 40.0,
+      "betweenness": 0.0,
+      "x": 0.9754,
+      "y": 0.4787
+    },
+    {
+      "id": "leg-30401",
+      "name": "Drew Hansen",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 23,
+      "appointed": false,
+      "weighted_degree": 59.0,
+      "betweenness": 0.0,
+      "x": 0.8471,
+      "y": 0.0869
+    },
+    {
+      "id": "leg-29559",
+      "name": "Tarra Simmons",
+      "party": "D",
+      "chamber": "House",
+      "district": 23,
+      "appointed": false,
+      "weighted_degree": 61.0,
+      "betweenness": 0.0,
+      "x": 0.9745,
+      "y": 0.2597
+    },
+    {
+      "id": "leg-38327",
+      "name": "Greg Nance",
+      "party": "D",
+      "chamber": "House",
+      "district": 23,
+      "appointed": false,
+      "weighted_degree": 49.0,
+      "betweenness": 0.0,
+      "x": 0.8011,
+      "y": 0.329
+    },
+    {
+      "id": "leg-30363",
+      "name": "Mike Chapman",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 24,
+      "appointed": false,
+      "weighted_degree": 191.0,
+      "betweenness": 0.0239,
+      "x": 0.8159,
+      "y": 0.2816
+    },
+    {
+      "id": "leg-43279",
+      "name": "Adam Bernbaum",
+      "party": "D",
+      "chamber": "House",
+      "district": 24,
+      "appointed": false,
+      "weighted_degree": 77.0,
+      "betweenness": 0.00047,
+      "x": 0.7665,
+      "y": 0.408
+    },
+    {
+      "id": "leg-774",
+      "name": "Steve Tharinger",
+      "party": "D",
+      "chamber": "House",
+      "district": 24,
+      "appointed": false,
+      "weighted_degree": 117.0,
+      "betweenness": 0.00019,
+      "x": 0.8422,
+      "y": 0.2321
+    },
+    {
+      "id": "leg-25639",
+      "name": "Chris Gildon",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 25,
+      "appointed": false,
+      "weighted_degree": 152.0,
+      "betweenness": 0.0086,
+      "x": 0.7867,
+      "y": 0.7159
+    },
+    {
+      "id": "leg-1347",
+      "name": "Michael Keaton",
+      "party": "R",
+      "chamber": "House",
+      "district": 25,
+      "appointed": false,
+      "weighted_degree": 29.0,
+      "betweenness": 0.0,
+      "x": 0.8147,
+      "y": 0.856
+    },
+    {
+      "id": "leg-2195",
+      "name": "Cyndy Jacobsen",
+      "party": "R",
+      "chamber": "House",
+      "district": 25,
+      "appointed": false,
+      "weighted_degree": 53.0,
+      "betweenness": 0.0,
+      "x": 0.8003,
+      "y": 0.8087
+    },
+    {
+      "id": "leg-2688",
+      "name": "Deb Krishnadasan",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 26,
+      "appointed": false,
+      "weighted_degree": 98.0,
+      "betweenness": 0.01389,
+      "x": 0.892,
+      "y": 0.2453
+    },
+    {
+      "id": "leg-32322",
+      "name": "Adison Richards",
+      "party": "D",
+      "chamber": "House",
+      "district": 26,
+      "appointed": false,
+      "weighted_degree": 63.0,
+      "betweenness": 0.00161,
+      "x": 0.874,
+      "y": 0.2461
+    },
+    {
+      "id": "leg-585",
+      "name": "Michelle Caldier",
+      "party": "R",
+      "chamber": "House",
+      "district": 26,
+      "appointed": false,
+      "weighted_degree": 63.0,
+      "betweenness": 0.0,
+      "x": 0.7941,
+      "y": 0.7567
+    },
+    {
+      "id": "leg-25964",
+      "name": "Yasmin Trudeau",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 27,
+      "appointed": false,
+      "weighted_degree": 88.0,
+      "betweenness": 0.0153,
+      "x": 0.8329,
+      "y": 0.0989
+    },
+    {
+      "id": "leg-22",
+      "name": "Laurie Jinkins",
+      "party": "D",
+      "chamber": "House",
+      "district": 27,
+      "appointed": false,
+      "weighted_degree": 189.0,
+      "betweenness": 0.11866,
+      "x": 0.833,
+      "y": 0.1991
+    },
+    {
+      "id": "leg-30397",
+      "name": "Jake Fey",
+      "party": "D",
+      "chamber": "House",
+      "district": 27,
+      "appointed": false,
+      "weighted_degree": 155.0,
+      "betweenness": 0.02456,
+      "x": 0.829,
+      "y": 0.3177
+    },
+    {
+      "id": "leg-11450",
+      "name": "T'wina Nobles",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 28,
+      "appointed": false,
+      "weighted_degree": 103.0,
+      "betweenness": 0.00368,
+      "x": 0.8064,
+      "y": 0.1265
+    },
+    {
+      "id": "leg-25649",
+      "name": "Mari Leavitt",
+      "party": "D",
+      "chamber": "House",
+      "district": 28,
+      "appointed": false,
+      "weighted_degree": 146.0,
+      "betweenness": 0.0325,
+      "x": 0.8283,
+      "y": 0.4628
+    },
+    {
+      "id": "leg-29831",
+      "name": "Dan Bronoske",
+      "party": "D",
+      "chamber": "House",
+      "district": 28,
+      "appointed": false,
+      "weighted_degree": 117.0,
+      "betweenness": 0.01512,
+      "x": 0.9428,
+      "y": 0.223
+    },
+    {
+      "id": "leg-27399",
+      "name": "Steve Conway",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 29,
+      "appointed": false,
+      "weighted_degree": 91.0,
+      "betweenness": 0.00019,
+      "x": 0.7862,
+      "y": 0.6344
+    },
+    {
+      "id": "leg-30274",
+      "name": "Melanie Morgan",
+      "party": "D",
+      "chamber": "House",
+      "district": 29,
+      "appointed": false,
+      "weighted_degree": 67.0,
+      "betweenness": 0.00198,
+      "x": 0.9658,
+      "y": 0.4949
+    },
+    {
+      "id": "leg-26031",
+      "name": "Sharlett Mena",
+      "party": "D",
+      "chamber": "House",
+      "district": 29,
+      "appointed": false,
+      "weighted_degree": 71.0,
+      "betweenness": 0.0,
+      "x": 0.819,
+      "y": 0.0941
+    },
+    {
+      "id": "leg-508",
+      "name": "Claire Wilson",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 30,
+      "appointed": false,
+      "weighted_degree": 102.0,
+      "betweenness": 0.00964,
+      "x": 0.8654,
+      "y": 0.3443
+    },
+    {
+      "id": "leg-1288",
+      "name": "Jamila E. Taylor",
+      "party": "D",
+      "chamber": "House",
+      "district": 30,
+      "appointed": false,
+      "weighted_degree": 77.0,
+      "betweenness": 0.00179,
+      "x": 0.9735,
+      "y": 0.4424
+    },
+    {
+      "id": "leg-636",
+      "name": "Kristine M. Reeves",
+      "party": "D",
+      "chamber": "House",
+      "district": 30,
+      "appointed": false,
+      "weighted_degree": 173.0,
+      "betweenness": 0.01228,
+      "x": 0.8309,
+      "y": 0.2561
+    },
+    {
+      "id": "leg-25019",
+      "name": "Philip D Fortunato",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 31,
+      "appointed": false,
+      "weighted_degree": 76.0,
+      "betweenness": 0.0,
+      "x": 0.738,
+      "y": 0.5935
+    },
+    {
+      "id": "leg-25525",
+      "name": "Drew Stokesbary",
+      "party": "R",
+      "chamber": "House",
+      "district": 31,
+      "appointed": false,
+      "weighted_degree": 217.0,
+      "betweenness": 0.07907,
+      "x": 0.7802,
+      "y": 0.6108
+    },
+    {
+      "id": "leg-26484",
+      "name": "Joshua Penner",
+      "party": "R",
+      "chamber": "House",
+      "district": 31,
+      "appointed": false,
+      "weighted_degree": 34.0,
+      "betweenness": 0.0,
+      "x": 0.7542,
+      "y": 0.8874
+    },
+    {
+      "id": "leg-877",
+      "name": "Jesse Salomon",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 32,
+      "appointed": false,
+      "weighted_degree": 114.0,
+      "betweenness": 0.00567,
+      "x": 0.8042,
+      "y": 0.4855
+    },
+    {
+      "id": "leg-30421",
+      "name": "Cindy Ryu",
+      "party": "D",
+      "chamber": "House",
+      "district": 32,
+      "appointed": false,
+      "weighted_degree": 93.0,
+      "betweenness": 0.0,
+      "x": 0.8106,
+      "y": 0.2057
+    },
+    {
+      "id": "leg-30396",
+      "name": "Lauren Davis",
+      "party": "D",
+      "chamber": "House",
+      "district": 32,
+      "appointed": false,
+      "weighted_degree": 37.0,
+      "betweenness": 0.0,
+      "x": 0.8618,
+      "y": 0.1801
+    },
+    {
+      "id": "leg-523",
+      "name": "Tina L. Orwall",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 33,
+      "appointed": false,
+      "weighted_degree": 88.0,
+      "betweenness": 0.00085,
+      "x": 0.9607,
+      "y": 0.2061
+    },
+    {
+      "id": "leg-48343",
+      "name": "Edwin Obras",
+      "party": "D",
+      "chamber": "House",
+      "district": 33,
+      "appointed": false,
+      "weighted_degree": 49.0,
+      "betweenness": 0.00142,
+      "x": 0.9066,
+      "y": 0.2986
+    },
+    {
+      "id": "leg-520",
+      "name": "Mia Su-Ling Gregerson",
+      "party": "D",
+      "chamber": "House",
+      "district": 33,
+      "appointed": false,
+      "weighted_degree": 65.0,
+      "betweenness": 0.00416,
+      "x": 0.8417,
+      "y": 0.5345
+    },
+    {
+      "id": "leg-32641",
+      "name": "Emily Alvarado",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 34,
+      "appointed": false,
+      "weighted_degree": 35.0,
+      "betweenness": 0.0,
+      "x": 0.8768,
+      "y": 0.1084
+    },
+    {
+      "id": "leg-5063",
+      "name": "Brianna K. Thomas",
+      "party": "D",
+      "chamber": "House",
+      "district": 34,
+      "appointed": false,
+      "weighted_degree": 25.0,
+      "betweenness": 0.0,
+      "x": 0.9712,
+      "y": 0.0492
+    },
+    {
+      "id": "leg-519",
+      "name": "Joe Fitzgibbon",
+      "party": "D",
+      "chamber": "House",
+      "district": 34,
+      "appointed": false,
+      "weighted_degree": 194.0,
+      "betweenness": 0.06368,
+      "x": 0.8186,
+      "y": 0.5128
+    },
+    {
+      "id": "leg-821",
+      "name": "Drew C. MacEwen",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 35,
+      "appointed": false,
+      "weighted_degree": 117.0,
+      "betweenness": 0.01285,
+      "x": 0.7776,
+      "y": 0.4776
+    },
+    {
+      "id": "leg-30310",
+      "name": "Dan Griffey",
+      "party": "R",
+      "chamber": "House",
+      "district": 35,
+      "appointed": false,
+      "weighted_degree": 68.0,
+      "betweenness": 0.0034,
+      "x": 0.7502,
+      "y": 0.4439
+    },
+    {
+      "id": "leg-4477",
+      "name": "Travis Couture",
+      "party": "R",
+      "chamber": "House",
+      "district": 35,
+      "appointed": false,
+      "weighted_degree": 77.0,
+      "betweenness": 0.00113,
+      "x": 0.7555,
+      "y": 0.4631
+    },
+    {
+      "id": "leg-449",
+      "name": "Noel Frame",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 36,
+      "appointed": false,
+      "weighted_degree": 98.0,
+      "betweenness": 0.00057,
+      "x": 0.857,
+      "y": 0.4623
+    },
+    {
+      "id": "leg-32436",
+      "name": "Julia Reed",
       "party": "D",
       "chamber": "House",
       "district": 36,
-      "degree": 2,
+      "appointed": false,
+      "weighted_degree": 54.0,
       "betweenness": 0.0,
-      "eigenvector": 0.0,
-      "community": 0,
-      "x": 40.0,
+      "x": 0.9036,
+      "y": 0.3954
+    },
+    {
+      "id": "leg-30399",
+      "name": "Liz Berry",
+      "party": "D",
+      "chamber": "House",
+      "district": 36,
+      "appointed": false,
+      "weighted_degree": 98.0,
+      "betweenness": 0.00227,
+      "x": 0.8195,
+      "y": 0.1562
+    },
+    {
+      "id": "leg-542",
+      "name": "Rebecca J. Saldana",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 37,
+      "appointed": false,
+      "weighted_degree": 95.0,
+      "betweenness": 0.00784,
+      "x": 0.8933,
+      "y": 0.2769
+    },
+    {
+      "id": "leg-476",
+      "name": "Sharon Tomiko Santos",
+      "party": "D",
+      "chamber": "House",
+      "district": 37,
+      "appointed": false,
+      "weighted_degree": 71.0,
+      "betweenness": 0.00019,
+      "x": 0.7217,
+      "y": 0.7101
+    },
+    {
+      "id": "leg-32715",
+      "name": "Chipalo Street",
+      "party": "D",
+      "chamber": "House",
+      "district": 37,
+      "appointed": false,
+      "weighted_degree": 76.0,
+      "betweenness": 0.0,
+      "x": 0.8091,
+      "y": 0.0929
+    },
+    {
+      "id": "leg-48586",
+      "name": "June Robinson",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 38,
+      "appointed": false,
+      "weighted_degree": 128.0,
+      "betweenness": 0.00425,
+      "x": 0.8751,
+      "y": 0.3253
+    },
+    {
+      "id": "leg-32501",
+      "name": "Julio Cortes",
+      "party": "D",
+      "chamber": "House",
+      "district": 38,
+      "appointed": false,
+      "weighted_degree": 73.0,
+      "betweenness": 0.00028,
+      "x": 0.9668,
+      "y": 0.4518
+    },
+    {
+      "id": "leg-30709",
+      "name": "Mary Fosse",
+      "party": "D",
+      "chamber": "House",
+      "district": 38,
+      "appointed": false,
+      "weighted_degree": 62.0,
+      "betweenness": 9e-05,
+      "x": 0.958,
+      "y": 0.1423
+    },
+    {
+      "id": "leg-25532",
+      "name": "Keith L. Wagoner",
+      "party": "R",
+      "chamber": "Senate",
+      "district": 39,
+      "appointed": false,
+      "weighted_degree": 50.0,
+      "betweenness": 0.0,
+      "x": 0.7212,
+      "y": 0.5645
+    },
+    {
+      "id": "leg-1062",
+      "name": "Sam Low",
+      "party": "R",
+      "chamber": "House",
+      "district": 39,
+      "appointed": false,
+      "weighted_degree": 113.0,
+      "betweenness": 0.01568,
+      "x": 0.7197,
+      "y": 0.4959
+    },
+    {
+      "id": "leg-30374",
+      "name": "Carolyn Eslick",
+      "party": "R",
+      "chamber": "House",
+      "district": 39,
+      "appointed": false,
+      "weighted_degree": 40.0,
+      "betweenness": 0.00019,
+      "x": 0.6787,
+      "y": 0.5459
+    },
+    {
+      "id": "leg-30265",
+      "name": "Lovelett, Elizabeth P",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 40,
+      "appointed": false,
+      "weighted_degree": 86.0,
+      "betweenness": 0.00652,
+      "x": 0.8991,
+      "y": 0.4997
+    },
+    {
+      "id": "leg-919",
+      "name": "Debra Lekanoff",
+      "party": "D",
+      "chamber": "House",
+      "district": 40,
+      "appointed": false,
+      "weighted_degree": 53.0,
+      "betweenness": 0.0,
+      "x": 0.9402,
+      "y": 0.1659
+    },
+    {
+      "id": "leg-30420",
+      "name": "Alex Ramel",
+      "party": "D",
+      "chamber": "House",
+      "district": 40,
+      "appointed": false,
+      "weighted_degree": 59.0,
+      "betweenness": 0.0,
+      "x": 0.8226,
+      "y": 0.0724
+    },
+    {
+      "id": "leg-30266",
+      "name": "Lisa Wellman",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 41,
+      "appointed": false,
+      "weighted_degree": 92.0,
+      "betweenness": 9e-05,
+      "x": 0.8219,
+      "y": 0.5578
+    },
+    {
+      "id": "leg-1380",
+      "name": "Janice Zahn",
+      "party": "D",
+      "chamber": "House",
+      "district": 41,
+      "appointed": false,
+      "weighted_degree": 64.0,
+      "betweenness": 0.0,
+      "x": 0.9419,
+      "y": 0.1287
+    },
+    {
+      "id": "leg-30272",
+      "name": "My-Linh Thai",
+      "party": "D",
+      "chamber": "House",
+      "district": 41,
+      "appointed": false,
+      "weighted_degree": 83.0,
+      "betweenness": 0.00246,
+      "x": 0.9363,
+      "y": 0.3099
+    },
+    {
+      "id": "leg-977",
+      "name": "Sharon Shewmake",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 42,
+      "appointed": false,
+      "weighted_degree": 77.0,
+      "betweenness": 0.0188,
+      "x": 0.9142,
+      "y": 0.3508
+    },
+    {
+      "id": "leg-48810",
+      "name": "Alicia Rule",
+      "party": "D",
+      "chamber": "House",
+      "district": 42,
+      "appointed": false,
+      "weighted_degree": 151.0,
+      "betweenness": 0.00472,
+      "x": 0.8249,
+      "y": 0.2214
+    },
+    {
+      "id": "leg-32291",
+      "name": "Joe Timmons",
+      "party": "D",
+      "chamber": "House",
+      "district": 42,
+      "appointed": false,
+      "weighted_degree": 134.0,
+      "betweenness": 0.02154,
+      "x": 0.8393,
+      "y": 0.1531
+    },
+    {
+      "id": "leg-26712",
+      "name": "Jamie Pedersen",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 43,
+      "appointed": false,
+      "weighted_degree": 118.0,
+      "betweenness": 0.00321,
+      "x": 0.8154,
+      "y": 0.4643
+    },
+    {
+      "id": "leg-30402",
+      "name": "Nicole Macri",
+      "party": "D",
+      "chamber": "House",
+      "district": 43,
+      "appointed": false,
+      "weighted_degree": 100.0,
+      "betweenness": 0.0154,
+      "x": 0.847,
+      "y": 0.2923
+    },
+    {
+      "id": "leg-1418",
+      "name": "Shaun Scott",
+      "party": "D",
+      "chamber": "House",
+      "district": 43,
+      "appointed": false,
+      "weighted_degree": 19.0,
+      "betweenness": 0.0,
+      "x": 0.8128,
       "y": 0.0
     },
     {
-      "id": "leg-1006",
-      "name": "Sample Representative F",
-      "party": "R",
+      "id": "leg-26449",
+      "name": "John Lovick",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 44,
+      "appointed": false,
+      "weighted_degree": 137.0,
+      "betweenness": 0.00897,
+      "x": 0.8535,
+      "y": 0.362
+    },
+    {
+      "id": "leg-1142",
+      "name": "Brandy Donaghy",
+      "party": "D",
       "chamber": "House",
-      "district": 36,
-      "degree": 4,
+      "district": 44,
+      "appointed": false,
+      "weighted_degree": 78.0,
+      "betweenness": 0.00255,
+      "x": 0.9563,
+      "y": 0.4458
+    },
+    {
+      "id": "leg-30386",
+      "name": "April Berg",
+      "party": "D",
+      "chamber": "House",
+      "district": 44,
+      "appointed": false,
+      "weighted_degree": 142.0,
+      "betweenness": 0.0615,
+      "x": 0.922,
+      "y": 0.2637
+    },
+    {
+      "id": "leg-572",
+      "name": "Manka Dhingra",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 45,
+      "appointed": false,
+      "weighted_degree": 118.0,
+      "betweenness": 0.03703,
+      "x": 0.934,
+      "y": 0.4633
+    },
+    {
+      "id": "leg-570",
+      "name": "Roger Goodman",
+      "party": "D",
+      "chamber": "House",
+      "district": 45,
+      "appointed": false,
+      "weighted_degree": 47.0,
       "betweenness": 0.0,
-      "eigenvector": 0.0,
-      "community": 1,
-      "x": 50.0,
-      "y": 0.0
+      "x": 0.8558,
+      "y": 0.5715
+    },
+    {
+      "id": "leg-569",
+      "name": "Larry Springer",
+      "party": "D",
+      "chamber": "House",
+      "district": 45,
+      "appointed": false,
+      "weighted_degree": 186.0,
+      "betweenness": 0.03335,
+      "x": 0.8143,
+      "y": 0.3224
+    },
+    {
+      "id": "leg-502",
+      "name": "Javier Valdez",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 46,
+      "appointed": false,
+      "weighted_degree": 83.0,
+      "betweenness": 0.00246,
+      "x": 0.9098,
+      "y": 0.4239
+    },
+    {
+      "id": "leg-25519",
+      "name": "Gerry Pollet",
+      "party": "D",
+      "chamber": "House",
+      "district": 46,
+      "appointed": false,
+      "weighted_degree": 26.0,
+      "betweenness": 0.0,
+      "x": 0.9334,
+      "y": 0.3552
+    },
+    {
+      "id": "leg-32316",
+      "name": "Darya Farivar",
+      "party": "D",
+      "chamber": "House",
+      "district": 46,
+      "appointed": false,
+      "weighted_degree": 28.0,
+      "betweenness": 0.0,
+      "x": 1.0,
+      "y": 0.1502
+    },
+    {
+      "id": "leg-1963",
+      "name": "Claudia Kauffman",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 47,
+      "appointed": false,
+      "weighted_degree": 57.0,
+      "betweenness": 0.00113,
+      "x": 0.9319,
+      "y": 0.1943
+    },
+    {
+      "id": "leg-1083",
+      "name": "Debra Jean Entenman",
+      "party": "D",
+      "chamber": "House",
+      "district": 47,
+      "appointed": false,
+      "weighted_degree": 45.0,
+      "betweenness": 0.0,
+      "x": 0.7717,
+      "y": 0.3575
+    },
+    {
+      "id": "leg-32620",
+      "name": "Chris Stearns",
+      "party": "D",
+      "chamber": "House",
+      "district": 47,
+      "appointed": false,
+      "weighted_degree": 67.0,
+      "betweenness": 0.00028,
+      "x": 0.9614,
+      "y": 0.165
+    },
+    {
+      "id": "leg-30311",
+      "name": "Vandana Slatter",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 48,
+      "appointed": false,
+      "weighted_degree": 119.0,
+      "betweenness": 0.03505,
+      "x": 0.9508,
+      "y": 0.177
+    },
+    {
+      "id": "leg-35614",
+      "name": "Osman Salahuddin",
+      "party": "D",
+      "chamber": "House",
+      "district": 48,
+      "appointed": false,
+      "weighted_degree": 103.0,
+      "betweenness": 0.00727,
+      "x": 0.8541,
+      "y": 0.4003
+    },
+    {
+      "id": "leg-861",
+      "name": "Amy Walen",
+      "party": "D",
+      "chamber": "House",
+      "district": 48,
+      "appointed": false,
+      "weighted_degree": 173.0,
+      "betweenness": 0.01852,
+      "x": 0.7728,
+      "y": 0.569
+    },
+    {
+      "id": "leg-1105",
+      "name": "Annette Cleveland",
+      "party": "D",
+      "chamber": "Senate",
+      "district": 49,
+      "appointed": false,
+      "weighted_degree": 212.0,
+      "betweenness": 0.06547,
+      "x": 0.8127,
+      "y": 0.6312
+    },
+    {
+      "id": "leg-433",
+      "name": "Sharon Wylie",
+      "party": "D",
+      "chamber": "House",
+      "district": 49,
+      "appointed": false,
+      "weighted_degree": 55.0,
+      "betweenness": 0.00057,
+      "x": 0.8318,
+      "y": 0.6998
+    },
+    {
+      "id": "leg-452",
+      "name": "Monica Jurado Stonier",
+      "party": "D",
+      "chamber": "House",
+      "district": 49,
+      "appointed": false,
+      "weighted_degree": 136.0,
+      "betweenness": 0.00973,
+      "x": 0.8677,
+      "y": 0.4539
     }
   ],
   "edges": [
     {
-      "source": "leg-1001",
-      "target": "leg-1002",
-      "score": 1,
-      "shared_donors": 1
+      "source": "leg-1062",
+      "target": "leg-1083",
+      "score": 0.6284,
+      "shared_donors": 24
     },
     {
-      "source": "leg-1001",
-      "target": "leg-1003",
-      "score": 1,
-      "shared_donors": 1
+      "source": "leg-1062",
+      "target": "leg-30374",
+      "score": 3.5278,
+      "shared_donors": 26
     },
     {
-      "source": "leg-1001",
-      "target": "leg-1004",
-      "score": 1,
-      "shared_donors": 1
+      "source": "leg-1062",
+      "target": "leg-861",
+      "score": 2.032,
+      "shared_donors": 50
     },
     {
-      "source": "leg-1001",
-      "target": "leg-1005",
-      "score": 2,
+      "source": "leg-1066",
+      "target": "leg-25525",
+      "score": 0.77,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-1066",
+      "target": "leg-25639",
+      "score": 0.7695,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-1066",
+      "target": "leg-26712",
+      "score": 0.7713,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-1066",
+      "target": "leg-476",
+      "score": 1.7466,
+      "shared_donors": 20
+    },
+    {
+      "source": "leg-1066",
+      "target": "leg-519",
+      "score": 1.2132,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-1066",
+      "target": "leg-861",
+      "score": 1.1771,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-1105",
+      "score": 7.8128,
+      "shared_donors": 116
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-1347",
+      "score": 0.6181,
+      "shared_donors": 20
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-1688",
+      "score": 2.3291,
+      "shared_donors": 65
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-2195",
+      "score": 0.9955,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-23902",
+      "score": 2.0718,
+      "shared_donors": 52
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-25019",
+      "score": 1.8556,
+      "shared_donors": 40
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-25519",
+      "score": 0.5339,
+      "shared_donors": 4
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-25525",
+      "score": 9.3422,
+      "shared_donors": 145
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-25639",
+      "score": 3.8876,
+      "shared_donors": 96
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-25649",
+      "score": 2.7281,
+      "shared_donors": 73
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-26484",
+      "score": 1.4752,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-26669",
+      "score": 4.5188,
+      "shared_donors": 71
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-26712",
+      "score": 2.6086,
+      "shared_donors": 59
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-27399",
+      "score": 1.9537,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-30266",
+      "score": 1.8738,
+      "shared_donors": 54
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-30386",
+      "score": 3.1351,
+      "shared_donors": 65
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-35614",
+      "score": 1.5201,
+      "shared_donors": 45
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-452",
+      "score": 3.5435,
+      "shared_donors": 57
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-476",
+      "score": 1.2656,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-519",
+      "score": 5.6437,
+      "shared_donors": 105
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-569",
+      "score": 3.7146,
+      "shared_donors": 81
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-572",
+      "score": 2.5696,
+      "shared_donors": 42
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-585",
+      "score": 1.8298,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-821",
+      "score": 2.4894,
+      "shared_donors": 54
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-861",
+      "score": 3.8136,
+      "shared_donors": 91
+    },
+    {
+      "source": "leg-1080",
+      "target": "leg-877",
+      "score": 2.3473,
+      "shared_donors": 53
+    },
+    {
+      "source": "leg-1093",
+      "target": "leg-1080",
+      "score": 2.7525,
+      "shared_donors": 69
+    },
+    {
+      "source": "leg-1093",
+      "target": "leg-1105",
+      "score": 2.7372,
+      "shared_donors": 66
+    },
+    {
+      "source": "leg-1093",
+      "target": "leg-1123",
+      "score": 4.7688,
+      "shared_donors": 79
+    },
+    {
+      "source": "leg-1093",
+      "target": "leg-1138",
+      "score": 2.1076,
+      "shared_donors": 50
+    },
+    {
+      "source": "leg-1093",
+      "target": "leg-11467",
+      "score": 2.8143,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-1093",
+      "target": "leg-26539",
+      "score": 2.3309,
+      "shared_donors": 58
+    },
+    {
+      "source": "leg-1093",
+      "target": "leg-27399",
+      "score": 2.2674,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-1093",
+      "target": "leg-29571",
+      "score": 2.8436,
+      "shared_donors": 74
+    },
+    {
+      "source": "leg-1093",
+      "target": "leg-32216",
+      "score": 2.6912,
+      "shared_donors": 66
+    },
+    {
+      "source": "leg-1093",
+      "target": "leg-35614",
+      "score": 2.0387,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-1093",
+      "target": "leg-3708",
+      "score": 1.2781,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-1093",
+      "target": "leg-570",
+      "score": 0.8054,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-1105",
+      "target": "leg-433",
+      "score": 3.6426,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-1105",
+      "target": "leg-452",
+      "score": 3.8147,
+      "shared_donors": 65
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-1062",
+      "score": 2.441,
+      "shared_donors": 58
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-1080",
+      "score": 5.4618,
+      "shared_donors": 115
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-1105",
+      "score": 5.1276,
+      "shared_donors": 100
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-1347",
+      "score": 0.6795,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-16723",
+      "score": 1.4332,
+      "shared_donors": 48
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-2195",
+      "score": 1.0449,
+      "shared_donors": 34
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-24049",
+      "score": 2.3786,
+      "shared_donors": 47
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-25019",
+      "score": 2.4283,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-25246",
+      "score": 2.2453,
+      "shared_donors": 50
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-25525",
+      "score": 5.158,
+      "shared_donors": 107
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-25639",
+      "score": 3.3827,
+      "shared_donors": 87
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-25649",
+      "score": 3.1252,
+      "shared_donors": 62
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-27399",
+      "score": 2.0047,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-30266",
+      "score": 1.4987,
+      "shared_donors": 48
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-30310",
+      "score": 1.1752,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-30353",
+      "score": 1.5194,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-30397",
+      "score": 4.3458,
+      "shared_donors": 66
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-31599",
+      "score": 2.0581,
+      "shared_donors": 50
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-32216",
+      "score": 3.9368,
+      "shared_donors": 91
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-324",
+      "score": 4.1497,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-3708",
+      "score": 2.0207,
+      "shared_donors": 41
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-433",
+      "score": 1.1858,
+      "shared_donors": 29
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-476",
+      "score": 1.3859,
+      "shared_donors": 34
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-519",
+      "score": 4.4758,
+      "shared_donors": 88
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-520",
+      "score": 1.931,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-585",
+      "score": 2.0594,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-7195",
+      "score": 2.2613,
+      "shared_donors": 64
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-7744",
+      "score": 2.4315,
+      "shared_donors": 60
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-829",
+      "score": 0.6322,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-861",
+      "score": 4.3934,
+      "shared_donors": 84
+    },
+    {
+      "source": "leg-1123",
+      "target": "leg-885",
+      "score": 1.0587,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-1138",
+      "target": "leg-1080",
+      "score": 1.7698,
+      "shared_donors": 57
+    },
+    {
+      "source": "leg-1138",
+      "target": "leg-25246",
+      "score": 1.6105,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-1138",
+      "target": "leg-25525",
+      "score": 4.0796,
+      "shared_donors": 66
+    },
+    {
+      "source": "leg-1138",
+      "target": "leg-30374",
+      "score": 1.2835,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-1138",
+      "target": "leg-31136",
+      "score": 1.5512,
+      "shared_donors": 20
+    },
+    {
+      "source": "leg-1138",
+      "target": "leg-32216",
+      "score": 1.8297,
+      "shared_donors": 52
+    },
+    {
+      "source": "leg-1138",
+      "target": "leg-570",
+      "score": 0.8525,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-1138",
+      "target": "leg-829",
+      "score": 0.4433,
+      "shared_donors": 16
+    },
+    {
+      "source": "leg-1138",
+      "target": "leg-885",
+      "score": 1.2465,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-1138",
+      "target": "leg-967",
+      "score": 1.8496,
+      "shared_donors": 55
+    },
+    {
+      "source": "leg-1142",
+      "target": "leg-572",
+      "score": 2.1051,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-11436",
+      "target": "leg-1093",
+      "score": 0.1425,
+      "shared_donors": 4
+    },
+    {
+      "source": "leg-11436",
+      "target": "leg-11467",
+      "score": 0.1067,
+      "shared_donors": 3
+    },
+    {
+      "source": "leg-11436",
+      "target": "leg-1518",
+      "score": 0.1099,
       "shared_donors": 2
     },
     {
-      "source": "leg-1001",
-      "target": "leg-1006",
-      "score": 1,
+      "source": "leg-11436",
+      "target": "leg-324",
+      "score": 0.1343,
+      "shared_donors": 3
+    },
+    {
+      "source": "leg-11436",
+      "target": "leg-4477",
+      "score": 0.1451,
+      "shared_donors": 4
+    },
+    {
+      "source": "leg-11436",
+      "target": "leg-476",
+      "score": 0.1067,
+      "shared_donors": 3
+    },
+    {
+      "source": "leg-11436",
+      "target": "leg-841",
+      "score": 0.1669,
+      "shared_donors": 5
+    },
+    {
+      "source": "leg-11436",
+      "target": "leg-967",
+      "score": 0.1669,
+      "shared_donors": 5
+    },
+    {
+      "source": "leg-11450",
+      "target": "leg-1418",
+      "score": 0.9922,
+      "shared_donors": 10
+    },
+    {
+      "source": "leg-11450",
+      "target": "leg-26031",
+      "score": 2.5721,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-11450",
+      "target": "leg-30399",
+      "score": 3.0189,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-11450",
+      "target": "leg-30421",
+      "score": 2.5251,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-11450",
+      "target": "leg-32291",
+      "score": 4.0364,
+      "shared_donors": 48
+    },
+    {
+      "source": "leg-11450",
+      "target": "leg-32641",
+      "score": 1.0262,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-11467",
+      "target": "leg-1123",
+      "score": 1.8353,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-11467",
+      "target": "leg-7744",
+      "score": 1.7063,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-1288",
+      "target": "leg-1142",
+      "score": 4.2088,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-1288",
+      "target": "leg-32316",
+      "score": 0.6809,
+      "shared_donors": 9
+    },
+    {
+      "source": "leg-1288",
+      "target": "leg-32501",
+      "score": 3.9649,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-1288",
+      "target": "leg-502",
+      "score": 1.11,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-1288",
+      "target": "leg-572",
+      "score": 4.2582,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-1288",
+      "target": "leg-636",
+      "score": 1.3735,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-1305",
+      "target": "leg-1380",
+      "score": 2.8125,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-1305",
+      "target": "leg-1963",
+      "score": 2.4214,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-1305",
+      "target": "leg-2688",
+      "score": 4.3602,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-1305",
+      "target": "leg-29831",
+      "score": 2.4,
+      "shared_donors": 29
+    },
+    {
+      "source": "leg-1305",
+      "target": "leg-30311",
+      "score": 7.8087,
+      "shared_donors": 58
+    },
+    {
+      "source": "leg-1305",
+      "target": "leg-30709",
+      "score": 2.7497,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-1305",
+      "target": "leg-32291",
+      "score": 2.0212,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-1305",
+      "target": "leg-48343",
+      "score": 1.9308,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-1305",
+      "target": "leg-5063",
+      "score": 1.7626,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-1305",
+      "target": "leg-508",
+      "score": 1.9917,
+      "shared_donors": 29
+    },
+    {
+      "source": "leg-1305",
+      "target": "leg-523",
+      "score": 1.6689,
+      "shared_donors": 29
+    },
+    {
+      "source": "leg-1305",
+      "target": "leg-919",
+      "score": 1.118,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-1347",
+      "target": "leg-2195",
+      "score": 0.7067,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-1347",
+      "target": "leg-25525",
+      "score": 1.0491,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-1380",
+      "target": "leg-1963",
+      "score": 1.5975,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-1380",
+      "target": "leg-30311",
+      "score": 3.0019,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-1380",
+      "target": "leg-32620",
+      "score": 1.4092,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-1518",
+      "target": "leg-11450",
+      "score": 0.8936,
+      "shared_donors": 14
+    },
+    {
+      "source": "leg-1518",
+      "target": "leg-1418",
+      "score": 0.6647,
+      "shared_donors": 5
+    },
+    {
+      "source": "leg-1518",
+      "target": "leg-32322",
+      "score": 1.4828,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-1518",
+      "target": "leg-43279",
+      "score": 0.9087,
+      "shared_donors": 14
+    },
+    {
+      "source": "leg-1518",
+      "target": "leg-433",
+      "score": 1.199,
+      "shared_donors": 9
+    },
+    {
+      "source": "leg-1518",
+      "target": "leg-877",
+      "score": 1.3955,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-159",
+      "target": "leg-1062",
+      "score": 1.1461,
+      "shared_donors": 12
+    },
+    {
+      "source": "leg-159",
+      "target": "leg-29831",
+      "score": 1.3617,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-159",
+      "target": "leg-30311",
+      "score": 1.73,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-159",
+      "target": "leg-30386",
+      "score": 3.3884,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-159",
+      "target": "leg-30709",
+      "score": 1.1975,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-159",
+      "target": "leg-48810",
+      "score": 1.611,
+      "shared_donors": 20
+    },
+    {
+      "source": "leg-159",
+      "target": "leg-523",
+      "score": 1.3228,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-159",
+      "target": "leg-919",
+      "score": 1.0317,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-16723",
+      "target": "leg-1080",
+      "score": 1.3079,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-16723",
+      "target": "leg-1105",
+      "score": 2.1557,
+      "shared_donors": 48
+    },
+    {
+      "source": "leg-16723",
+      "target": "leg-433",
+      "score": 1.1327,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-16723",
+      "target": "leg-519",
+      "score": 1.7528,
+      "shared_donors": 49
+    },
+    {
+      "source": "leg-16723",
+      "target": "leg-7195",
+      "score": 2.3478,
+      "shared_donors": 40
+    },
+    {
+      "source": "leg-16723",
+      "target": "leg-861",
+      "score": 1.4739,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-1688",
+      "target": "leg-1105",
+      "score": 2.06,
+      "shared_donors": 53
+    },
+    {
+      "source": "leg-1688",
+      "target": "leg-23902",
+      "score": 5.0774,
+      "shared_donors": 56
+    },
+    {
+      "source": "leg-1688",
+      "target": "leg-26669",
+      "score": 2.7602,
+      "shared_donors": 51
+    },
+    {
+      "source": "leg-1688",
+      "target": "leg-30310",
+      "score": 1.3059,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-1688",
+      "target": "leg-30363",
+      "score": 2.7527,
+      "shared_donors": 64
+    },
+    {
+      "source": "leg-1688",
+      "target": "leg-452",
+      "score": 2.0821,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-1688",
+      "target": "leg-48343",
+      "score": 1.1644,
+      "shared_donors": 7
+    },
+    {
+      "source": "leg-170",
+      "target": "leg-22",
+      "score": 2.0785,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-170",
+      "target": "leg-30401",
+      "score": 0.9039,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-170",
+      "target": "leg-30402",
+      "score": 0.9194,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-170",
+      "target": "leg-32291",
+      "score": 1.0172,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-170",
+      "target": "leg-32501",
+      "score": 1.1609,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-170",
+      "target": "leg-32620",
+      "score": 1.4282,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-170",
+      "target": "leg-519",
+      "score": 1.0128,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-1963",
+      "target": "leg-32620",
+      "score": 2.5405,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-1977",
+      "target": "leg-1142",
+      "score": 2.236,
+      "shared_donors": 16
+    },
+    {
+      "source": "leg-1977",
+      "target": "leg-1288",
+      "score": 1.9062,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-1977",
+      "target": "leg-30274",
+      "score": 0.9063,
+      "shared_donors": 12
+    },
+    {
+      "source": "leg-1977",
+      "target": "leg-32501",
+      "score": 1.9613,
+      "shared_donors": 20
+    },
+    {
+      "source": "leg-1977",
+      "target": "leg-502",
+      "score": 1.0698,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-1977",
+      "target": "leg-572",
+      "score": 2.3333,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-2195",
+      "target": "leg-1105",
+      "score": 0.9616,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-2195",
+      "target": "leg-25525",
+      "score": 1.8314,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-11450",
+      "score": 3.2383,
+      "shared_donors": 54
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-1380",
+      "score": 1.2936,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-26031",
+      "score": 2.6616,
+      "shared_donors": 44
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-30396",
+      "score": 1.5841,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-30397",
+      "score": 6.4311,
+      "shared_donors": 79
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-30399",
+      "score": 4.1679,
+      "shared_donors": 51
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-30402",
+      "score": 6.2642,
+      "shared_donors": 61
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-30420",
+      "score": 1.8491,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-30421",
+      "score": 2.1703,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-32291",
+      "score": 4.0375,
+      "shared_donors": 63
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-32641",
+      "score": 1.6196,
+      "shared_donors": 18
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-32715",
+      "score": 2.9798,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-452",
+      "score": 2.8953,
+      "shared_donors": 61
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-48586",
+      "score": 3.0069,
+      "shared_donors": 52
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-48810",
+      "score": 3.269,
+      "shared_donors": 65
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-569",
+      "score": 6.7028,
+      "shared_donors": 88
+    },
+    {
+      "source": "leg-22",
+      "target": "leg-636",
+      "score": 4.318,
+      "shared_donors": 71
+    },
+    {
+      "source": "leg-230",
+      "target": "leg-1080",
+      "score": 1.5895,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-230",
+      "target": "leg-1105",
+      "score": 1.7144,
+      "shared_donors": 48
+    },
+    {
+      "source": "leg-230",
+      "target": "leg-25525",
+      "score": 1.74,
+      "shared_donors": 45
+    },
+    {
+      "source": "leg-230",
+      "target": "leg-29571",
+      "score": 1.7162,
+      "shared_donors": 45
+    },
+    {
+      "source": "leg-230",
+      "target": "leg-38327",
+      "score": 0.9993,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-230",
+      "target": "leg-43279",
+      "score": 1.7651,
+      "shared_donors": 18
+    },
+    {
+      "source": "leg-230",
+      "target": "leg-508",
+      "score": 2.6684,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-230",
+      "target": "leg-519",
+      "score": 2.6507,
+      "shared_donors": 54
+    },
+    {
+      "source": "leg-230",
+      "target": "leg-520",
+      "score": 1.232,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-23902",
+      "target": "leg-25525",
+      "score": 1.8104,
+      "shared_donors": 50
+    },
+    {
+      "source": "leg-23902",
+      "target": "leg-30363",
+      "score": 2.5141,
+      "shared_donors": 42
+    },
+    {
+      "source": "leg-23902",
+      "target": "leg-569",
+      "score": 2.2016,
+      "shared_donors": 51
+    },
+    {
+      "source": "leg-23902",
+      "target": "leg-861",
+      "score": 2.026,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-24049",
+      "target": "leg-1080",
+      "score": 1.2682,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-24049",
+      "target": "leg-1105",
+      "score": 1.0754,
+      "shared_donors": 34
+    },
+    {
+      "source": "leg-24049",
+      "target": "leg-26484",
+      "score": 0.9222,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-24049",
+      "target": "leg-3708",
+      "score": 4.7201,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-24049",
+      "target": "leg-821",
+      "score": 1.3906,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-24049",
+      "target": "leg-967",
+      "score": 1.6558,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-25019",
+      "target": "leg-821",
+      "score": 1.4947,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-25019",
+      "target": "leg-861",
+      "score": 1.6022,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-25020",
+      "target": "leg-1062",
+      "score": 1.4362,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-25020",
+      "target": "leg-25525",
+      "score": 1.4969,
+      "shared_donors": 29
+    },
+    {
+      "source": "leg-25020",
+      "target": "leg-616",
+      "score": 1.9826,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-25020",
+      "target": "leg-861",
+      "score": 1.3104,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-25246",
+      "target": "leg-1080",
+      "score": 1.8122,
+      "shared_donors": 52
+    },
+    {
+      "source": "leg-25246",
+      "target": "leg-1083",
+      "score": 0.6825,
+      "shared_donors": 20
+    },
+    {
+      "source": "leg-25246",
+      "target": "leg-1105",
+      "score": 1.933,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-25246",
+      "target": "leg-25525",
+      "score": 2.5483,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-25246",
+      "target": "leg-32216",
+      "score": 1.6987,
+      "shared_donors": 44
+    },
+    {
+      "source": "leg-25401",
+      "target": "leg-159",
+      "score": 1.4731,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-25401",
+      "target": "leg-29831",
+      "score": 3.3213,
+      "shared_donors": 45
+    },
+    {
+      "source": "leg-25401",
+      "target": "leg-30363",
+      "score": 2.5364,
+      "shared_donors": 51
+    },
+    {
+      "source": "leg-25401",
+      "target": "leg-30386",
+      "score": 4.7605,
+      "shared_donors": 64
+    },
+    {
+      "source": "leg-25401",
+      "target": "leg-30421",
+      "score": 2.1468,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-25401",
+      "target": "leg-30709",
+      "score": 2.2561,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-25401",
+      "target": "leg-32620",
+      "score": 1.4313,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-25401",
+      "target": "leg-523",
+      "score": 2.3734,
+      "shared_donors": 34
+    },
+    {
+      "source": "leg-25401",
+      "target": "leg-569",
+      "score": 2.4711,
+      "shared_donors": 49
+    },
+    {
+      "source": "leg-25401",
+      "target": "leg-636",
+      "score": 2.3683,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-25401",
+      "target": "leg-919",
+      "score": 2.3691,
+      "shared_donors": 29
+    },
+    {
+      "source": "leg-25519",
+      "target": "leg-452",
+      "score": 1.1836,
+      "shared_donors": 9
+    },
+    {
+      "source": "leg-25525",
+      "target": "leg-1062",
+      "score": 2.2741,
+      "shared_donors": 54
+    },
+    {
+      "source": "leg-25525",
+      "target": "leg-1105",
+      "score": 5.8385,
+      "shared_donors": 108
+    },
+    {
+      "source": "leg-25525",
+      "target": "leg-25532",
+      "score": 1.8322,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-25525",
+      "target": "leg-30386",
+      "score": 3.142,
+      "shared_donors": 55
+    },
+    {
+      "source": "leg-25525",
+      "target": "leg-519",
+      "score": 4.8323,
+      "shared_donors": 99
+    },
+    {
+      "source": "leg-25525",
+      "target": "leg-570",
+      "score": 0.7875,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-25525",
+      "target": "leg-861",
+      "score": 4.3089,
+      "shared_donors": 95
+    },
+    {
+      "source": "leg-25532",
+      "target": "leg-1062",
+      "score": 0.9115,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-25532",
+      "target": "leg-1105",
+      "score": 1.0308,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-25532",
+      "target": "leg-26712",
+      "score": 0.9059,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-25635",
+      "target": "leg-1080",
+      "score": 1.3834,
+      "shared_donors": 47
+    },
+    {
+      "source": "leg-25635",
+      "target": "leg-1123",
+      "score": 1.4267,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-25635",
+      "target": "leg-1688",
+      "score": 1.5365,
+      "shared_donors": 40
+    },
+    {
+      "source": "leg-25635",
+      "target": "leg-29571",
+      "score": 1.5206,
+      "shared_donors": 48
+    },
+    {
+      "source": "leg-25635",
+      "target": "leg-30363",
+      "score": 1.3552,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-25635",
+      "target": "leg-30397",
+      "score": 1.6008,
+      "shared_donors": 42
+    },
+    {
+      "source": "leg-25635",
+      "target": "leg-32216",
+      "score": 1.3296,
+      "shared_donors": 40
+    },
+    {
+      "source": "leg-25639",
+      "target": "leg-1105",
+      "score": 3.2687,
+      "shared_donors": 82
+    },
+    {
+      "source": "leg-25639",
+      "target": "leg-1347",
+      "score": 1.2559,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-25639",
+      "target": "leg-2195",
+      "score": 1.2788,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-25639",
+      "target": "leg-25525",
+      "score": 3.5542,
+      "shared_donors": 92
+    },
+    {
+      "source": "leg-25639",
+      "target": "leg-30266",
+      "score": 1.6146,
+      "shared_donors": 42
+    },
+    {
+      "source": "leg-25639",
+      "target": "leg-4477",
+      "score": 1.2956,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-25639",
+      "target": "leg-476",
+      "score": 1.476,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-25639",
+      "target": "leg-861",
+      "score": 2.7661,
+      "shared_donors": 72
+    },
+    {
+      "source": "leg-25639",
+      "target": "leg-877",
+      "score": 2.4663,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-25649",
+      "target": "leg-1105",
+      "score": 3.1425,
+      "shared_donors": 65
+    },
+    {
+      "source": "leg-25649",
+      "target": "leg-29831",
+      "score": 3.4316,
+      "shared_donors": 48
+    },
+    {
+      "source": "leg-25649",
+      "target": "leg-32436",
+      "score": 1.2091,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-25649",
+      "target": "leg-636",
+      "score": 2.7532,
+      "shared_donors": 50
+    },
+    {
+      "source": "leg-25649",
+      "target": "leg-861",
+      "score": 2.4846,
+      "shared_donors": 54
+    },
+    {
+      "source": "leg-25964",
+      "target": "leg-11450",
+      "score": 3.2041,
+      "shared_donors": 42
+    },
+    {
+      "source": "leg-25964",
+      "target": "leg-1418",
+      "score": 1.4632,
+      "shared_donors": 8
+    },
+    {
+      "source": "leg-25964",
+      "target": "leg-22",
+      "score": 3.6695,
+      "shared_donors": 57
+    },
+    {
+      "source": "leg-25964",
+      "target": "leg-26031",
+      "score": 1.9408,
+      "shared_donors": 34
+    },
+    {
+      "source": "leg-25964",
+      "target": "leg-30397",
+      "score": 2.0237,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-25964",
+      "target": "leg-30399",
+      "score": 2.2452,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-25964",
+      "target": "leg-32291",
+      "score": 2.7286,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-25964",
+      "target": "leg-32316",
+      "score": 0.8353,
+      "shared_donors": 12
+    },
+    {
+      "source": "leg-25964",
+      "target": "leg-32641",
+      "score": 1.2167,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-25964",
+      "target": "leg-32715",
+      "score": 2.1923,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-25964",
+      "target": "leg-636",
+      "score": 2.5766,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-26031",
+      "target": "leg-30399",
+      "score": 2.1315,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-26031",
+      "target": "leg-30420",
+      "score": 2.8823,
+      "shared_donors": 29
+    },
+    {
+      "source": "leg-26031",
+      "target": "leg-30421",
+      "score": 2.0389,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-26031",
+      "target": "leg-32291",
+      "score": 3.3916,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-26031",
+      "target": "leg-32715",
+      "score": 1.7971,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-26449",
+      "target": "leg-1142",
+      "score": 2.1596,
+      "shared_donors": 34
+    },
+    {
+      "source": "leg-26449",
+      "target": "leg-502",
+      "score": 1.8681,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-26449",
+      "target": "leg-569",
+      "score": 3.1243,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-26539",
+      "target": "leg-1080",
+      "score": 4.2214,
+      "shared_donors": 86
+    },
+    {
+      "source": "leg-26539",
+      "target": "leg-1123",
+      "score": 3.5198,
+      "shared_donors": 73
+    },
+    {
+      "source": "leg-26539",
+      "target": "leg-1138",
+      "score": 2.0866,
+      "shared_donors": 42
+    },
+    {
+      "source": "leg-26539",
+      "target": "leg-11467",
+      "score": 1.2893,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-26539",
+      "target": "leg-1688",
+      "score": 2.2482,
+      "shared_donors": 42
+    },
+    {
+      "source": "leg-26539",
+      "target": "leg-25019",
+      "score": 4.0817,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-26539",
+      "target": "leg-26712",
+      "score": 2.2328,
+      "shared_donors": 45
+    },
+    {
+      "source": "leg-26539",
+      "target": "leg-31599",
+      "score": 2.9159,
+      "shared_donors": 52
+    },
+    {
+      "source": "leg-26539",
+      "target": "leg-821",
+      "score": 2.7896,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-26539",
+      "target": "leg-877",
+      "score": 3.6886,
+      "shared_donors": 44
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-1083",
+      "score": 0.7105,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-26449",
+      "score": 2.801,
+      "shared_donors": 53
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-26712",
+      "score": 3.213,
+      "shared_donors": 52
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-30265",
+      "score": 2.2488,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-30386",
+      "score": 2.8205,
+      "shared_donors": 64
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-30397",
+      "score": 2.904,
+      "shared_donors": 52
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-32436",
+      "score": 0.9299,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-449",
+      "score": 2.1815,
+      "shared_donors": 41
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-48586",
+      "score": 3.6165,
+      "shared_donors": 57
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-502",
+      "score": 2.6159,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-508",
+      "score": 2.8287,
+      "shared_donors": 44
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-523",
+      "score": 1.6127,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-542",
+      "score": 3.2753,
+      "shared_donors": 45
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-572",
+      "score": 2.485,
+      "shared_donors": 52
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-821",
+      "score": 2.6783,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-26669",
+      "target": "leg-977",
+      "score": 3.2119,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-26712",
+      "target": "leg-572",
+      "score": 2.2498,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-2688",
+      "target": "leg-1083",
+      "score": 0.6219,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-2688",
+      "target": "leg-30266",
+      "score": 1.6482,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-2688",
+      "target": "leg-30311",
+      "score": 3.959,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-2688",
+      "target": "leg-32291",
+      "score": 1.7534,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-2688",
+      "target": "leg-32322",
+      "score": 2.5273,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-2688",
+      "target": "leg-35614",
+      "score": 2.9033,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-2688",
+      "target": "leg-48343",
+      "score": 2.3439,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-2688",
+      "target": "leg-508",
+      "score": 2.5709,
+      "shared_donors": 29
+    },
+    {
+      "source": "leg-27193",
+      "target": "leg-25020",
+      "score": 1.2961,
+      "shared_donors": 7
+    },
+    {
+      "source": "leg-27193",
+      "target": "leg-25649",
+      "score": 0.4108,
+      "shared_donors": 6
+    },
+    {
+      "source": "leg-27193",
+      "target": "leg-26539",
+      "score": 0.357,
+      "shared_donors": 9
+    },
+    {
+      "source": "leg-27193",
+      "target": "leg-30328",
+      "score": 0.5218,
+      "shared_donors": 3
+    },
+    {
+      "source": "leg-27193",
+      "target": "leg-30388",
+      "score": 0.652,
+      "shared_donors": 5
+    },
+    {
+      "source": "leg-27193",
+      "target": "leg-32327",
+      "score": 0.5,
       "shared_donors": 1
     },
     {
-      "source": "leg-1002",
-      "target": "leg-1003",
-      "score": 1,
+      "source": "leg-27193",
+      "target": "leg-43279",
+      "score": 0.6987,
+      "shared_donors": 7
+    },
+    {
+      "source": "leg-27193",
+      "target": "leg-616",
+      "score": 0.5784,
+      "shared_donors": 9
+    },
+    {
+      "source": "leg-27399",
+      "target": "leg-26449",
+      "score": 2.1995,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-27399",
+      "target": "leg-476",
+      "score": 1.441,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-27399",
+      "target": "leg-519",
+      "score": 1.9375,
+      "shared_donors": 42
+    },
+    {
+      "source": "leg-29559",
+      "target": "leg-29831",
+      "score": 2.3353,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-29559",
+      "target": "leg-30272",
+      "score": 2.053,
+      "shared_donors": 34
+    },
+    {
+      "source": "leg-29559",
+      "target": "leg-30311",
+      "score": 1.5444,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-29559",
+      "target": "leg-30386",
+      "score": 1.6355,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-29559",
+      "target": "leg-30709",
+      "score": 1.236,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-29559",
+      "target": "leg-452",
+      "score": 1.1382,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-29559",
+      "target": "leg-523",
+      "score": 1.1583,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-1062",
+      "score": 1.9893,
+      "shared_donors": 56
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-1080",
+      "score": 6.6479,
+      "shared_donors": 134
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-1105",
+      "score": 7.7312,
+      "shared_donors": 122
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-1123",
+      "score": 7.1161,
+      "shared_donors": 121
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-1347",
+      "score": 0.9313,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-16723",
+      "score": 1.5712,
+      "shared_donors": 49
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-2195",
+      "score": 1.3261,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-24049",
+      "score": 1.4151,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-25525",
+      "score": 5.0966,
+      "shared_donors": 122
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-25639",
+      "score": 5.3393,
+      "shared_donors": 110
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-25649",
+      "score": 2.9881,
+      "shared_donors": 69
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-26484",
+      "score": 0.6503,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-26539",
+      "score": 3.2885,
+      "shared_donors": 81
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-30745",
+      "score": 1.2917,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-31136",
+      "score": 1.0643,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-32216",
+      "score": 4.8342,
+      "shared_donors": 101
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-3708",
+      "score": 3.0548,
+      "shared_donors": 47
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-519",
+      "score": 3.5689,
+      "shared_donors": 94
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-569",
+      "score": 3.7703,
+      "shared_donors": 83
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-585",
+      "score": 2.4744,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-7195",
+      "score": 3.0425,
+      "shared_donors": 77
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-829",
+      "score": 0.4679,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-861",
+      "score": 4.7924,
+      "shared_donors": 98
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-877",
+      "score": 2.4521,
+      "shared_donors": 52
+    },
+    {
+      "source": "leg-29571",
+      "target": "leg-967",
+      "score": 3.7056,
+      "shared_donors": 100
+    },
+    {
+      "source": "leg-29831",
+      "target": "leg-1380",
+      "score": 1.6,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-29831",
+      "target": "leg-1963",
+      "score": 1.4344,
+      "shared_donors": 20
+    },
+    {
+      "source": "leg-29831",
+      "target": "leg-30272",
+      "score": 3.9604,
+      "shared_donors": 47
+    },
+    {
+      "source": "leg-29831",
+      "target": "leg-30311",
+      "score": 2.1883,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-29831",
+      "target": "leg-30386",
+      "score": 2.7801,
+      "shared_donors": 54
+    },
+    {
+      "source": "leg-29831",
+      "target": "leg-30709",
+      "score": 3.1147,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-29831",
+      "target": "leg-32316",
+      "score": 0.7711,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-29831",
+      "target": "leg-32620",
+      "score": 1.5036,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-29831",
+      "target": "leg-4477",
+      "score": 1.5917,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-29831",
+      "target": "leg-5063",
+      "score": 0.762,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-29831",
+      "target": "leg-523",
+      "score": 3.5693,
+      "shared_donors": 50
+    },
+    {
+      "source": "leg-29831",
+      "target": "leg-919",
+      "score": 1.527,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-30264",
+      "target": "leg-1062",
+      "score": 1.7501,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-30264",
+      "target": "leg-1080",
+      "score": 1.1075,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-30264",
+      "target": "leg-11450",
+      "score": 1.9738,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-30264",
+      "target": "leg-26712",
+      "score": 1.5764,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-30264",
+      "target": "leg-30374",
+      "score": 1.2415,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-30264",
+      "target": "leg-38327",
+      "score": 1.0541,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-30264",
+      "target": "leg-519",
+      "score": 1.5081,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-30264",
+      "target": "leg-520",
+      "score": 1.086,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-30265",
+      "target": "leg-1105",
+      "score": 1.8393,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-30265",
+      "target": "leg-572",
+      "score": 1.6211,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-30266",
+      "target": "leg-1105",
+      "score": 1.6757,
+      "shared_donors": 48
+    },
+    {
+      "source": "leg-30267",
+      "target": "leg-22",
+      "score": 0.8441,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-30267",
+      "target": "leg-26669",
+      "score": 0.9147,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-30267",
+      "target": "leg-29831",
+      "score": 0.809,
+      "shared_donors": 16
+    },
+    {
+      "source": "leg-30267",
+      "target": "leg-30265",
+      "score": 1.5037,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-30267",
+      "target": "leg-30274",
+      "score": 1.324,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-30267",
+      "target": "leg-30353",
+      "score": 0.7574,
+      "shared_donors": 16
+    },
+    {
+      "source": "leg-30267",
+      "target": "leg-616",
+      "score": 0.7654,
+      "shared_donors": 11
+    },
+    {
+      "source": "leg-30267",
+      "target": "leg-977",
+      "score": 1.0646,
+      "shared_donors": 14
+    },
+    {
+      "source": "leg-30272",
+      "target": "leg-1105",
+      "score": 2.0436,
+      "shared_donors": 42
+    },
+    {
+      "source": "leg-30272",
+      "target": "leg-30311",
+      "score": 1.8167,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-30272",
+      "target": "leg-30386",
+      "score": 1.8428,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-30272",
+      "target": "leg-452",
+      "score": 2.1136,
+      "shared_donors": 45
+    },
+    {
+      "source": "leg-30274",
+      "target": "leg-1142",
+      "score": 3.1987,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-30274",
+      "target": "leg-1288",
+      "score": 4.2251,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-30274",
+      "target": "leg-30265",
+      "score": 1.7462,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-30274",
+      "target": "leg-32501",
+      "score": 4.1083,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-30274",
+      "target": "leg-572",
+      "score": 2.5642,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-30274",
+      "target": "leg-861",
+      "score": 1.0131,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-30310",
+      "target": "leg-1062",
+      "score": 1.3219,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-30310",
+      "target": "leg-26712",
+      "score": 1.8724,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-30310",
+      "target": "leg-4477",
+      "score": 3.8022,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-30328",
+      "target": "leg-1080",
+      "score": 1.5186,
+      "shared_donors": 49
+    },
+    {
+      "source": "leg-30328",
+      "target": "leg-1105",
+      "score": 1.288,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-30328",
+      "target": "leg-1688",
+      "score": 1.4002,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-30328",
+      "target": "leg-170",
+      "score": 1.2873,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-30328",
+      "target": "leg-25649",
+      "score": 2.0881,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-30328",
+      "target": "leg-519",
+      "score": 1.6538,
+      "shared_donors": 48
+    },
+    {
+      "source": "leg-30353",
+      "target": "leg-25649",
+      "score": 1.3726,
+      "shared_donors": 29
+    },
+    {
+      "source": "leg-30353",
+      "target": "leg-27399",
+      "score": 1.3486,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-30353",
+      "target": "leg-30265",
+      "score": 2.7057,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-30353",
+      "target": "leg-30397",
+      "score": 1.4905,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-30353",
+      "target": "leg-30399",
+      "score": 2.4468,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-30353",
+      "target": "leg-519",
+      "score": 2.5639,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-30363",
+      "target": "leg-11450",
+      "score": 4.1311,
+      "shared_donors": 45
+    },
+    {
+      "source": "leg-30363",
+      "target": "leg-22",
+      "score": 5.8905,
+      "shared_donors": 84
+    },
+    {
+      "source": "leg-30363",
+      "target": "leg-25525",
+      "score": 3.9205,
+      "shared_donors": 91
+    },
+    {
+      "source": "leg-30363",
+      "target": "leg-30397",
+      "score": 4.3105,
+      "shared_donors": 81
+    },
+    {
+      "source": "leg-30363",
+      "target": "leg-30421",
+      "score": 3.1174,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-30363",
+      "target": "leg-32291",
+      "score": 3.1097,
+      "shared_donors": 58
+    },
+    {
+      "source": "leg-30363",
+      "target": "leg-48810",
+      "score": 5.8144,
+      "shared_donors": 97
+    },
+    {
+      "source": "leg-30363",
+      "target": "leg-569",
+      "score": 7.6051,
+      "shared_donors": 107
+    },
+    {
+      "source": "leg-30363",
+      "target": "leg-636",
+      "score": 4.391,
+      "shared_donors": 91
+    },
+    {
+      "source": "leg-30363",
+      "target": "leg-774",
+      "score": 5.2976,
+      "shared_donors": 74
+    },
+    {
+      "source": "leg-30363",
+      "target": "leg-861",
+      "score": 3.5658,
+      "shared_donors": 75
+    },
+    {
+      "source": "leg-30382",
+      "target": "leg-1142",
+      "score": 2.8797,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-30382",
+      "target": "leg-1288",
+      "score": 4.2598,
+      "shared_donors": 47
+    },
+    {
+      "source": "leg-30382",
+      "target": "leg-1977",
+      "score": 7.2791,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-30382",
+      "target": "leg-29559",
+      "score": 1.3395,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-30382",
+      "target": "leg-30274",
+      "score": 2.1545,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-30382",
+      "target": "leg-32501",
+      "score": 3.7649,
+      "shared_donors": 42
+    },
+    {
+      "source": "leg-30382",
+      "target": "leg-452",
+      "score": 2.6575,
+      "shared_donors": 47
+    },
+    {
+      "source": "leg-30382",
+      "target": "leg-572",
+      "score": 5.9526,
+      "shared_donors": 53
+    },
+    {
+      "source": "leg-30386",
+      "target": "leg-1963",
+      "score": 1.2839,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-30386",
+      "target": "leg-30311",
+      "score": 3.2446,
+      "shared_donors": 51
+    },
+    {
+      "source": "leg-30386",
+      "target": "leg-32620",
+      "score": 1.4566,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-30388",
+      "target": "leg-1083",
+      "score": 0.7257,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-30388",
+      "target": "leg-2688",
+      "score": 3.5202,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-30388",
+      "target": "leg-30386",
+      "score": 1.9494,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-30388",
+      "target": "leg-30709",
+      "score": 1.2673,
+      "shared_donors": 16
+    },
+    {
+      "source": "leg-30388",
+      "target": "leg-32291",
+      "score": 2.2837,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-30388",
+      "target": "leg-32322",
+      "score": 1.9396,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-30388",
+      "target": "leg-519",
+      "score": 2.9786,
+      "shared_donors": 48
+    },
+    {
+      "source": "leg-30388",
+      "target": "leg-570",
+      "score": 1.4571,
+      "shared_donors": 14
+    },
+    {
+      "source": "leg-30388",
+      "target": "leg-977",
+      "score": 2.8855,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-30396",
+      "target": "leg-30272",
+      "score": 0.7849,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-30396",
+      "target": "leg-30402",
+      "score": 2.6826,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-30396",
+      "target": "leg-452",
+      "score": 0.7811,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-30396",
+      "target": "leg-48810",
+      "score": 1.4652,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-30397",
+      "target": "leg-26031",
+      "score": 2.0719,
+      "shared_donors": 42
+    },
+    {
+      "source": "leg-30397",
+      "target": "leg-32291",
+      "score": 3.1945,
+      "shared_donors": 53
+    },
+    {
+      "source": "leg-30397",
+      "target": "leg-32620",
+      "score": 1.4638,
+      "shared_donors": 29
+    },
+    {
+      "source": "leg-30397",
+      "target": "leg-569",
+      "score": 4.8938,
+      "shared_donors": 80
+    },
+    {
+      "source": "leg-30397",
+      "target": "leg-570",
+      "score": 0.941,
+      "shared_donors": 18
+    },
+    {
+      "source": "leg-30397",
+      "target": "leg-636",
+      "score": 4.2798,
+      "shared_donors": 71
+    },
+    {
+      "source": "leg-30397",
+      "target": "leg-919",
+      "score": 1.2046,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-30399",
+      "target": "leg-30402",
+      "score": 2.0208,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-30399",
+      "target": "leg-30420",
+      "score": 1.9054,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-30399",
+      "target": "leg-32291",
+      "score": 2.8266,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-30399",
+      "target": "leg-32715",
+      "score": 2.9027,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-30399",
+      "target": "leg-48810",
+      "score": 2.7001,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-30399",
+      "target": "leg-569",
+      "score": 3.2965,
+      "shared_donors": 40
+    },
+    {
+      "source": "leg-30401",
+      "target": "leg-11450",
+      "score": 1.1525,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-30401",
+      "target": "leg-1418",
+      "score": 1.1123,
+      "shared_donors": 4
+    },
+    {
+      "source": "leg-30401",
+      "target": "leg-22",
+      "score": 2.1786,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-30401",
+      "target": "leg-26031",
+      "score": 1.2691,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-30401",
+      "target": "leg-30402",
+      "score": 1.3582,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-30401",
+      "target": "leg-32291",
+      "score": 1.5174,
+      "shared_donors": 34
+    },
+    {
+      "source": "leg-30401",
+      "target": "leg-48586",
+      "score": 1.3162,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-30401",
+      "target": "leg-636",
+      "score": 1.3835,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-30401",
+      "target": "leg-774",
+      "score": 1.18,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-30402",
+      "target": "leg-1105",
+      "score": 2.2102,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-30402",
+      "target": "leg-1418",
+      "score": 0.6399,
+      "shared_donors": 8
+    },
+    {
+      "source": "leg-30402",
+      "target": "leg-25519",
+      "score": 0.559,
+      "shared_donors": 10
+    },
+    {
+      "source": "leg-30402",
+      "target": "leg-452",
+      "score": 2.5836,
+      "shared_donors": 44
+    },
+    {
+      "source": "leg-30402",
+      "target": "leg-569",
+      "score": 2.2044,
+      "shared_donors": 41
+    },
+    {
+      "source": "leg-30414",
+      "target": "leg-1080",
+      "score": 3.4098,
+      "shared_donors": 78
+    },
+    {
+      "source": "leg-30414",
+      "target": "leg-1105",
+      "score": 5.5785,
+      "shared_donors": 84
+    },
+    {
+      "source": "leg-30414",
+      "target": "leg-1123",
+      "score": 3.0279,
+      "shared_donors": 66
+    },
+    {
+      "source": "leg-30414",
+      "target": "leg-11467",
+      "score": 1.3707,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-30414",
+      "target": "leg-1347",
+      "score": 0.6583,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-30414",
+      "target": "leg-25525",
+      "score": 3.0512,
+      "shared_donors": 75
+    },
+    {
+      "source": "leg-30414",
+      "target": "leg-29571",
+      "score": 6.1739,
+      "shared_donors": 92
+    },
+    {
+      "source": "leg-30414",
+      "target": "leg-30272",
+      "score": 1.8451,
+      "shared_donors": 34
+    },
+    {
+      "source": "leg-30414",
+      "target": "leg-30402",
+      "score": 3.9826,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-30414",
+      "target": "leg-30516",
+      "score": 1.1322,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-30414",
+      "target": "leg-32216",
+      "score": 2.9383,
+      "shared_donors": 65
+    },
+    {
+      "source": "leg-30420",
+      "target": "leg-1418",
+      "score": 0.6228,
+      "shared_donors": 6
+    },
+    {
+      "source": "leg-30420",
+      "target": "leg-25519",
+      "score": 0.6999,
+      "shared_donors": 10
+    },
+    {
+      "source": "leg-30420",
+      "target": "leg-32291",
+      "score": 3.0115,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-30420",
+      "target": "leg-48810",
+      "score": 1.9355,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-30420",
+      "target": "leg-569",
+      "score": 1.3047,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-30421",
+      "target": "leg-30396",
+      "score": 0.866,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-30421",
+      "target": "leg-32715",
+      "score": 2.0197,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-30421",
+      "target": "leg-569",
+      "score": 3.5772,
+      "shared_donors": 53
+    },
+    {
+      "source": "leg-30421",
+      "target": "leg-861",
+      "score": 2.1607,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-30516",
+      "target": "leg-1080",
+      "score": 1.2033,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-30516",
+      "target": "leg-30374",
+      "score": 0.6902,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-30516",
+      "target": "leg-32216",
+      "score": 1.2922,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-30516",
+      "target": "leg-519",
+      "score": 1.2011,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-30580",
+      "target": "leg-1688",
+      "score": 3.0017,
+      "shared_donors": 63
+    },
+    {
+      "source": "leg-30580",
+      "target": "leg-23902",
+      "score": 2.4388,
+      "shared_donors": 51
+    },
+    {
+      "source": "leg-30580",
+      "target": "leg-25525",
+      "score": 2.2161,
+      "shared_donors": 63
+    },
+    {
+      "source": "leg-30580",
+      "target": "leg-25649",
+      "score": 2.165,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-30580",
+      "target": "leg-30265",
+      "score": 1.9312,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-30580",
+      "target": "leg-30516",
+      "score": 1.1854,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-30580",
+      "target": "leg-452",
+      "score": 3.4677,
+      "shared_donors": 45
+    },
+    {
+      "source": "leg-30580",
+      "target": "leg-569",
+      "score": 2.2223,
+      "shared_donors": 58
+    },
+    {
+      "source": "leg-30709",
+      "target": "leg-30311",
+      "score": 2.2113,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-30709",
+      "target": "leg-30386",
+      "score": 1.9511,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-30709",
+      "target": "leg-32316",
+      "score": 0.8835,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-30709",
+      "target": "leg-32620",
+      "score": 1.7287,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-30745",
+      "target": "leg-1080",
+      "score": 1.3656,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-30745",
+      "target": "leg-25639",
+      "score": 1.2953,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-30745",
+      "target": "leg-885",
+      "score": 1.3988,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-31136",
+      "target": "leg-861",
+      "score": 0.9744,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-31599",
+      "target": "leg-1080",
+      "score": 1.8784,
+      "shared_donors": 51
+    },
+    {
+      "source": "leg-31599",
+      "target": "leg-25019",
+      "score": 2.9751,
+      "shared_donors": 40
+    },
+    {
+      "source": "leg-31599",
+      "target": "leg-25525",
+      "score": 1.9212,
+      "shared_donors": 52
+    },
+    {
+      "source": "leg-31599",
+      "target": "leg-324",
+      "score": 1.8104,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-31599",
+      "target": "leg-885",
+      "score": 1.1587,
+      "shared_donors": 20
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-1062",
+      "score": 2.3126,
+      "shared_donors": 56
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-1080",
+      "score": 3.8803,
+      "shared_donors": 98
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-1105",
+      "score": 5.3664,
+      "shared_donors": 100
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-16723",
+      "score": 1.6816,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-25525",
+      "score": 4.6625,
+      "shared_donors": 102
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-27399",
+      "score": 2.3098,
+      "shared_donors": 34
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-30374",
+      "score": 0.69,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-30745",
+      "score": 1.3303,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-31136",
+      "score": 1.9006,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-35614",
+      "score": 1.467,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-43279",
+      "score": 1.2264,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-433",
+      "score": 1.2886,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-452",
+      "score": 2.9305,
+      "shared_donors": 55
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-569",
+      "score": 3.0535,
+      "shared_donors": 56
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-585",
+      "score": 1.3177,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-32216",
+      "target": "leg-821",
+      "score": 2.7835,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-32291",
+      "target": "leg-1418",
+      "score": 0.7503,
+      "shared_donors": 7
+    },
+    {
+      "source": "leg-32291",
+      "target": "leg-569",
+      "score": 3.6991,
+      "shared_donors": 61
+    },
+    {
+      "source": "leg-32309",
+      "target": "leg-1080",
+      "score": 2.7904,
+      "shared_donors": 73
+    },
+    {
+      "source": "leg-32309",
+      "target": "leg-1123",
+      "score": 3.3121,
+      "shared_donors": 71
+    },
+    {
+      "source": "leg-32309",
+      "target": "leg-2195",
+      "score": 0.908,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-32309",
+      "target": "leg-24049",
+      "score": 1.213,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-32309",
+      "target": "leg-25525",
+      "score": 3.1839,
+      "shared_donors": 75
+    },
+    {
+      "source": "leg-32309",
+      "target": "leg-26484",
+      "score": 0.7511,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-32309",
+      "target": "leg-29571",
+      "score": 2.7975,
+      "shared_donors": 73
+    },
+    {
+      "source": "leg-32309",
+      "target": "leg-30516",
+      "score": 1.3152,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-32309",
+      "target": "leg-31599",
+      "score": 1.9525,
+      "shared_donors": 42
+    },
+    {
+      "source": "leg-32309",
+      "target": "leg-3708",
+      "score": 1.258,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-32309",
+      "target": "leg-433",
+      "score": 1.0768,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-32309",
+      "target": "leg-7195",
+      "score": 2.7105,
+      "shared_donors": 65
+    },
+    {
+      "source": "leg-32309",
+      "target": "leg-829",
+      "score": 0.4609,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-32309",
+      "target": "leg-861",
+      "score": 2.6684,
+      "shared_donors": 65
+    },
+    {
+      "source": "leg-32316",
+      "target": "leg-30311",
+      "score": 1.0125,
+      "shared_donors": 14
+    },
+    {
+      "source": "leg-32316",
+      "target": "leg-32620",
+      "score": 0.7355,
+      "shared_donors": 14
+    },
+    {
+      "source": "leg-32322",
+      "target": "leg-25649",
+      "score": 1.7649,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-32322",
+      "target": "leg-29831",
+      "score": 1.2858,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-32322",
+      "target": "leg-32291",
+      "score": 1.895,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-32322",
+      "target": "leg-48343",
+      "score": 1.0734,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-32322",
+      "target": "leg-508",
+      "score": 2.3266,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-32322",
+      "target": "leg-977",
+      "score": 1.6179,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-32327",
+      "target": "leg-11450",
+      "score": 3.152,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-32327",
+      "target": "leg-1518",
+      "score": 1.4749,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-32327",
+      "target": "leg-22",
+      "score": 3.6393,
+      "shared_donors": 34
+    },
+    {
+      "source": "leg-32327",
+      "target": "leg-26449",
+      "score": 1.7644,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-32327",
+      "target": "leg-30388",
+      "score": 3.0015,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-32327",
+      "target": "leg-30399",
+      "score": 2.3015,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-32327",
+      "target": "leg-30420",
+      "score": 1.2677,
+      "shared_donors": 20
+    },
+    {
+      "source": "leg-32327",
+      "target": "leg-32291",
+      "score": 2.0465,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-32327",
+      "target": "leg-32715",
+      "score": 2.0326,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-32327",
+      "target": "leg-48810",
+      "score": 3.0112,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-32369",
+      "target": "leg-1062",
+      "score": 2.0417,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-32369",
+      "target": "leg-1083",
+      "score": 0.676,
+      "shared_donors": 14
+    },
+    {
+      "source": "leg-32369",
+      "target": "leg-1105",
+      "score": 2.0357,
+      "shared_donors": 45
+    },
+    {
+      "source": "leg-32369",
+      "target": "leg-1123",
+      "score": 1.97,
+      "shared_donors": 47
+    },
+    {
+      "source": "leg-32369",
+      "target": "leg-25020",
+      "score": 1.6015,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-32369",
+      "target": "leg-30266",
+      "score": 1.4279,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-32369",
+      "target": "leg-30328",
+      "score": 1.6737,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-32369",
+      "target": "leg-30374",
+      "score": 0.8346,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-32369",
+      "target": "leg-31136",
+      "score": 0.9972,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-32369",
+      "target": "leg-35985",
+      "score": 0.2284,
+      "shared_donors": 5
+    },
+    {
+      "source": "leg-32369",
+      "target": "leg-519",
+      "score": 1.6356,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-32369",
+      "target": "leg-616",
+      "score": 1.801,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-324",
+      "target": "leg-22",
+      "score": 1.4466,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-324",
+      "target": "leg-25525",
+      "score": 1.3854,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-324",
+      "target": "leg-25639",
+      "score": 1.948,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-324",
+      "target": "leg-861",
+      "score": 1.8466,
+      "shared_donors": 34
+    },
+    {
+      "source": "leg-32436",
+      "target": "leg-30311",
+      "score": 0.8458,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-32436",
+      "target": "leg-977",
+      "score": 1.431,
+      "shared_donors": 10
+    },
+    {
+      "source": "leg-32501",
+      "target": "leg-1142",
+      "score": 4.3314,
+      "shared_donors": 41
+    },
+    {
+      "source": "leg-32501",
+      "target": "leg-26449",
+      "score": 1.7183,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-32501",
+      "target": "leg-30265",
+      "score": 1.1959,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-32501",
+      "target": "leg-572",
+      "score": 2.6898,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-32614",
+      "target": "leg-1080",
+      "score": 2.5474,
+      "shared_donors": 51
+    },
+    {
+      "source": "leg-32614",
+      "target": "leg-1093",
+      "score": 1.7385,
+      "shared_donors": 44
+    },
+    {
+      "source": "leg-32614",
+      "target": "leg-1138",
+      "score": 2.098,
+      "shared_donors": 45
+    },
+    {
+      "source": "leg-32614",
+      "target": "leg-25525",
+      "score": 2.0944,
+      "shared_donors": 53
+    },
+    {
+      "source": "leg-32614",
+      "target": "leg-32309",
+      "score": 5.6435,
+      "shared_donors": 51
+    },
+    {
+      "source": "leg-32614",
+      "target": "leg-900",
+      "score": 1.1294,
+      "shared_donors": 8
+    },
+    {
+      "source": "leg-32614",
+      "target": "leg-967",
+      "score": 1.52,
+      "shared_donors": 48
+    },
+    {
+      "source": "leg-32641",
+      "target": "leg-1380",
+      "score": 0.9675,
+      "shared_donors": 14
+    },
+    {
+      "source": "leg-32641",
+      "target": "leg-25519",
+      "score": 0.4835,
+      "shared_donors": 6
+    },
+    {
+      "source": "leg-32641",
+      "target": "leg-30402",
+      "score": 0.8282,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-32641",
+      "target": "leg-35614",
+      "score": 1.7513,
+      "shared_donors": 18
+    },
+    {
+      "source": "leg-32641",
+      "target": "leg-5063",
+      "score": 0.493,
+      "shared_donors": 12
+    },
+    {
+      "source": "leg-32641",
+      "target": "leg-542",
+      "score": 0.7964,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-32643",
+      "target": "leg-1105",
+      "score": 1.5185,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-32643",
+      "target": "leg-1123",
+      "score": 1.0503,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-32643",
+      "target": "leg-1138",
+      "score": 1.0391,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-32643",
+      "target": "leg-25525",
+      "score": 0.8196,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-32643",
+      "target": "leg-29571",
+      "score": 1.508,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-32643",
+      "target": "leg-30414",
+      "score": 0.7609,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-32643",
+      "target": "leg-32216",
+      "score": 0.8716,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-32643",
+      "target": "leg-32309",
+      "score": 1.1758,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-32715",
+      "target": "leg-30420",
+      "score": 1.7361,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-1080",
+      "score": 4.2839,
+      "shared_donors": 60
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-1105",
+      "score": 3.1821,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-1977",
+      "score": 1.446,
+      "shared_donors": 12
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-25519",
+      "score": 0.5154,
+      "shared_donors": 12
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-26449",
+      "score": 3.0137,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-26669",
+      "score": 3.1088,
+      "shared_donors": 58
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-26712",
+      "score": 3.2655,
+      "shared_donors": 44
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-30310",
+      "score": 1.9333,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-30382",
+      "score": 2.1968,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-30580",
+      "score": 2.3586,
+      "shared_donors": 51
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-45050",
+      "score": 0.6711,
+      "shared_donors": 8
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-45083",
+      "score": 0.6714,
+      "shared_donors": 8
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-48586",
+      "score": 3.3727,
+      "shared_donors": 48
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-502",
+      "score": 1.7588,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-542",
+      "score": 1.8504,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-572",
+      "score": 3.6693,
+      "shared_donors": 47
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-616",
+      "score": 4.4989,
+      "shared_donors": 62
+    },
+    {
+      "source": "leg-35520",
+      "target": "leg-821",
+      "score": 2.5047,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-35614",
+      "target": "leg-861",
+      "score": 1.664,
+      "shared_donors": 41
+    },
+    {
+      "source": "leg-35985",
+      "target": "leg-1062",
+      "score": 0.4539,
+      "shared_donors": 6
+    },
+    {
+      "source": "leg-35985",
+      "target": "leg-1105",
+      "score": 0.2873,
+      "shared_donors": 6
+    },
+    {
+      "source": "leg-35985",
+      "target": "leg-11467",
+      "score": 1.0414,
+      "shared_donors": 4
+    },
+    {
+      "source": "leg-35985",
+      "target": "leg-30310",
+      "score": 0.419,
+      "shared_donors": 4
+    },
+    {
+      "source": "leg-35985",
+      "target": "leg-30328",
+      "score": 0.2515,
+      "shared_donors": 4
+    },
+    {
+      "source": "leg-35985",
+      "target": "leg-7744",
+      "score": 0.208,
+      "shared_donors": 4
+    },
+    {
+      "source": "leg-35985",
+      "target": "leg-821",
+      "score": 0.3602,
+      "shared_donors": 3
+    },
+    {
+      "source": "leg-365",
+      "target": "leg-1080",
+      "score": 3.1868,
+      "shared_donors": 80
+    },
+    {
+      "source": "leg-365",
+      "target": "leg-1123",
+      "score": 2.8699,
+      "shared_donors": 76
+    },
+    {
+      "source": "leg-365",
+      "target": "leg-25019",
+      "score": 3.947,
+      "shared_donors": 44
+    },
+    {
+      "source": "leg-365",
+      "target": "leg-25525",
+      "score": 2.7619,
+      "shared_donors": 76
+    },
+    {
+      "source": "leg-365",
+      "target": "leg-26539",
+      "score": 5.3582,
+      "shared_donors": 73
+    },
+    {
+      "source": "leg-365",
+      "target": "leg-27399",
+      "score": 2.5293,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-365",
+      "target": "leg-31599",
+      "score": 3.6786,
+      "shared_donors": 54
+    },
+    {
+      "source": "leg-365",
+      "target": "leg-32614",
+      "score": 2.2193,
+      "shared_donors": 42
+    },
+    {
+      "source": "leg-365",
+      "target": "leg-885",
+      "score": 0.7362,
+      "shared_donors": 20
+    },
+    {
+      "source": "leg-3708",
+      "target": "leg-26484",
+      "score": 0.877,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-3708",
+      "target": "leg-27399",
+      "score": 1.1994,
+      "shared_donors": 9
+    },
+    {
+      "source": "leg-3708",
+      "target": "leg-31136",
+      "score": 1.3495,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-3708",
+      "target": "leg-967",
+      "score": 1.5348,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-38327",
+      "target": "leg-26449",
+      "score": 1.2178,
+      "shared_donors": 10
+    },
+    {
+      "source": "leg-38327",
+      "target": "leg-2688",
+      "score": 1.6816,
+      "shared_donors": 18
+    },
+    {
+      "source": "leg-38327",
+      "target": "leg-30266",
+      "score": 1.0275,
+      "shared_donors": 20
+    },
+    {
+      "source": "leg-38327",
+      "target": "leg-32322",
+      "score": 1.2235,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-38327",
+      "target": "leg-508",
+      "score": 1.1548,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-43279",
+      "target": "leg-1062",
+      "score": 2.2998,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-43279",
+      "target": "leg-1963",
+      "score": 1.396,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-43279",
+      "target": "leg-25649",
+      "score": 1.9912,
+      "shared_donors": 29
+    },
+    {
+      "source": "leg-43279",
+      "target": "leg-27399",
+      "score": 1.5093,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-43279",
+      "target": "leg-519",
+      "score": 1.4376,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-43279",
+      "target": "leg-570",
+      "score": 0.9868,
+      "shared_donors": 14
+    },
+    {
+      "source": "leg-433",
+      "target": "leg-452",
+      "score": 1.121,
+      "shared_donors": 18
+    },
+    {
+      "source": "leg-449",
+      "target": "leg-26712",
+      "score": 2.5159,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-449",
+      "target": "leg-30265",
+      "score": 2.2076,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-449",
+      "target": "leg-35614",
+      "score": 1.993,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-45033",
+      "target": "leg-1066",
+      "score": 1.171,
+      "shared_donors": 7
+    },
+    {
+      "source": "leg-45033",
+      "target": "leg-1305",
+      "score": 0.8692,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-45033",
+      "target": "leg-1518",
+      "score": 1.2454,
+      "shared_donors": 9
+    },
+    {
+      "source": "leg-45033",
+      "target": "leg-230",
+      "score": 1.0653,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-45033",
+      "target": "leg-26539",
+      "score": 1.1061,
+      "shared_donors": 5
+    },
+    {
+      "source": "leg-45033",
+      "target": "leg-43279",
+      "score": 0.8416,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-45033",
+      "target": "leg-508",
+      "score": 1.3323,
+      "shared_donors": 12
+    },
+    {
+      "source": "leg-45050",
+      "target": "leg-1093",
+      "score": 0.595,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-45050",
+      "target": "leg-1123",
+      "score": 0.6414,
+      "shared_donors": 20
+    },
+    {
+      "source": "leg-45050",
+      "target": "leg-31136",
+      "score": 0.692,
+      "shared_donors": 14
+    },
+    {
+      "source": "leg-45050",
+      "target": "leg-32216",
+      "score": 0.9391,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-45050",
+      "target": "leg-45083",
+      "score": 4.9342,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-45050",
+      "target": "leg-569",
+      "score": 0.6236,
+      "shared_donors": 9
+    },
+    {
+      "source": "leg-45083",
+      "target": "leg-11467",
+      "score": 0.3807,
+      "shared_donors": 14
+    },
+    {
+      "source": "leg-45083",
+      "target": "leg-29571",
+      "score": 0.409,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-45083",
+      "target": "leg-3708",
+      "score": 0.4726,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-45083",
+      "target": "leg-569",
+      "score": 0.693,
+      "shared_donors": 10
+    },
+    {
+      "source": "leg-45083",
+      "target": "leg-636",
+      "score": 0.5092,
+      "shared_donors": 10
+    },
+    {
+      "source": "leg-45083",
+      "target": "leg-967",
+      "score": 0.4479,
+      "shared_donors": 16
+    },
+    {
+      "source": "leg-45524",
+      "target": "leg-1062",
+      "score": 1.4666,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-45524",
+      "target": "leg-1080",
+      "score": 1.4799,
+      "shared_donors": 48
+    },
+    {
+      "source": "leg-45524",
+      "target": "leg-1123",
+      "score": 1.4601,
+      "shared_donors": 44
+    },
+    {
+      "source": "leg-45524",
+      "target": "leg-25246",
+      "score": 2.1024,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-45524",
+      "target": "leg-30353",
+      "score": 1.4479,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-45524",
+      "target": "leg-30374",
+      "score": 0.7922,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-45524",
+      "target": "leg-30580",
+      "score": 2.1333,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-45524",
+      "target": "leg-4477",
+      "score": 1.1916,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-45524",
+      "target": "leg-452",
+      "score": 1.4805,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-45524",
+      "target": "leg-900",
+      "score": 1.4402,
+      "shared_donors": 9
+    },
+    {
+      "source": "leg-476",
+      "target": "leg-1105",
+      "score": 1.3213,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-48343",
+      "target": "leg-30311",
+      "score": 2.4983,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-48343",
+      "target": "leg-35614",
+      "score": 4.872,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-48343",
+      "target": "leg-452",
+      "score": 1.5053,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-48343",
+      "target": "leg-977",
+      "score": 2.9461,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-48586",
+      "target": "leg-26449",
+      "score": 5.5114,
+      "shared_donors": 57
+    },
+    {
+      "source": "leg-48586",
+      "target": "leg-30402",
+      "score": 2.0983,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-48586",
+      "target": "leg-502",
+      "score": 2.7699,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-48586",
+      "target": "leg-569",
+      "score": 2.4163,
+      "shared_donors": 51
+    },
+    {
+      "source": "leg-48586",
+      "target": "leg-572",
+      "score": 2.6119,
+      "shared_donors": 49
+    },
+    {
+      "source": "leg-48810",
+      "target": "leg-1418",
+      "score": 0.6816,
+      "shared_donors": 5
+    },
+    {
+      "source": "leg-48810",
+      "target": "leg-26449",
+      "score": 2.7642,
+      "shared_donors": 45
+    },
+    {
+      "source": "leg-48810",
+      "target": "leg-32291",
+      "score": 6.0345,
+      "shared_donors": 72
+    },
+    {
+      "source": "leg-48810",
+      "target": "leg-569",
+      "score": 6.1011,
+      "shared_donors": 91
+    },
+    {
+      "source": "leg-502",
+      "target": "leg-25519",
+      "score": 1.8503,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-5063",
+      "target": "leg-1380",
+      "score": 1.0446,
+      "shared_donors": 20
+    },
+    {
+      "source": "leg-5063",
+      "target": "leg-30311",
+      "score": 0.7949,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-5063",
+      "target": "leg-30709",
+      "score": 0.6012,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-5063",
+      "target": "leg-542",
+      "score": 0.681,
+      "shared_donors": 14
+    },
+    {
+      "source": "leg-508",
+      "target": "leg-26712",
+      "score": 2.1891,
+      "shared_donors": 36
+    },
+    {
+      "source": "leg-508",
+      "target": "leg-449",
+      "score": 2.1182,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-508",
+      "target": "leg-542",
+      "score": 2.894,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-508",
+      "target": "leg-877",
+      "score": 2.7758,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-508",
+      "target": "leg-977",
+      "score": 3.26,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-519",
+      "target": "leg-1083",
+      "score": 0.913,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-519",
+      "target": "leg-1105",
+      "score": 3.5882,
+      "shared_donors": 89
+    },
+    {
+      "source": "leg-519",
+      "target": "leg-1380",
+      "score": 1.5928,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-519",
+      "target": "leg-30266",
+      "score": 2.1385,
+      "shared_donors": 56
+    },
+    {
+      "source": "leg-519",
+      "target": "leg-32436",
+      "score": 0.9725,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-519",
+      "target": "leg-449",
+      "score": 1.9273,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-519",
+      "target": "leg-452",
+      "score": 2.8826,
+      "shared_donors": 56
+    },
+    {
+      "source": "leg-519",
+      "target": "leg-48810",
+      "score": 3.6631,
+      "shared_donors": 64
+    },
+    {
+      "source": "leg-519",
+      "target": "leg-570",
+      "score": 1.1392,
+      "shared_donors": 29
+    },
+    {
+      "source": "leg-52",
+      "target": "leg-1123",
+      "score": 1.1443,
+      "shared_donors": 10
+    },
+    {
+      "source": "leg-52",
+      "target": "leg-25246",
+      "score": 1.4067,
+      "shared_donors": 10
+    },
+    {
+      "source": "leg-52",
+      "target": "leg-26712",
+      "score": 0.6233,
+      "shared_donors": 9
+    },
+    {
+      "source": "leg-52",
+      "target": "leg-30310",
+      "score": 0.4662,
+      "shared_donors": 9
+    },
+    {
+      "source": "leg-52",
+      "target": "leg-30374",
+      "score": 1.0411,
+      "shared_donors": 4
+    },
+    {
+      "source": "leg-52",
+      "target": "leg-32614",
+      "score": 0.5999,
+      "shared_donors": 10
+    },
+    {
+      "source": "leg-52",
+      "target": "leg-508",
+      "score": 0.5,
       "shared_donors": 1
     },
     {
-      "source": "leg-1002",
-      "target": "leg-1004",
-      "score": 1,
+      "source": "leg-52",
+      "target": "leg-821",
+      "score": 0.585,
+      "shared_donors": 9
+    },
+    {
+      "source": "leg-520",
+      "target": "leg-1083",
+      "score": 1.4521,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-520",
+      "target": "leg-1142",
+      "score": 1.1566,
+      "shared_donors": 11
+    },
+    {
+      "source": "leg-520",
+      "target": "leg-30266",
+      "score": 1.6988,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-520",
+      "target": "leg-32436",
+      "score": 0.7991,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-520",
+      "target": "leg-519",
+      "score": 1.5358,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-523",
+      "target": "leg-1380",
+      "score": 2.4772,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-523",
+      "target": "leg-30272",
+      "score": 4.1358,
+      "shared_donors": 47
+    },
+    {
+      "source": "leg-523",
+      "target": "leg-30311",
+      "score": 3.3045,
+      "shared_donors": 47
+    },
+    {
+      "source": "leg-523",
+      "target": "leg-30386",
+      "score": 2.5284,
+      "shared_donors": 44
+    },
+    {
+      "source": "leg-523",
+      "target": "leg-32316",
+      "score": 0.685,
+      "shared_donors": 12
+    },
+    {
+      "source": "leg-523",
+      "target": "leg-5063",
+      "score": 0.501,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-542",
+      "target": "leg-1963",
+      "score": 1.8372,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-542",
+      "target": "leg-30709",
+      "score": 2.1937,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-542",
+      "target": "leg-32291",
+      "score": 2.0998,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-542",
+      "target": "leg-48586",
+      "score": 2.1211,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-566",
+      "target": "leg-1123",
+      "score": 0.644,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-566",
+      "target": "leg-25525",
+      "score": 1.2606,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-566",
+      "target": "leg-26712",
+      "score": 0.66,
+      "shared_donors": 14
+    },
+    {
+      "source": "leg-566",
+      "target": "leg-30274",
+      "score": 0.923,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-566",
+      "target": "leg-32620",
+      "score": 0.6855,
+      "shared_donors": 7
+    },
+    {
+      "source": "leg-566",
+      "target": "leg-449",
+      "score": 0.7754,
+      "shared_donors": 14
+    },
+    {
+      "source": "leg-566",
+      "target": "leg-519",
+      "score": 0.6499,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-566",
+      "target": "leg-861",
+      "score": 2.0455,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-570",
+      "target": "leg-1105",
+      "score": 0.7722,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-572",
+      "target": "leg-32316",
+      "score": 0.6877,
+      "shared_donors": 8
+    },
+    {
+      "source": "leg-572",
+      "target": "leg-502",
+      "score": 1.7885,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-585",
+      "target": "leg-1105",
+      "score": 1.7797,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-585",
+      "target": "leg-25525",
+      "score": 2.2412,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-585",
+      "target": "leg-26484",
+      "score": 0.7793,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-1080",
+      "score": 5.4695,
+      "shared_donors": 98
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-1105",
+      "score": 3.4518,
+      "shared_donors": 69
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-1123",
+      "score": 3.9534,
+      "shared_donors": 80
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-23902",
+      "score": 2.7203,
+      "shared_donors": 40
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-25019",
+      "score": 3.0234,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-25532",
+      "score": 1.2696,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-25635",
+      "score": 1.7032,
+      "shared_donors": 49
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-26449",
+      "score": 2.6081,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-26539",
+      "score": 5.9572,
+      "shared_donors": 87
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-26669",
+      "score": 4.3425,
+      "shared_donors": 58
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-29571",
+      "score": 4.2766,
+      "shared_donors": 92
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-30265",
+      "score": 1.6986,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-30516",
+      "score": 1.1998,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-30580",
+      "score": 2.6314,
+      "shared_donors": 56
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-31136",
+      "score": 1.5852,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-31599",
+      "score": 3.0564,
+      "shared_donors": 50
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-324",
+      "score": 1.8113,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-32436",
+      "score": 0.782,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-365",
+      "score": 5.8278,
+      "shared_donors": 85
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-4477",
+      "score": 1.521,
+      "shared_donors": 34
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-45050",
+      "score": 1.3859,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-45524",
+      "score": 1.6595,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-502",
+      "score": 2.524,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-616",
+      "target": "leg-821",
+      "score": 2.7831,
+      "shared_donors": 52
+    },
+    {
+      "source": "leg-636",
+      "target": "leg-1142",
+      "score": 1.6234,
+      "shared_donors": 29
+    },
+    {
+      "source": "leg-636",
+      "target": "leg-25525",
+      "score": 3.324,
+      "shared_donors": 75
+    },
+    {
+      "source": "leg-636",
+      "target": "leg-26449",
+      "score": 3.5693,
+      "shared_donors": 50
+    },
+    {
+      "source": "leg-636",
+      "target": "leg-30396",
+      "score": 0.7533,
+      "shared_donors": 18
+    },
+    {
+      "source": "leg-636",
+      "target": "leg-30399",
+      "score": 2.9322,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-636",
+      "target": "leg-30421",
+      "score": 4.5333,
+      "shared_donors": 55
+    },
+    {
+      "source": "leg-636",
+      "target": "leg-32641",
+      "score": 1.4224,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-636",
+      "target": "leg-32715",
+      "score": 1.9472,
+      "shared_donors": 42
+    },
+    {
+      "source": "leg-636",
+      "target": "leg-4477",
+      "score": 1.132,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-636",
+      "target": "leg-48810",
+      "score": 4.8453,
+      "shared_donors": 86
+    },
+    {
+      "source": "leg-636",
+      "target": "leg-569",
+      "score": 5.451,
+      "shared_donors": 99
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-1080",
+      "score": 3.0925,
+      "shared_donors": 81
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-1093",
+      "score": 3.0297,
+      "shared_donors": 66
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-1105",
+      "score": 3.2253,
+      "shared_donors": 77
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-1123",
+      "score": 8.2816,
+      "shared_donors": 98
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-1138",
+      "score": 2.2063,
+      "shared_donors": 57
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-11467",
+      "score": 1.1068,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-1347",
+      "score": 0.6722,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-25525",
+      "score": 3.422,
+      "shared_donors": 84
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-26484",
+      "score": 0.8223,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-30397",
+      "score": 2.9054,
+      "shared_donors": 53
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-30745",
+      "score": 1.7859,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-32309",
+      "score": 3.4468,
+      "shared_donors": 57
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-32614",
+      "score": 1.8734,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-585",
+      "score": 1.3098,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-885",
+      "score": 0.7398,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-64",
+      "target": "leg-967",
+      "score": 3.0879,
+      "shared_donors": 75
+    },
+    {
+      "source": "leg-7195",
+      "target": "leg-1080",
+      "score": 3.7119,
+      "shared_donors": 68
+    },
+    {
+      "source": "leg-7195",
+      "target": "leg-1748",
+      "score": 1.0,
       "shared_donors": 1
     },
     {
-      "source": "leg-1002",
-      "target": "leg-1005",
-      "score": 1,
-      "shared_donors": 1
+      "source": "leg-7195",
+      "target": "leg-25639",
+      "score": 3.7534,
+      "shared_donors": 77
     },
     {
-      "source": "leg-1002",
-      "target": "leg-1006",
-      "score": 1,
-      "shared_donors": 1
+      "source": "leg-7195",
+      "target": "leg-433",
+      "score": 1.0468,
+      "shared_donors": 22
     },
     {
-      "source": "leg-1003",
-      "target": "leg-1004",
-      "score": 2,
-      "shared_donors": 2
+      "source": "leg-7195",
+      "target": "leg-476",
+      "score": 1.4248,
+      "shared_donors": 33
     },
     {
-      "source": "leg-1003",
-      "target": "leg-1006",
-      "score": 2,
-      "shared_donors": 2
+      "source": "leg-7195",
+      "target": "leg-829",
+      "score": 0.3902,
+      "shared_donors": 15
     },
     {
-      "source": "leg-1004",
-      "target": "leg-1006",
-      "score": 2,
-      "shared_donors": 2
+      "source": "leg-774",
+      "target": "leg-22",
+      "score": 3.9433,
+      "shared_donors": 74
+    },
+    {
+      "source": "leg-774",
+      "target": "leg-26449",
+      "score": 2.5143,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-774",
+      "target": "leg-30396",
+      "score": 0.8924,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-774",
+      "target": "leg-32291",
+      "score": 2.5884,
+      "shared_donors": 45
+    },
+    {
+      "source": "leg-774",
+      "target": "leg-32436",
+      "score": 0.8409,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-774",
+      "target": "leg-48586",
+      "score": 3.682,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-774",
+      "target": "leg-48810",
+      "score": 3.1151,
+      "shared_donors": 60
+    },
+    {
+      "source": "leg-774",
+      "target": "leg-569",
+      "score": 4.1702,
+      "shared_donors": 67
+    },
+    {
+      "source": "leg-774",
+      "target": "leg-636",
+      "score": 2.2808,
+      "shared_donors": 55
+    },
+    {
+      "source": "leg-7744",
+      "target": "leg-1080",
+      "score": 3.1784,
+      "shared_donors": 60
+    },
+    {
+      "source": "leg-7744",
+      "target": "leg-25525",
+      "score": 3.4823,
+      "shared_donors": 63
+    },
+    {
+      "source": "leg-7744",
+      "target": "leg-30516",
+      "score": 1.9559,
+      "shared_donors": 30
+    },
+    {
+      "source": "leg-7744",
+      "target": "leg-32216",
+      "score": 2.5313,
+      "shared_donors": 52
+    },
+    {
+      "source": "leg-7744",
+      "target": "leg-4477",
+      "score": 1.6145,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-7744",
+      "target": "leg-7195",
+      "score": 2.4813,
+      "shared_donors": 54
+    },
+    {
+      "source": "leg-7744",
+      "target": "leg-861",
+      "score": 3.3381,
+      "shared_donors": 51
+    },
+    {
+      "source": "leg-821",
+      "target": "leg-25532",
+      "score": 1.384,
+      "shared_donors": 17
+    },
+    {
+      "source": "leg-821",
+      "target": "leg-30310",
+      "score": 3.6807,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-821",
+      "target": "leg-542",
+      "score": 1.7939,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-821",
+      "target": "leg-569",
+      "score": 2.8881,
+      "shared_donors": 50
+    },
+    {
+      "source": "leg-829",
+      "target": "leg-25525",
+      "score": 0.5162,
+      "shared_donors": 18
+    },
+    {
+      "source": "leg-829",
+      "target": "leg-25639",
+      "score": 0.3902,
+      "shared_donors": 15
+    },
+    {
+      "source": "leg-829",
+      "target": "leg-519",
+      "score": 0.3836,
+      "shared_donors": 10
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-1080",
+      "score": 3.0003,
+      "shared_donors": 66
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-1105",
+      "score": 5.1083,
+      "shared_donors": 80
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-1123",
+      "score": 4.1819,
+      "shared_donors": 60
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-11467",
+      "score": 1.0078,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-230",
+      "score": 2.9281,
+      "shared_donors": 52
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-25020",
+      "score": 1.528,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-25525",
+      "score": 3.4793,
+      "shared_donors": 74
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-25649",
+      "score": 2.4466,
+      "shared_donors": 48
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-27399",
+      "score": 1.9749,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-29571",
+      "score": 4.3038,
+      "shared_donors": 74
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-30328",
+      "score": 1.5313,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-30388",
+      "score": 1.9601,
+      "shared_donors": 27
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-30414",
+      "score": 4.1032,
+      "shared_donors": 67
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-31136",
+      "score": 1.551,
+      "shared_donors": 18
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-32216",
+      "score": 3.7224,
+      "shared_donors": 70
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-449",
+      "score": 2.011,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-45033",
+      "score": 0.9824,
+      "shared_donors": 11
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-519",
+      "score": 3.502,
+      "shared_donors": 68
+    },
+    {
+      "source": "leg-841",
+      "target": "leg-520",
+      "score": 1.3823,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-861",
+      "target": "leg-1105",
+      "score": 3.5769,
+      "shared_donors": 84
+    },
+    {
+      "source": "leg-877",
+      "target": "leg-26449",
+      "score": 2.8972,
+      "shared_donors": 43
+    },
+    {
+      "source": "leg-877",
+      "target": "leg-26712",
+      "score": 3.5038,
+      "shared_donors": 47
+    },
+    {
+      "source": "leg-877",
+      "target": "leg-30310",
+      "score": 1.1098,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-877",
+      "target": "leg-449",
+      "score": 2.2197,
+      "shared_donors": 35
+    },
+    {
+      "source": "leg-877",
+      "target": "leg-821",
+      "score": 2.4666,
+      "shared_donors": 33
+    },
+    {
+      "source": "leg-885",
+      "target": "leg-1080",
+      "score": 1.7804,
+      "shared_donors": 26
+    },
+    {
+      "source": "leg-885",
+      "target": "leg-25525",
+      "score": 1.083,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-1066",
+      "score": 1.2684,
+      "shared_donors": 22
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-1080",
+      "score": 3.3321,
+      "shared_donors": 68
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-1105",
+      "score": 3.3508,
+      "shared_donors": 61
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-1123",
+      "score": 3.6568,
+      "shared_donors": 59
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-1518",
+      "score": 1.0638,
+      "shared_donors": 9
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-25020",
+      "score": 1.6272,
+      "shared_donors": 31
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-25525",
+      "score": 3.1622,
+      "shared_donors": 71
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-25532",
+      "score": 0.8869,
+      "shared_donors": 18
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-26712",
+      "score": 3.1095,
+      "shared_donors": 44
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-30266",
+      "score": 2.13,
+      "shared_donors": 41
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-30328",
+      "score": 1.346,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-30745",
+      "score": 1.2996,
+      "shared_donors": 21
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-38327",
+      "score": 1.4108,
+      "shared_donors": 23
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-43279",
+      "score": 1.6736,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-476",
+      "score": 1.466,
+      "shared_donors": 38
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-520",
+      "score": 1.6194,
+      "shared_donors": 28
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-7744",
+      "score": 3.245,
+      "shared_donors": 46
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-861",
+      "score": 5.8101,
+      "shared_donors": 68
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-900",
+      "score": 0.5176,
+      "shared_donors": 7
+    },
+    {
+      "source": "leg-897",
+      "target": "leg-967",
+      "score": 3.2191,
+      "shared_donors": 60
+    },
+    {
+      "source": "leg-900",
+      "target": "leg-24049",
+      "score": 0.4515,
+      "shared_donors": 11
+    },
+    {
+      "source": "leg-900",
+      "target": "leg-31136",
+      "score": 0.4998,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-900",
+      "target": "leg-3708",
+      "score": 0.4839,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-900",
+      "target": "leg-7744",
+      "score": 0.5097,
+      "shared_donors": 9
+    },
+    {
+      "source": "leg-900",
+      "target": "leg-861",
+      "score": 0.4509,
+      "shared_donors": 8
+    },
+    {
+      "source": "leg-919",
+      "target": "leg-30311",
+      "score": 1.4623,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-919",
+      "target": "leg-30386",
+      "score": 3.871,
+      "shared_donors": 32
+    },
+    {
+      "source": "leg-919",
+      "target": "leg-32620",
+      "score": 1.3908,
+      "shared_donors": 20
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-1080",
+      "score": 4.4121,
+      "shared_donors": 103
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-1105",
+      "score": 3.3562,
+      "shared_donors": 86
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-2195",
+      "score": 2.1239,
+      "shared_donors": 40
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-25246",
+      "score": 1.8996,
+      "shared_donors": 42
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-25525",
+      "score": 5.4836,
+      "shared_donors": 111
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-25532",
+      "score": 1.4449,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-25639",
+      "score": 2.6663,
+      "shared_donors": 79
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-26484",
+      "score": 0.8613,
+      "shared_donors": 25
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-30745",
+      "score": 1.3862,
+      "shared_donors": 34
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-32216",
+      "score": 4.8645,
+      "shared_donors": 80
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-324",
+      "score": 1.9711,
+      "shared_donors": 39
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-4477",
+      "score": 1.4384,
+      "shared_donors": 37
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-569",
+      "score": 3.3236,
+      "shared_donors": 67
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-585",
+      "score": 1.6502,
+      "shared_donors": 34
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-7195",
+      "score": 2.6709,
+      "shared_donors": 60
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-7744",
+      "score": 2.997,
+      "shared_donors": 62
+    },
+    {
+      "source": "leg-967",
+      "target": "leg-861",
+      "score": 3.7939,
+      "shared_donors": 81
+    },
+    {
+      "source": "leg-977",
+      "target": "leg-1963",
+      "score": 1.3644,
+      "shared_donors": 24
+    },
+    {
+      "source": "leg-977",
+      "target": "leg-25519",
+      "score": 1.9118,
+      "shared_donors": 13
+    },
+    {
+      "source": "leg-977",
+      "target": "leg-452",
+      "score": 2.0574,
+      "shared_donors": 20
+    },
+    {
+      "source": "leg-977",
+      "target": "leg-502",
+      "score": 2.2506,
+      "shared_donors": 19
+    },
+    {
+      "source": "leg-977",
+      "target": "leg-572",
+      "score": 2.1845,
+      "shared_donors": 23
     }
   ]
 }
