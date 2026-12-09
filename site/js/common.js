@@ -41,10 +41,10 @@ function renderChrome(activePage) {
     href: "index.html",
     class: "site-brand"
   },
-    el("div", { class: "brand-icon", "aria-hidden": "true" }, "OM"),
+    // Logo: Washington's outline with a red-and-blue donor network (made by scripts/make_logo.py)
+    el("img", { class: "brand-logo", src: "img/logo.svg", alt: "", width: "76", height: "51" }),
     el("div", { class: "brand-text" },
-      el("span", { class: "site-title" }, "Olympia Money Map"),
-      el("span", { class: "brand-subtitle" }, "Washington Campaign Finance")
+      el("span", { class: "site-title" }, "Olympia Money Map")
     )
   );
 
@@ -96,6 +96,71 @@ function renderChrome(activePage) {
   document.body.prepend(banner);
   document.body.prepend(header);
   document.body.append(footer);
+
+  watchHeaderHeight(header);
+  watchTitleCard();
+}
+
+// The header stays at the top of the screen (position: sticky in style.css). Its height goes in
+// --header-h so scroll targets and other sticky panels can sit just below it instead of under it.
+function watchHeaderHeight(header) {
+  const set = () => document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
+  set();
+  new ResizeObserver(set).observe(header);
+}
+
+// Title cards (the big green card at the top of each page) fill the screen on load, and shrink and
+// fade a little as the visitor scrolls past them. Pages that draw their card after loading data
+// get it picked up when it appears.
+const TITLE_CARDS = ".home-hero, .network-hero, .about-hero, .directory-hero, .district-hero, .profile-hero";
+
+function watchTitleCard() {
+  const app = document.getElementById("app");
+  if (!app) return;
+  const found = () => {
+    const card = app.querySelector(TITLE_CARDS);
+    if (!card || card.dataset.titleCard) return false;
+    card.dataset.titleCard = "on";
+    card.classList.add("title-card");
+    fitTitleCard(card);
+    animateTitleCard(card);
+    return true;
+  };
+  if (found()) return;
+  const watch = new MutationObserver(() => { if (found()) watch.disconnect(); });
+  watch.observe(app, { childList: true, subtree: true });
+}
+
+// Fill the rest of the screen below the header and banner, leaving a small gap at the bottom
+function fitTitleCard(card) {
+  const fit = () => {
+    const top = card.getBoundingClientRect().top + window.scrollY;
+    card.style.setProperty("--title-card-h", `${Math.max(window.innerHeight - top - 24, 360)}px`);
+  };
+  fit();
+  // Measure again once fonts, the logo and late content have settled, and whenever the header resizes
+  window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  document.fonts?.ready.then(fit);
+  const header = document.querySelector(".site-header");
+  if (header) new ResizeObserver(fit).observe(header);
+}
+
+// --scroll-out goes from 0 (card fully in view) to 1 (scrolled past); style.css turns it into
+// a slight shrink, lift and fade. Skipped for visitors who prefer reduced motion.
+function animateTitleCard(card) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    // Based on scroll distance, not the card's on-screen box, which the animation itself transforms
+    const passed = Math.min(Math.max(window.scrollY / Math.max(card.offsetHeight, 1), 0), 1);
+    card.style.setProperty("--scroll-out", passed.toFixed(3));
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
 }
 
 

@@ -105,7 +105,6 @@ a:hover {
 
 .site-header nav a[aria-current="page"] {
   color: #fff;
-  border-bottom-color: var(--evergreen-light);
 }
 
 .site-header :focus-visible {
@@ -675,20 +674,6 @@ td.rank {
   flex-shrink: 0;
 }
 
-.brand-icon {
-  width: 46px;
-  height: 46px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--evergreen);
-  border: 1px solid var(--evergreen-light);
-  border-radius: 10px;
-  font-family: var(--display);
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: white;
-}
 
 .brand-text {
   display: flex;
@@ -702,14 +687,6 @@ td.rank {
   letter-spacing: 0.03em;
 }
 
-.brand-subtitle {
-  color: var(--evergreen-light);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-top: 0.25rem;
-}
 
 /* Navigation links */
 
@@ -2124,4 +2101,150 @@ td.rank {
 .directory-button:hover {
   background: var(--evergreen-dark);
   color: white;
+}
+
+/* ==========================================================================
+   Site polish (ux/site-polish)
+   ========================================================================== */
+
+/* ---------- Header: stays at the top of the screen ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Jump links and scrollIntoView() stop just below the sticky header, not under it */
+html { scroll-padding-top: calc(var(--header-h, 5rem) + 1rem); }
+
+.brand-logo {
+  display: block;
+  width: 76px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* Current page: a filled pill instead of a green underline */
+.site-header nav { gap: 0.4rem; }
+.site-header nav a {
+  padding: 0.5rem 0.85rem;
+  border-bottom: 0;
+  border-radius: 8px;
+}
+.site-header nav a:hover { background: rgba(255, 255, 255, 0.08); }
+.site-header nav a[aria-current="page"] {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- Title cards: fill the screen on load, ease away on scroll ---------- */
+/* --title-card-h and --scroll-out are set by common.js (watchTitleCard) */
+
+.title-card {
+  min-height: var(--title-card-h, auto);
+  transform-origin: 50% 0;
+  transform: translateY(calc(var(--scroll-out, 0) * 3rem)) scale(calc(1 - var(--scroll-out, 0) * 0.06));
+  opacity: calc(1 - var(--scroll-out, 0) * 0.6);
+  will-change: transform, opacity;
+}
+
+/* Single-column cards: content in the vertical middle */
+.home-hero.title-card,
+.network-hero.title-card,
+.about-hero.title-card,
+.directory-hero.title-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Two-column cards (district number, legislator's total): keep their grid, center it vertically */
+.district-hero.title-card,
+.profile-hero.title-card {
+  align-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-card { transform: none; opacity: 1; }
+}
+
+/* ---------- Home: bigger "Find your district" button ---------- */
+
+.home-hero .primary-button {
+  padding: 1.1rem 2.4rem;
+  font-size: 1.3rem;
+  border-width: 2px;
+  border-radius: 10px;
+}
+
+/* ---------- Card titles: centered at the top of the card, no green underline ---------- */
+
+.editorial-panel,
+.explore-heading {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.editorial-heading,
+.editorial-heading h2 {
+  text-align: center;
+}
+
+.editorial-heading h2 { margin-bottom: 0; }
+
+.editorial-heading::after,
+.dark-panel .editorial-heading::after {
+  display: none;
+}
+
+/* Black lead text under a centered title is centered too; regular grey body text stays left-aligned */
+.editorial-content .editorial-lead {
+  text-align: center;
+  max-width: 50ch;
+  margin-inline: auto;
+}
+
+/* "Find your district": the short intro under the title is centered with it */
+.explore-heading .editorial-content {
+  text-align: center;
+  max-width: 65ch;
+  margin-inline: auto;
+}
+
+/* About page team: just the names, centered */
+.team-list .method-item h3 { text-align: center; }
+
+/* About page Privacy and Scope cards: short, so centered throughout */
+.about-card-grid > * { text-align: center; }
+
+/* Directory and home shortcut headings: stacked and centered */
+.directory-heading {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.directory-shortcut {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Short intro text and buttons under a centered card title are centered with it
+   (lists, tables, charts and cards inside stay as they are) */
+.editorial-content > p {
+  text-align: center;
+  max-width: 70ch;
+  margin-inline: auto;
+}
+
+.editorial-content > .about-actions {
+  justify-content: center;
+}
+
+/* District page: the intro under a centered card title */
+.district-page .district-intro {
+  text-align: center;
+  margin-inline: auto;
 }

@@ -345,7 +345,7 @@ function methodsSection(pulled) {
     el("div", { class: "editorial-heading" },
 
       el("h2", { id: "methods-heading" },
-        "Understanding the network."
+        "Understanding the network"
       )
     ),
 

@@ -154,7 +154,6 @@
   padding: 1.5rem;
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-top: 4px solid var(--evergreen);
   border-radius: 8px;
 }
 
@@ -861,3 +860,41 @@
     grid-template-columns: 1.25rem minmax(0, 1fr) 2rem 3rem;
   }
 }
+
+/* ---------- Site polish: centered view buttons and text at the top of the explorer card ---------- */
+
+.network-explorer .net-bar {
+  justify-content: center;
+  position: relative;
+}
+
+/* Reset sits at the right edge on wide screens, under the buttons on narrow ones */
+@media (min-width: 761px) {
+  .network-explorer .net-bar .net-button {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.network-explorer .net-explainer,
+.network-explorer .net-intro {
+  text-align: center;
+  margin-inline: auto;
+}
+
+.net-headline { text-align: center; }
+.net-card .net-legend { justify-content: center; }
+.net-card .net-note { text-align: center; }
+
+/* Profile page: the donor-network section's title and intro centered like the other card titles */
+#personal-network > h2,
+#personal-network > .section-label,
+#personal-network .pn-intro,
+#personal-network .pn-empty {
+  text-align: center;
+  margin-inline: auto;
+}
+#personal-network > .section-label { display: block; }
+#personal-network .pn-legend { justify-content: center; }
