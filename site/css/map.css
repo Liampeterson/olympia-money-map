@@ -7,14 +7,19 @@ main.home { max-width: 1280px; }
 
 .map-tools {
   display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-3);
-  margin-top: var(--space-4);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--paper);
+  border-top: 3px solid var(--evergreen);
+  border-radius: 0 0 6px 6px;
 }
 
-.find { flex: 1 1 26rem; }
+.find {
+  width: 100%;
+}
 .find label, .shade-by legend {
   display: block;
   font-weight: 600;
@@ -89,8 +94,8 @@ main.home { max-width: 1280px; }
 
 .map-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 21rem;
-  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: 1.25rem;
   margin-top: var(--space-1);
   align-items: start;
 }
@@ -98,8 +103,8 @@ main.home { max-width: 1280px; }
 .map-frame { min-width: 0; }
 
 .map {
-  height: min(68vh, 640px);
-  min-height: 380px;
+  height: min(78vh, 760px);
+  min-height: 450px;
   border: 1px solid var(--rule);
   border-radius: 8px;
   background: #e8ece7;
@@ -261,9 +266,10 @@ button.map-quick:hover { background: var(--note); }
 .district-panel {
   position: sticky;
   top: var(--space-2);
-  padding: var(--space-3);
-  background: var(--surface);
+  padding: 1.5rem;
+  background: var(--paper);
   border: 1px solid var(--rule);
+  border-top: 4px solid var(--evergreen);
   border-radius: 8px;
   min-height: 18rem;
 }
@@ -414,14 +420,15 @@ button.map-quick:hover { background: var(--note); }
   margin-top: var(--space-4);
   align-items: start;
 }
-.district-overview > section { margin-top: 0; }
+
 .locator {
-  height: 360px;
+  position: relative;
+  height: 500px;
   border: 1px solid var(--rule);
   border-radius: 8px;
   background: #e8ece7;
 }
-.locator { position: relative; }
+
 .locator-tip {
   position: absolute;
   z-index: 5;
@@ -440,14 +447,26 @@ button.map-quick:hover { background: var(--note); }
 .donut-block {
   display: grid;
   grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
-  gap: var(--space-3) var(--space-4);
+  gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
-  max-width: 900px;
+  max-width: none;
 }
-.donut-headline { font-size: 1.1rem; }
-.donut-headline strong { font-family: var(--display); font-size: 1.6rem; }
-.donut { position: relative; max-width: 22rem; }
-.donut-center {
+
+.donut-headline {
+  font-size: 1.1rem;
+}
+
+.donut-headline strong {
+  font-family: var(--display);
+  font-size: 1.6rem;
+}
+
+.donut {
+  position: relative;
+  max-width: 22rem;
+}
+
+.donut .donut-center {
   position: absolute;
   inset: 0;
   display: flex;
@@ -457,7 +476,15 @@ button.map-quick:hover { background: var(--note); }
   pointer-events: none;
   text-align: center;
 }
-.donut-figure { font-family: var(--display); font-weight: 700; font-size: 1.9rem; line-height: 1; }
+
+.donut-figure {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
 .donut-caption { color: var(--muted); font-size: 0.9rem; }
 
 .type-legend td:first-child { white-space: nowrap; }
@@ -479,16 +506,17 @@ button.map-quick:hover { background: var(--note); }
 .neighbors a {
   display: inline-grid;
   place-items: center;
-  min-width: 3.2rem;
-  height: 3.2rem;
-  padding: 0 0.5rem;
-  border: 2px solid var(--evergreen);
-  border-radius: 8px;
+  min-width: 4rem;
+  height: 4rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
   font-family: var(--display);
   font-weight: 700;
-  font-size: 1.6rem;
+  font-size: 2.25rem;
   text-decoration: none;
-  background: var(--surface);
+  background: var(--note);
+  color: var(--evergreen-dark);
 }
 .neighbors a:hover { background: var(--evergreen); color: #fff; }
 

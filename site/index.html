@@ -5,13 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Olympia Money Map</title>
-  <meta name="description" content="somthing somthing goes here">
+  <meta name="description" content="Explore who funds Washington State legislators and how shared donors connect them.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap"
     rel="stylesheet">
+
   <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/map.css">
@@ -20,99 +21,192 @@
 <body>
 
   <main id="app" class="home home-page">
+
     <section class="home-hero">
       <div class="hero-content">
+
         <span class="eyebrow">
-          Washington State - Campaign Finance
+          Washington State / 2025–26 Legislature
         </span>
-        <h1>somthing goes here</h1>
-        <p>somthing goes here</p>
+
+        <h1>Who funds your legislators?</h1>
+
+        <p>
+          A public website that shows who funds Washington State
+          legislators and how shared donors connect them.
+        </p>
 
         <a href="#explore" class="primary-button">
-          Explore Data
+          Find your district ↓
         </a>
+
+      </div>
+
+      <div class="overview-grid">
+
+        <div class="overview-card">
+          <strong>49</strong>
+          <span>Legislative districts</span>
+        </div>
+
+        <div class="overview-card">
+          <strong>98</strong>
+          <span>Representatives</span>
+        </div>
+
+        <div class="overview-card">
+          <strong>49</strong>
+          <span>Senators</span>
+        </div>
+
       </div>
     </section>
 
-    <div class="overview-grid">
-      <div class="overview-card">
-        <strong>49</strong>
-        <span>Legislative districts</span>
-      </div>
-
-      <div class="overview-card">
-        <strong>147</strong>
-        <span>Legislative seats</span>
-      </div>
-
-      <div class="overview-card">
-        <strong>1</strong>
-        <span>State legislature</span>
-      </div>
-    </div>
-
     <section id="explore" class="explore-section">
 
-      <span class="section-label">
-        District Explorer
-      </span>
+      <div class="explore-heading">
 
-      <h2>Find your district</h2>
+        <div class="editorial-heading">
+          <span class="editorial-number">01</span>
+          <h2>Find your district.</h2>
+        </div>
 
-      <p class="lede">Pick your district to see your senator and two representatives, where their campaign money came from, and who else their donors fund.</p>
+        <div class="editorial-content">
+          <p>
+            Pick your district to see your senator and two
+            representatives, where their campaign money came
+            from, and who else their donors fund.
+          </p>
+
+          <p>
+            Search by address, district number or legislator
+            name, or select a district directly on the map.
+          </p>
+        </div>
+
+      </div>
 
       <div class="map-tools">
+
         <form id="find-form" class="find" role="search">
-          <label for="find-input">Find your district</label>
+
+          <label for="find-input">Search for a district</label>
+
           <div class="find-row">
-            <input id="find-input" list="find-options" autocomplete="off" placeholder="Your address, a district number or a legislator's name">
+
+            <input id="find-input" list="find-options" autocomplete="off"
+              placeholder="Address, district number or legislator">
+
             <datalist id="find-options"></datalist>
+
             <button type="submit">Find</button>
-            <button type="button" id="locate" class="secondary">Use my location</button>
-            <button type="button" id="tour" class="secondary" aria-pressed="false">Take a tour</button>
+
+            <button type="button" id="locate" class="secondary">
+              Use my location
+            </button>
+
+            <button type="button" id="tour" class="secondary" aria-pressed="false">
+              Take a tour
+            </button>
+
           </div>
         </form>
+
         <fieldset class="shade-by">
           <legend>Shade districts by</legend>
           <div class="segmented" id="shade-options"></div>
         </fieldset>
+
       </div>
+
       <p id="find-status" class="find-status" role="status"></p>
 
       <div class="map-layout">
-        <div class="map-frame">
-          <div class="map-stage">
-            <div id="map" class="map" role="region" aria-label="Interactive map of Washington's 49 legislative districts. To choose a district with the keyboard, use the search box or the list below the map."></div>
-            <div id="map-tip" class="map-tip" hidden></div>
-            <div id="map-loading" class="map-loading" role="status"><span class="spinner" aria-hidden="true"></span>Loading the map…</div>
-          </div>
-          <div id="map-legend" class="map-legend"></div>
-        </div>
-        <aside id="district-panel" class="district-panel" aria-live="polite"></aside>
-      </div>
 
-      <section class="all-districts">
-        <h3>All 49 districts</h3>
-        <p>The same districts as the map, as a list.</p>
-        <div id="district-list">Loading districts…</div>
-      </section>
+        <div class="map-frame">
+
+          <div class="map-stage">
+
+            <div id="map" class="map" role="region"
+              aria-label="Interactive map of Washington's 49 legislative districts. To choose a district with the keyboard, use the search box or the list below the map.">
+            </div>
+
+            <div id="map-tip" class="map-tip" hidden></div>
+
+            <div id="map-loading" class="map-loading" role="status">
+              <span class="spinner" aria-hidden="true"></span>
+              Loading the map…
+            </div>
+
+          </div>
+
+          <div id="map-legend" class="map-legend"></div>
+
+        </div>
+
+        <aside id="district-panel" class="district-panel" aria-live="polite"></aside>
+
+      </div>
 
     </section>
 
-    <section class="mission-section">
+    <section class="all-districts district-directory">
 
-      <div>
-        <span class="section-label">Our purpose</span>
+      <div class="explore-heading">
 
-        <h2>somthing goes here</h2>
+        <div class="editorial-heading">
+          <span class="editorial-number">02</span>
+          <h2>District directory.</h2>
+        </div>
 
-        <p>
-          somthing goes here
+        <div class="editorial-content">
+          <p>
+            Browse all 49 legislative districts in Washington.
+            Select a district to examine its elected officials
+            and campaign contributions.
+          </p>
+        </div>
+
+      </div>
+
+      <div id="district-list">Loading districts…</div>
+
+    </section>
+
+    <section class="editorial-panel dark-panel">
+
+      <div class="editorial-heading">
+        <span class="editorial-number">03</span>
+        <h2>Why this project matters.</h2>
+      </div>
+
+      <div class="editorial-content">
+
+        <p class="editorial-lead">
+          While campaign finance data is technically publicly
+          available in Washington state, it remains largely
+          opaque and inaccessible to the average citizen.
         </p>
 
-        <a href="about.html" class="secondary-button">
-          Learn about the project →
-        </a>
+        <p>
+          Our goal is to aggregate this information in one place.
+          This tool is our way of combining technical skills to
+          help solve a social issue, and promote legislative
+          transparency.
+        </p>
+
+        <div class="about-actions">
+
+          <a href="about.html" class="about-network-button">
+            About the project →
+          </a>
+
+          <a href="network.html" class="about-network-button">
+            Explore the network →
+          </a>
+
+        </div>
+
       </div>
 
     </section>
