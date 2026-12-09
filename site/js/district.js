@@ -227,94 +227,265 @@ function donorRows(donors, members) {
 
 // ---------- Page ----------
 
+
+// ---------- Page ----------
+
+function districtHeading(number, heading) {
+  return el("div", { class: "editorial-heading" },
+    el("span", { class: "editorial-number" }, number),
+    el("h2", {}, heading)
+  );
+}
+
 (async () => {
   try {
     const n = Number.parseInt(getParam("d"), 10);
-    if (!(n >= 1 && n <= 49)) throw new Error("No district chosen. Pick one from the map on the home page.");
+
+    if (!(n >= 1 && n <= 49)) {
+      throw new Error("No district chosen. Pick one from the map on the home page.");
+    }
 
     const [geo, roster, data] = await Promise.all([
       loadJSON("data/districts.geojson"),
       loadOptional("data/legislators.json"),
-      loadOptional(`data/districts/${n}.json`),
+      loadOptional(`data/districts/${n}.json`)
     ]);
+
     document.title = `District ${n} · Olympia Money Map`;
 
-    const feature = geo.features.find((f) => f.properties.district === n);
-    const members = (data ? data.legislators : (roster ? roster.legislators.filter((l) => l.district === n) : []))
-      .slice().sort((a, b) => CHAMBER_ORDER[a.chamber] - CHAMBER_ORDER[b.chamber]);
-    const cycles = data ? [...new Set(members.map((l) => l.cycle).filter(Boolean))].sort().join(" and ") : "";
+    const feature = geo.features.find(
+      f => f.properties.district === n
+    );
+
+    const members = (
+      data
+        ? data.legislators
+        : roster
+          ? roster.legislators.filter(l => l.district === n)
+          : []
+    ).slice().sort(
+      (a, b) => CHAMBER_ORDER[a.chamber] - CHAMBER_ORDER[b.chamber]
+    );
+
+    const cycles = data
+      ? [...new Set(members.map(l => l.cycle).filter(Boolean))]
+          .sort().join(" and ")
+      : "";
+
     const neighbors = feature.properties.neighbors;
 
-    const locator = el("div", { class: "locator", role: "region", "aria-label": `Map of District ${n} and the districts around it` });
-    const chart = data && data.by_type ? donut(data.by_type, data.total_raised) : null;
+    const locator = el("div", {
+      class: "locator",
+      role: "region",
+      "aria-label": `Map of District ${n} and the districts around it`
+    });
+
+    const chart = data && data.by_type
+      ? donut(data.by_type, data.total_raised)
+      : null;
 
     fill(document.getElementById("app"),
-      el("a", { class: "back", href: `index.html?d=${n}` }, "← Back to the map"),
+
+      el("a", {
+        class: "back",
+        href: `index.html?d=${n}`
+      }, "← Back to the map"),
+
       el("div", { class: "district-hero" },
-        el("span", { class: "route-number", "aria-hidden": "true" }, n),
-        el("div", {},
+
+        el("span", {
+          class: "route-number",
+          "aria-hidden": "true"
+        }, String(n).padStart(2, "0")),
+
+        el("div", { class: "district-identity" },
+
+          el("span", { class: "eyebrow" },
+            "Washington State Legislature"
+          ),
+
           el("h1", {}, `Legislative District ${n}`),
-          el("p", {}, `One senator and two representatives · ${feature.properties.area_sq_mi.toLocaleString("en-US")} square miles`)
+
+          el("p", {},
+            `One senator and two representatives · ${feature.properties.area_sq_mi.toLocaleString("en-US")} square miles`
+          )
+        ),
+
+        data ? el("div", { class: "district-total" },
+
+          el("span", {},
+            "Combined campaign contributions"
+          ),
+
+          el("strong", {}, money(data.total_raised)),
+
+          cycles ? el("p", {},
+            `Combined from the ${cycles} campaigns.`
+          ) : null
+
+        ) : null
+      ),
+
+      // District map and elected officials
+
+      el("section", { class: "district-editorial" },
+
+        districtHeading("01", "Your legislators."),
+
+        el("p", { class: "district-intro" },
+          "Explore your elected officials, where their campaign money came from, and who else their donors fund."
+        ),
+
+        el("div", { class: "district-overview" },
+
+          locator,
+
+          el("div", { class: "overview-people" },
+
+            members.length
+              ? el("ul", {
+                  class: "people people-stacked"
+                }, members.map(leg =>
+
+                  el("li", {
+                    class: `person party-${leg.party}`
+                  },
+
+                    el("span", { class: "legislator-chamber" },
+                      leg.chamber
+                    ),
+
+                    el("a", {
+                      class: "name",
+                      href: `legislator.html?id=${encodeURIComponent(leg.id)}`
+                    }, leg.name),
+
+                    partyTag(leg.party),
+
+                    el("span", { class: "detail" },
+                      leg.cycle
+                        ? `${leg.cycle} campaign`
+                        : "Legislative profile"
+                    ),
+
+                    el("a", {
+                      class: "profile-link",
+                      href: `legislator.html?id=${encodeURIComponent(leg.id)}`
+                    }, "View funding profile →")
+                  )
+                ))
+              : el("p", { class: "placeholder" },
+                  "This district's legislators aren't in the data yet."
+                )
+          )
         )
       ),
 
-      el("div", { class: "district-overview" },
-        locator,
-        el("section", { class: "overview-people" },
-          el("h2", {}, "Your legislators"),
-          members.length
-            ? el("ul", { class: "people people-stacked" }, members.map((leg) =>
-                el("li", { class: `person party-${leg.party}` },
-                  partyTag(leg.party),
-                  el("a", { class: "name", href: `legislator.html?id=${encodeURIComponent(leg.id)}` }, leg.name),
-                  el("span", { class: "detail" }, leg.cycle ? `${leg.chamber}, money from the ${leg.cycle} campaign` : leg.chamber)
-                )
-              ))
-            : el("p", { class: "placeholder" }, "This district's legislators aren't in the data yet.")
-        )
-      ),
+      // Campaign funding
 
       data
         ? [
-            el("section", {},
-              el("h2", {}, "Money raised by these three campaigns"),
-              el("p", { class: "figure" }, money(data.total_raised)),
-              cycles ? el("p", {}, `Combined from the ${cycles} campaigns.`) : null
-            ),
-            chart ? el("section", {},
-              el("h2", {}, "Where the money came from"),
-              el("p", {}, "Each slice is one type of donor. Hover a slice or a row for its amount."),
+
+            chart ? el("section", {
+              class: "district-editorial"
+            },
+
+              districtHeading("02", "Where the money came from."),
+
+              el("p", { class: "district-intro" },
+                "Each slice represents a type of donor. Hover over a slice or a table row to explore the contributions."
+              ),
+
               chart
+
             ) : null,
-            el("section", {},
-              el("h2", {}, "Top organizational donors"),
-              el("p", {}, "Organizations, PACs and committees that gave to at least one of the three. Individual donors are counted but not named."),
-              data.top_donors && data.top_donors.length
-                ? donorRows(data.top_donors, members)
-                : el("p", { class: "placeholder" }, "No organizational donors recorded.")
-            ),
+
+            // Organizational donors
+
+            el("section", {
+              class: "district-editorial dark-panel"
+            },
+
+              districtHeading("03", "Top organizational donors."),
+
+              el("p", { class: "district-intro" },
+                "Organizations, PACs and committees that gave to at least one of the district's legislators."
+              ),
+
+              el("p", {},
+                "Individual donors are counted but not named."
+              ),
+
+              el("div", { class: "table-wrapper" },
+
+                data.top_donors && data.top_donors.length
+                  ? donorRows(data.top_donors, members)
+                  : el("p", {},
+                      "No organizational donors recorded."
+                    )
+              )
+            )
           ]
-        : el("section", {},
-            el("h2", {}, "Campaign money"),
-            el("p", { class: "placeholder" }, `The money data for District ${n} isn't ready yet. Check back soon.`)
+
+        : el("section", { class: "district-editorial" },
+
+            districtHeading("02", "Campaign contributions."),
+
+            el("p", { class: "placeholder" },
+              `The money data for District ${n} isn't ready yet. Check back soon.`
+            )
           ),
 
-      el("section", {},
-        el("h2", {}, "Neighboring districts"),
-        el("p", {}, "Districts that share a border with this one. You can also click them on the map above."),
-        el("ul", { class: "neighbors" }, neighbors.map((other) =>
-          el("li", {}, el("a", { href: `district.html?d=${other}`, "aria-label": `District ${other}` }, other))
-        ))
+      // Neighboring districts
+
+      el("section", { class: "editorial-panel" },
+
+        districtHeading("04", "Neighboring districts."),
+
+        el("div", { class: "editorial-content" },
+
+          el("p", {},
+            "Districts that share a border with this one. You can also select them on the map above."
+          ),
+
+          el("ul", { class: "neighbors" },
+            neighbors.map(other =>
+              el("li", {},
+                el("a", {
+                  href: `district.html?d=${other}`,
+                  "aria-label": `District ${other}`
+                }, other)
+              )
+            )
+          )
+        )
       ),
 
-      el("nav", { class: "district-steps", "aria-label": "Other districts" },
-        n > 1 ? el("a", { href: `district.html?d=${n - 1}` }, `← District ${n - 1}`) : el("span"),
-        n < 49 ? el("a", { href: `district.html?d=${n + 1}` }, `District ${n + 1} →`) : el("span")
+      el("nav", {
+        class: "district-steps",
+        "aria-label": "Other districts"
+      },
+
+        n > 1
+          ? el("a", {
+              href: `district.html?d=${n - 1}`
+            }, `← District ${n - 1}`)
+          : el("span"),
+
+        n < 49
+          ? el("a", {
+              href: `district.html?d=${n + 1}`
+            }, `District ${n + 1} →`)
+          : el("span")
       )
     );
 
     locatorMap(locator, geo, n);
-    if (chart) chart.draw();
+
+    if (chart) {
+      chart.draw();
+    }
+
   } catch (error) {
     showError(error);
   }
