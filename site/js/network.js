@@ -244,12 +244,66 @@ function buildPage(pulled) {
   ui.methods = methodsSection(pulled);
 
   document.getElementById("app").replaceChildren(
-    el("h1", {}, "Who is funded by the same donors"),
-    el("p", { class: "net-intro" },
-      `Organizations that gave to the 147 members of the Washington Legislature seated for the 2026 session, from Public Disclosure Commission reports (pulled ${pulled}). ` +
-      "Individual donors and party or caucus committees are left out. Both views are built from the same records: each organization's contributions to each legislator."),
-    el("div", { class: "net-bar" }, tablist, reset),
-    el("div", { class: "net-main", id: "net-tabpanel", role: "tabpanel" }, card, panel),
+
+    el("div", { class: "network-hero" },
+
+      el("span", { class: "eyebrow" },
+        "Olympia Money Map / Network Explorer"
+      ),
+
+      el("h1", {}, "Follow the money."),
+
+      el("p", {},
+        "Explore the relationships between Washington State legislators and the organizations that fund their campaigns."
+      ),
+
+      el("div", { class: "network-overview" },
+
+        el("div", {},
+          el("h2", {}, "Legislators"),
+          el("p", {}, "Connected by the organizational donors they share.")
+        ),
+
+        el("div", {},
+          el("h2", {}, "Donors"),
+          el("p", {}, "Connected by the legislators they fund together.")
+        )
+      )
+    ),
+
+    el("section", { class: "network-explorer" },
+
+      el("div", { class: "explore-heading" },
+
+        el("div", { class: "editorial-heading" },
+          el("span", { class: "editorial-number" }, "01"),
+          el("h2", {}, "Explore the network.")
+        ),
+
+        el("div", { class: "editorial-content" },
+
+          el("p", { class: "net-intro" },
+            `Organizations that gave to the 147 members of the Washington Legislature seated for the 2026 session, from Public Disclosure Commission reports (pulled ${pulled}).`
+          ),
+
+          el("p", {},
+            "Individual donors and party or caucus committees are left out. Both views are built from the same contribution records."
+          )
+        )
+      ),
+
+      el("div", { class: "net-bar" },
+        tablist,
+        reset
+      ),
+
+      el("div", {
+        class: "net-main",
+        id: "net-tabpanel",
+        role: "tabpanel"
+      }, card, panel)
+    ),
+
     ui.methods
   );
 
@@ -298,11 +352,37 @@ function methodsSection(pulled) {
     ["methods-limits", "What this does and doesn't show",
       "A shared donor means two legislators received money from the same organization. It does not show coordination, influence or how anyone votes. The strongest ties are the most reliable results; the exact order of lower-ranked ties can shift with further name cleanup."],
   ];
-  return el("section", { class: "net-methods", "aria-labelledby": "methods-heading" },
-    el("h2", { id: "methods-heading" }, "How these measures are calculated"),
+  return el("section", {
+    class: "net-methods editorial-panel dark-panel",
+    "aria-labelledby": "methods-heading"
+  },
+
+    el("div", { class: "editorial-heading" },
+
+      el("span", { class: "editorial-number" }, "02"),
+
+      el("h2", { id: "methods-heading" },
+        "Understanding the network."
+      )
+    ),
+
+    el("div", { class: "editorial-content" },
+
+      el("p", { class: "editorial-lead" },
+        "How these measures are calculated."
+      ),
+
     parts.map(([id, title, text]) =>
-      el("details", { id, class: "net-method" }, el("summary", {}, title), el("p", {}, text)))
-  );
+      el("details", {
+        id,
+        class: "net-method"
+      },
+        el("summary", {}, title),
+        el("p", {}, text)
+      )
+    )
+  )
+);
 }
 
 // Which subsection explains each "Size by" choice
