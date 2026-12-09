@@ -37,8 +37,8 @@ from build_site_data import (OUT, build_roster, load_raw, prepare_contributions,
 LEG_BACKBONE_K = 8     # each legislator keeps its 8 strongest ties in the drawn network
 DONOR_BACKBONE_K = 5   # each organization keeps its 5 strongest ties
 MIN_REACH = 10         # the donor network only includes organizations funding 10+ legislators
-PERSONAL_ORGS = 10     # personal network: the legislator's top 10 organizations...
-PERSONAL_PEERS = 15    # ...and up to 15 other legislators those organizations fund most often
+PERSONAL_TIES = 8      # personal network: the legislator's 8 strongest ties...
+PERSONAL_DONORS = 3    # ...each with its 3 most distinctive shared donors
 
 
 # ---------------------------------------------------------------- helpers
@@ -300,37 +300,36 @@ def main():
     print("\nWest Coast Mobile Home Parks after merging:", "; ".join(f"{org_label[o]} ({o}, funds {reach.get(o, 0)})" for o in wc))
 
     # ------------------------------------------------ 9. personal networks
-    # For each legislator: their top organizations by dollars, and the other legislators those
-    # same organizations fund most often. Shows "who else this legislator's money also backs".
-    amount = links.set_index(["donor_id", "id"]).amount.to_dict()
+    # For each legislator: their strongest ties (by score on the FULL legislator network, not the
+    # backbone), and for each tie the "distinctive" shared donors behind it. A distinctive donor is
+    # one that funds few legislators: under the 1/(n-1) rule it adds the most to the tie's score.
+    orgs_of = links.groupby("id").donor_id.apply(set).to_dict()   # legislator -> organizations funding them
     empty = []
     for l in roster.id:
-        mine = links[links.id == l].sort_values(["amount", "donor_id"], ascending=[False, True]).head(PERSONAL_ORGS)
-        nodes, edges = [], []
-        if len(mine):
-            nodes.append({"id": l, "label": name[l], "kind": "legislator", "party": party[l]})
-            peers = {}
-            for o in mine.donor_id:
-                nodes.append({"id": o, "label": org_label[o], "kind": "org", "type": org_type[o]})
-                edges.append({"source": o, "target": l, "amount": round(amount[(o, l)])})
-                for other in funds[o] - {l}:
-                    c, total = peers.get(other, (0, 0))
-                    peers[other] = (c + 1, total + amount[(o, other)])
-            # most often = funded by the most of these organizations; ties broken by dollars
-            top_peers = sorted(peers, key=lambda p: (-peers[p][0], -peers[p][1], p))[:PERSONAL_PEERS]
-            for p in top_peers:
-                nodes.append({"id": p, "label": name[p], "kind": "legislator", "party": party[p]})
-                edges += [{"source": o, "target": p, "amount": round(amount[(o, p)])}
-                          for o in mine.donor_id if p in funds[o]]
-        else:
+        neighbors = sorted(G[l].items(), key=lambda kv: (-kv[1]["score"], name[kv[0]]))[:PERSONAL_TIES]
+        personal = {"ties": [], "donors": []}
+        used = set()
+        for other, d in neighbors:
+            shared = orgs_of[l] & orgs_of[other]
+            # fewest legislators funded first (biggest share of the score); ties broken by name
+            top = sorted(shared, key=lambda o: (reach[o], org_label[o]))[:PERSONAL_DONORS]
+            used.update(top)
+            personal["ties"].append({
+                "id": other, "name": name[other], "party": party[other], "chamber": info.chamber[other],
+                "district": int(info.district[other]), "score": round(d["score"], 4),
+                "shared_donors": d["shared_donors"], "top_donors": top,
+            })
+        personal["donors"] = [{"id": o, "label": org_label[o], "type": org_type[o], "reach": reach[o]}
+                              for o in sorted(used, key=lambda o: (reach[o], org_label[o]))]
+        if not neighbors:
             empty.append(l)
         path = OUT / "legislators" / f"{l}.json"
         data = json.loads(path.read_text(encoding="utf-8"))
-        data["personal_network"] = {"nodes": nodes, "edges": edges}
+        data["personal_network"] = personal
         write_json(path, {k: v for k, v in data.items() if k not in ("snapshot", "pulled")})
     heading("9. Personal networks")
-    print(f"Filled {len(roster)} legislator files; empty (no organization money): "
-          + (", ".join(f"{name[l]} ({l})" for l in empty) or "none"))
+    print(f"Filled {len(roster)} legislator files ({PERSONAL_TIES} strongest ties, {PERSONAL_DONORS} distinctive donors each); "
+          "no ties: " + (", ".join(f"{name[l]} ({l})" for l in empty) or "none"))
 
     # ------------------------------------------------ 10. privacy check
     heading("10. Privacy check")

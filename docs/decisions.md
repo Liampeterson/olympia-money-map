@@ -26,3 +26,4 @@ One line per decision, newest at the bottom. The reasons and alternatives behind
 | 2026-12-06 | **Map opens in 2D over shaded relief; 3D shows spikes:** 2D is fast on every device. 3D draws a spike per district instead of raising whole districts, with real terrain off. Measured: the page is ready in about 1.8 s instead of 5.4 s. |
 | 2026-12-06 | **Page scroll isn't trapped by the map:** the wheel zooms the map only after a click on it (or with Ctrl). |
 | 2026-12-07 | **Home page is map-first:** under the header come the search bar and the map, filling the window; the title, numbers, district list and purpose are below it. |
+| 2026-12-08 | **Home page merged with Yousef's redesign:** the map stays first; his green title block, district directory and "Why this project matters" follow it. |

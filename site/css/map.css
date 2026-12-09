@@ -8,7 +8,9 @@
 main.home { max-width: 1280px; padding-top: var(--space-2); }
 /* The map runs edge to edge, wider than main; clip the sideways overflow 100vw causes with a scrollbar */
 html:has(main.home) { overflow-x: clip; }
-.home .explore-section { margin-top: 0; }
+/* The map section is not a card like the sections below it: the map runs edge to edge */
+.home .explore-section { margin-top: 0; padding: 0; background: none; border: 0; border-radius: 0; }
+.home .home-hero { margin-top: var(--space-4); }
 
 .map-tools {
   display: flex;
@@ -16,56 +18,12 @@ html:has(main.home) { overflow-x: clip; }
   align-items: end;
   justify-content: space-between;
   gap: var(--space-2) var(--space-3);
+  /* Yousef's panel look, kept to one row so the map stays near the top */
+  padding: var(--space-2) var(--space-3);
+  background: var(--paper);
+  border-top: 3px solid var(--evergreen);
+  border-radius: 0 0 6px 6px;
 }
-
-/* Below the map */
-.home .section-label {
-  margin: 0 0 var(--space-1);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--evergreen);
-}
-.home-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: var(--space-3) var(--space-5);
-  align-items: center;
-}
-.home-intro h2 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 700; }
-.home-intro-text p:last-child { margin-bottom: 0; font-size: 1.1rem; }
-.home-stats {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-.home-stats li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: var(--space-2);
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-top: 4px solid var(--evergreen);
-  border-radius: 8px;
-}
-.home-stats strong {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
-  line-height: 1;
-  color: var(--evergreen);
-}
-.home-stats span { color: var(--muted); font-size: 0.92rem; line-height: 1.3; }
-.home .all-districts h2, .home .mission-section h2 { font-size: 2rem; }
-.home .mission-section { padding-top: var(--space-4); border-top: 1px solid var(--rule); }
-.home .mission-section p { color: var(--ink); }
-.text-link { font-weight: 600; color: var(--evergreen); text-underline-offset: 0.2em; }
-.text-link:hover { color: var(--evergreen-dark); }
 
 .find { flex: 1 1 26rem; }
 .find label, .shade-by legend {
@@ -575,14 +533,15 @@ button.map-quick:hover { background: var(--note); }
   margin-top: var(--space-4);
   align-items: start;
 }
-.district-overview > section { margin-top: 0; }
+
 .locator {
-  height: 360px;
+  position: relative;
+  height: 500px;
   border: 1px solid var(--rule);
   border-radius: 8px;
   background: #e8ece7;
 }
-.locator { position: relative; }
+
 .locator-tip {
   position: absolute;
   z-index: 5;
@@ -601,13 +560,24 @@ button.map-quick:hover { background: var(--note); }
 .donut-block {
   display: grid;
   grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
-  gap: var(--space-3) var(--space-4);
+  gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
-  max-width: 900px;
+  max-width: none;
 }
-.donut-headline { font-size: 1.1rem; }
-.donut-headline strong { font-family: var(--display); font-size: 1.6rem; }
-.donut { position: relative; max-width: 22rem; }
+.donut-headline {
+  font-size: 1.1rem;
+}
+
+.donut-headline strong {
+  font-family: var(--display);
+  font-size: 1.6rem;
+}
+
+.donut {
+  position: relative;
+  max-width: 22rem;
+}
+
 .donut-middle {
   position: absolute;
   inset: 0;
@@ -618,7 +588,15 @@ button.map-quick:hover { background: var(--note); }
   pointer-events: none;
   text-align: center;
 }
-.donut-figure { font-family: var(--display); font-weight: 700; font-size: 1.9rem; line-height: 1; }
+
+.donut-figure {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
 .donut-caption { color: var(--muted); font-size: 0.9rem; }
 
 .donut-hint { margin-top: 0.3rem; font-size: 0.8rem; font-weight: 600; color: var(--evergreen); }
@@ -713,16 +691,17 @@ button.map-quick:hover { background: var(--note); }
 .neighbors a {
   display: inline-grid;
   place-items: center;
-  min-width: 3.2rem;
-  height: 3.2rem;
-  padding: 0 0.5rem;
-  border: 2px solid var(--evergreen);
-  border-radius: 8px;
+  min-width: 4rem;
+  height: 4rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
   font-family: var(--display);
   font-weight: 700;
-  font-size: 1.6rem;
+  font-size: 2.25rem;
   text-decoration: none;
-  background: var(--surface);
+  background: var(--note);
+  color: var(--evergreen-dark);
 }
 .neighbors a:hover { background: var(--evergreen); color: #fff; }
 
@@ -742,16 +721,15 @@ button.map-quick:hover { background: var(--note); }
   .map { height: 62vh; min-height: 340px; }
   .map-legend { position: static; width: auto; margin: var(--space-1) clamp(1rem, 4vw, 2.5rem) 0; box-shadow: none; }
   .district-panel { position: static; width: auto; max-height: none; margin: var(--space-2) clamp(1rem, 4vw, 2.5rem) 0; box-shadow: none; }
-  .district-overview, .donut-block, .home-intro { grid-template-columns: 1fr; }
+  .district-overview, .donut-block { grid-template-columns: 1fr; }
   .recipients li { grid-template-columns: 1fr auto; }
   .recipient-bar { grid-column: 1 / -1; grid-row: 2; }
   .donut { margin: 0 auto; }
 }
 
 @media (max-width: 560px) {
+  .map-tools { padding: var(--space-2) 0.75rem; }
   .map-style { width: 10rem; padding: 0.5rem; }
-  .home-stats { gap: var(--space-1); }
-  .home-stats li { padding: var(--space-1) 0.75rem; }
   .find-row button { flex: 1 1 auto; }
   .segmented { display: flex; }
   .segmented span { flex: 1 1 50%; }

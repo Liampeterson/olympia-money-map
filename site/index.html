@@ -15,6 +15,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap"
     rel="stylesheet">
+
   <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/map.css">
@@ -24,12 +25,11 @@
 
   <main id="app" class="home home-page">
     <!-- The map comes first and fills the window; everything else is below it -->
-    <section id="explore" class="explore-section" aria-labelledby="explore-title">
-      <h1 id="explore-title" class="visually-hidden">Olympia Money Map: find your Washington legislative district and who funds your legislators</h1>
+    <section id="explore" class="explore-section" aria-label="Find your district on the map">
 
       <div class="map-tools">
         <form id="find-form" class="find" role="search">
-          <label for="find-input">Find your district</label>
+          <label for="find-input">Search for a district</label>
           <div class="find-row">
             <div class="find-box">
               <input id="find-input" type="search" autocomplete="off" spellcheck="false"
@@ -62,40 +62,71 @@
       </div>
     </section>
 
-    <section class="home-intro" aria-labelledby="intro-title">
-      <div class="home-intro-text">
-        <p class="section-label">Washington State · Campaign finance</p>
-        <h2 id="intro-title">Follow the money in Olympia</h2>
-        <p>Every state legislator runs on donations. See who paid for the campaigns of the 147 people who
-          represent you, district by district, and which donors fund lawmakers across the state and across party lines.</p>
+    <section class="home-hero">
+      <div class="hero-content">
+        <span class="eyebrow">Washington State / 2025–26 Legislature</span>
+        <h1>Who funds your legislators?</h1>
+        <p>
+          A public website that shows who funds Washington State legislators and how shared donors connect them.
+          Their campaigns raised $29.9 million; see who gave it, district by district.
+        </p>
       </div>
-      <ul class="home-stats">
-        <li><strong>49</strong><span>Legislative districts</span></li>
-        <li><strong>147</strong><span>Legislative seats</span></li>
-        <li><strong>$29.9M</strong><span>Raised by their campaigns</span></li>
-      </ul>
+
+      <div class="overview-grid">
+        <div class="overview-card">
+          <strong>49</strong>
+          <span>Legislative districts</span>
+        </div>
+        <div class="overview-card">
+          <strong>98</strong>
+          <span>Representatives</span>
+        </div>
+        <div class="overview-card">
+          <strong>49</strong>
+          <span>Senators</span>
+        </div>
+      </div>
     </section>
 
-    <section class="all-districts" aria-labelledby="all-districts-title">
-      <p class="section-label">District explorer</p>
-      <h2 id="all-districts-title">All 49 districts</h2>
-      <p>The same districts as the map, as a list. Each one opens its profile: legislators, money raised and top donors.</p>
+    <section class="all-districts district-directory">
+      <div class="explore-heading">
+        <div class="editorial-heading">
+          <span class="editorial-number">01</span>
+          <h2>District directory.</h2>
+        </div>
+        <div class="editorial-content">
+          <p>
+            Browse all 49 legislative districts in Washington, the same districts as the map.
+            Select a district to examine its elected officials and campaign contributions.
+          </p>
+        </div>
+      </div>
       <div id="district-list">Loading districts…</div>
     </section>
 
-    <section class="mission-section" aria-labelledby="purpose-title">
-      <p class="section-label">Our purpose</p>
-      <h2 id="purpose-title">Campaign money is public. It should also be easy to read.</h2>
-      <p>
-        Washington's Public Disclosure Commission publishes every contribution to every legislative campaign,
-        but as long lists of individual records. We turned the 2022–2025 records for today's Legislature into a map:
-        find your district, see who funds the people who represent you, and follow a donor from one district to the next.
-      </p>
-      <p>
-        Organizations are named; individual donors are only counted, never named. We don't endorse candidates or parties,
-        and a donation is not proof of influence. The point is to make the public record easy to see.
-      </p>
-      <a href="about.html" class="text-link">Learn about the project →</a>
+    <section class="editorial-panel dark-panel">
+      <div class="editorial-heading">
+        <span class="editorial-number">02</span>
+        <h2>Why this project matters.</h2>
+      </div>
+      <div class="editorial-content">
+        <p class="editorial-lead">
+          While campaign finance data is technically publicly available in Washington state,
+          it remains largely opaque and inaccessible to the average citizen.
+        </p>
+        <p>
+          Our goal is to aggregate this information in one place. This tool is our way of combining
+          technical skills to help solve a social issue, and promote legislative transparency.
+        </p>
+        <p>
+          Organizations are named; individual donors are only counted, never named. We don't endorse
+          candidates or parties, and a donation is not proof of influence.
+        </p>
+        <div class="about-actions">
+          <a href="about.html" class="about-network-button">About the project →</a>
+          <a href="network.html" class="about-network-button">Explore the network →</a>
+        </div>
+      </div>
     </section>
 
   </main>

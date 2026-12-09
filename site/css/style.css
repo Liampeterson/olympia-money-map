@@ -27,9 +27,13 @@
   --space-5: 4rem;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
@@ -40,9 +44,20 @@ body {
   background: var(--paper);
 }
 
-a { color: var(--evergreen); text-underline-offset: 0.18em; }
-a:hover { color: var(--evergreen-dark); }
-:focus-visible { outline: 3px solid var(--evergreen); outline-offset: 2px; border-radius: 2px; }
+a {
+  color: var(--evergreen);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--evergreen-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--evergreen);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
 
 /* ---------- Header, banner, footer ---------- */
 
@@ -56,6 +71,7 @@ a:hover { color: var(--evergreen-dark); }
   background: var(--ink);
   color: #fff;
 }
+
 .site-title {
   font-family: var(--display);
   font-weight: 700;
@@ -64,8 +80,17 @@ a:hover { color: var(--evergreen-dark); }
   color: #fff;
   text-decoration: none;
 }
-.site-title:hover { color: var(--evergreen-light); }
-.site-header nav { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+
+.site-title:hover {
+  color: var(--evergreen-light);
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
 .site-header nav a {
   color: #dfe7e2;
   text-decoration: none;
@@ -73,9 +98,19 @@ a:hover { color: var(--evergreen-dark); }
   padding: 0.25rem 0;
   border-bottom: 3px solid transparent;
 }
-.site-header nav a:hover { color: #fff; }
-.site-header nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--evergreen-light); }
-.site-header :focus-visible { outline-color: var(--evergreen-light); }
+
+.site-header nav a:hover {
+  color: #fff;
+}
+
+.site-header nav a[aria-current="page"] {
+  color: #fff;
+  border-bottom-color: var(--evergreen-light);
+}
+
+.site-header :focus-visible {
+  outline-color: var(--evergreen-light);
+}
 
 .banner {
   margin: 0;
@@ -103,15 +138,202 @@ main {
 
 /* ---------- Type ---------- */
 
-h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; }
-h1 { font-size: clamp(2.6rem, 6.5vw, 4.5rem); font-weight: 700; letter-spacing: -0.005em; }
-h2 { font-size: 1.75rem; font-weight: 600; margin-bottom: var(--space-2); }
-h3 { font-size: 1.3rem; font-weight: 600; }
-p { margin: 0 0 var(--space-2); max-width: var(--measure); }
-.lede { font-size: 1.25rem; color: var(--muted); max-width: 56ch; margin-top: var(--space-2); }
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  line-height: 1.05;
+  margin: 0;
+}
 
-section { margin-top: var(--space-5); }
-section > h2 + p:not(.figure) { color: var(--muted); }
+h1 {
+  font-size: clamp(2.6rem, 6.5vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 var(--space-2);
+  max-width: var(--measure);
+}
+
+.lede {
+  font-size: 1.25rem;
+  color: var(--muted);
+  max-width: 56ch;
+  margin-top: var(--space-2);
+}
+
+section {
+  margin-top: var(--space-5);
+}
+
+section>h2+p:not(.figure) {
+  color: var(--muted);
+}
+
+/* Homepage */
+
+.home-hero {
+  margin-top: 0;
+  padding: clamp(2.5rem, 7vw, 6rem);
+  background: linear-gradient(135deg, #182f28, #2f5d46);
+  border-radius: 16px;
+  color: white;
+}
+
+.home-hero .hero-content {
+  max-width: 800px;
+}
+
+.home-hero .eyebrow {
+  display: block;
+  color: var(--evergreen-light);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.home-hero h1 {
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.home-hero p {
+  color: #dce8df;
+  font-size: 1.25rem;
+  line-height: 1.65;
+  margin: 2rem 0;
+}
+
+.home-hero .primary-button {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid var(--evergreen-light);
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-hero .primary-button:hover {
+  background: var(--evergreen-light);
+  color: var(--evergreen-dark);
+}
+
+/* Legislative overview */
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.overview-card strong {
+  font-family: var(--display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1;
+  color: white;
+}
+
+.overview-card span {
+  color: var(--evergreen-light);
+}
+
+/* District explorer and directory */
+
+.explore-section,
+.district-directory {
+  margin-top: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+
+.explore-heading {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding: 1.5rem 0;
+}
+
+.explore-heading p:last-child {
+  margin-bottom: 0;
+}
+
+.district-directory .district-grid {
+  margin-top: 2rem;
+}
+
+.district-directory .district-tile a {
+  height: 100%;
+  background: var(--paper);
+  border-radius: 6px;
+}
+
+.district-directory .district-tile a:hover {
+  background: var(--note);
+  border-color: var(--evergreen);
+}
+
+@media (max-width: 760px) {
+  .home-hero {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .home-hero h1 {
+    font-size: 3.5rem;
+  }
+
+  .overview-grid {
+    gap: 1rem;
+  }
+
+  .overview-card span {
+    font-size: 0.85rem;
+  }
+
+  .explore-heading {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .explore-section,
+  .district-directory {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 /* ---------- Home: district tiles (until the map replaces them) ---------- */
 
@@ -132,6 +354,7 @@ section > h2 + p:not(.figure) { color: var(--muted); }
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
   gap: var(--space-2);
 }
+
 .district-tile a {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -144,7 +367,11 @@ section > h2 + p:not(.figure) { color: var(--muted); }
   color: var(--ink);
   text-decoration: none;
 }
-.district-tile a:hover { border-color: var(--evergreen); }
+
+.district-tile a:hover {
+  border-color: var(--evergreen);
+}
+
 .district-tile .number {
   font-family: var(--display);
   font-weight: 700;
@@ -154,7 +381,12 @@ section > h2 + p:not(.figure) { color: var(--muted); }
   min-width: 2ch;
   text-align: center;
 }
-.district-tile .members { font-size: 0.95rem; color: var(--muted); line-height: 1.4; }
+
+.district-tile .members {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
 
 /* ---------- District hero: the route-marker number ---------- */
 
@@ -164,6 +396,7 @@ section > h2 + p:not(.figure) { color: var(--muted); }
   gap: var(--space-2) var(--space-4);
   align-items: end;
 }
+
 .route-number {
   font-family: var(--display);
   font-weight: 700;
@@ -172,8 +405,15 @@ section > h2 + p:not(.figure) { color: var(--muted); }
   color: var(--evergreen);
   font-variant-numeric: lining-nums;
 }
-.district-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
-.district-hero p { margin: var(--space-1) 0 0; color: var(--muted); }
+
+.district-hero h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.district-hero p {
+  margin: var(--space-1) 0 0;
+  color: var(--muted);
+}
 
 /* ---------- People ---------- */
 
@@ -185,14 +425,33 @@ section > h2 + p:not(.figure) { color: var(--muted); }
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: var(--space-2);
 }
+
 .person {
   padding: var(--space-2) var(--space-2) var(--space-2) 0;
   border-top: 4px solid var(--other);
 }
-.person.party-D { border-top-color: var(--dem); }
-.person.party-R { border-top-color: var(--rep); }
-.person .name { font-family: var(--display); font-weight: 600; font-size: 1.5rem; display: block; margin-top: var(--space-1); }
-.person .detail { color: var(--muted); font-size: 0.95rem; display: block; }
+
+.person.party-D {
+  border-top-color: var(--dem);
+}
+
+.person.party-R {
+  border-top-color: var(--rep);
+}
+
+.person .name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  display: block;
+  margin-top: var(--space-1);
+}
+
+.person .detail {
+  color: var(--muted);
+  font-size: 0.95rem;
+  display: block;
+}
 
 .party {
   display: inline-flex;
@@ -200,6 +459,7 @@ section > h2 + p:not(.figure) { color: var(--muted); }
   gap: 0.4em;
   font-weight: 500;
 }
+
 .party::before {
   content: "";
   width: 0.7em;
@@ -207,8 +467,14 @@ section > h2 + p:not(.figure) { color: var(--muted); }
   border-radius: 2px;
   background: var(--other);
 }
-.party.party-D::before { background: var(--dem); }
-.party.party-R::before { background: var(--rep); }
+
+.party.party-D::before {
+  background: var(--dem);
+}
+
+.party.party-R::before {
+  background: var(--rep);
+}
 
 .tag {
   display: inline-block;
@@ -231,13 +497,46 @@ section > h2 + p:not(.figure) { color: var(--muted); }
   margin: 0 0 var(--space-1);
 }
 
-table { border-collapse: collapse; width: 100%; max-width: 760px; font-variant-numeric: tabular-nums; }
-th, td { padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
-th { text-align: left; font-weight: 600; color: var(--muted); font-size: 0.9rem; }
-td.amount, th.amount { text-align: right; padding-right: 0; white-space: nowrap; }
-td.rank { color: var(--muted); width: 2.5rem; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 760px;
+  font-variant-numeric: tabular-nums;
+}
 
-.bars { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+th,
+td {
+  padding: 0.55rem 0.75rem 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: baseline;
+}
+
+th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+td.amount,
+th.amount {
+  text-align: right;
+  padding-right: 0;
+  white-space: nowrap;
+}
+
+td.rank {
+  color: var(--muted);
+  width: 2.5rem;
+}
+
+.bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 760px;
+}
+
 .bars li {
   display: grid;
   grid-template-columns: 9rem 1fr 7rem;
@@ -245,11 +544,33 @@ td.rank { color: var(--muted); width: 2.5rem; }
   align-items: center;
   padding: 0.4rem 0;
 }
-.bars .track { display: block; height: 0.9rem; background: var(--note); border-radius: 2px; overflow: hidden; }
-.bars .fill { display: block; height: 100%; background: var(--evergreen); }
-.bars .amount { text-align: right; font-variant-numeric: tabular-nums; }
 
-.connected { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+.bars .track {
+  display: block;
+  height: 0.9rem;
+  background: var(--note);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.bars .fill {
+  display: block;
+  height: 100%;
+  background: var(--evergreen);
+}
+
+.bars .amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.connected {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 760px;
+}
+
 .connected li {
   display: flex;
   flex-wrap: wrap;
@@ -258,11 +579,28 @@ td.rank { color: var(--muted); width: 2.5rem; }
   padding: 0.6rem 0;
   border-bottom: 1px solid var(--rule);
 }
-.connected .count { color: var(--muted); font-variant-numeric: tabular-nums; }
 
-.back { display: inline-block; margin-bottom: var(--space-3); font-weight: 500; }
-.meta { font-size: 1.15rem; color: var(--muted); margin-top: var(--space-1); }
-.meta > * + *::before { content: ", "; color: var(--muted); }
+.connected .count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  font-weight: 500;
+}
+
+.meta {
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin-top: var(--space-1);
+}
+
+.meta>*+*::before {
+  content: ", ";
+  color: var(--muted);
+}
 
 /* ---------- Placeholders and states ---------- */
 
@@ -274,7 +612,11 @@ td.rank { color: var(--muted); width: 2.5rem; }
   background: var(--surface);
   max-width: 760px;
 }
-.error { color: var(--rep); font-weight: 500; }
+
+.error {
+  color: var(--rep);
+  font-weight: 500;
+}
 
 .visually-hidden {
   position: absolute;
@@ -287,18 +629,32 @@ td.rank { color: var(--muted); width: 2.5rem; }
 
 /* ---------- About ---------- */
 
-.prose h2 { margin-top: var(--space-4); }
+.prose h2 {
+  margin-top: var(--space-4);
+}
 
 /* ---------- Small screens ---------- */
 
 @media (max-width: 560px) {
-  .district-hero { grid-template-columns: 1fr; }
-  .bars li { grid-template-columns: 1fr 6rem; }
-  .bars .track { grid-column: 1 / -1; grid-row: 2; }
+  .district-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .bars li {
+    grid-template-columns: 1fr 6rem;
+  }
+
+  .bars .track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 .site-header {
@@ -375,7 +731,7 @@ td.rank { color: var(--muted); width: 2.5rem; }
   padding: 0.65rem 0;
   white-space: nowrap;
   transition: color 0.2s ease,
-              border-color 0.2s ease;
+    border-color 0.2s ease;
 }
 
 .site-header nav a:hover {
@@ -520,59 +876,67 @@ td.rank { color: var(--muted); width: 2.5rem; }
 /* Profile hero */
 
 .profile-hero {
-  background: linear-gradient(
-    135deg,
-    #182f28,
-    #2f5d46
-  );
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
+  background: var(--evergreen-dark);
   color: white;
   padding: clamp(2rem, 5vw, 4rem);
-  border-radius: 16px;
+  border-radius: 14px;
 }
 
 .profile-hero h1 {
-  font-size: clamp(2.8rem, 6vw, 4.5rem);
-  margin-bottom: 1.25rem;
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
 }
 
-.profile-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  color: #dce8df;
+.profile-identity {
+  min-width: 0;
 }
 
-.profile-meta .party {
-  padding: 0.35rem 0.8rem;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  color: white;
+.profile-total {
+  border-left: 1px solid var(--evergreen-light);
+  padding-left: 3rem;
+  min-width: 0;
 }
 
-.profile-cycle {
-  margin: 1rem 0 0;
+.profile-total span {
+  display: block;
+  font-size: 1rem;
   color: var(--evergreen-light);
-  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+.profile-total strong {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 1;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 /* Summary statistics */
 
 .profile-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
   margin-top: 1.5rem;
 }
 
 .profile-stat {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.75rem;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
+  flex-direction: column-reverse;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--note);
+  border-radius: 14px;
 }
 
 .profile-stat span {
@@ -592,15 +956,19 @@ td.rank { color: var(--muted); width: 2.5rem; }
 
 .profile-panel {
   margin-top: 1.5rem;
-  padding: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(2rem, 5vw, 4rem);
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 14px;
 }
 
 .profile-panel h2 {
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
-  margin-bottom: 1.5rem;
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin-bottom: 2rem;
 }
 
 .panel-note {
@@ -613,13 +981,14 @@ td.rank { color: var(--muted); width: 2.5rem; }
 
 .funding-chart {
   display: grid;
-  grid-template-columns: minmax(180px, 280px) 1fr;
-  align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
 }
 
 .funding-donut {
   width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
   aspect-ratio: 1;
   border-radius: 50%;
   display: flex;
@@ -627,7 +996,7 @@ td.rank { color: var(--muted); width: 2.5rem; }
   justify-content: center;
 }
 
-.donut-center {
+.funding-donut .donut-center {
   width: 72%;
   height: 72%;
   background: var(--surface);
@@ -638,13 +1007,13 @@ td.rank { color: var(--muted); width: 2.5rem; }
   justify-content: center;
 }
 
-.donut-center strong {
+.funding-donut .donut-center strong {
   font-family: var(--display);
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   color: var(--ink);
 }
 
-.donut-center span {
+.funding-donut .donut-center span {
   font-size: 0.8rem;
   color: var(--muted);
   text-align: center;
@@ -694,6 +1063,39 @@ td.rank { color: var(--muted); width: 2.5rem; }
 }
 
 /* Donor table */
+
+.legislator-page .editorial-panel table {
+  max-width: none;
+}
+
+.legislator-page .dark-panel th {
+  color: var(--evergreen-light);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.legislator-page .dark-panel td {
+  color: #dce8df;
+}
+
+.legislator-page .dark-panel th,
+.legislator-page .dark-panel td {
+  padding: 1rem 0.75rem;
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+.legislator-page .dark-panel td.amount {
+  color: white;
+  font-weight: 600;
+}
+
+.legislator-page .dark-panel tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.legislator-page .dark-panel a {
+  color: var(--evergreen-light);
+}
 
 .table-wrapper {
   overflow-x: auto;
@@ -793,11 +1195,27 @@ td.rank { color: var(--muted); width: 2.5rem; }
 
 /* Network graph */
 
-.profile-panel #personal-network {
-  max-width: none;
-  min-height: 300px;
-  border-radius: 12px;
-  background: var(--paper);
+.profile-network-section {
+  margin-top: 1.5rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+
+.profile-network-section .editorial-heading {
+  margin-bottom: 2rem;
+}
+
+.profile-network-section #personal-network {
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.profile-network-section > .back {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
 }
 
 /* Responsive layout */
@@ -811,18 +1229,29 @@ td.rank { color: var(--muted); width: 2.5rem; }
     padding: 1.25rem;
   }
 
-  .funding-chart {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
   .funding-donut {
     max-width: 240px;
-    margin: 0 auto;
   }
 
   .profile-hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
     padding: 2rem 1.5rem;
+  }
+
+  .profile-total {
+    border-left: none;
+    border-top: 1px solid var(--evergreen-light);
+    padding-left: 0;
+    padding-top: 1.5rem;
+  }
+
+  .profile-hero h1 {
+    font-size: 3rem;
+  }
+
+  .profile-network-section {
+    padding: 1.25rem;
   }
 
   .profile-panel td {
@@ -1191,8 +1620,8 @@ td.rank { color: var(--muted); width: 2.5rem; }
 
 /* Shared content panels */
 
-.district-page > section,
-.network-page > section {
+.district-page>section,
+.network-page>section {
   margin-top: 1.5rem;
   padding: clamp(1.5rem, 4vw, 2.5rem);
   background: var(--surface);
@@ -1219,17 +1648,14 @@ td.rank { color: var(--muted); width: 2.5rem; }
 /* District hero */
 
 .district-page .district-hero {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(2rem, 5vw, 4rem);
-  background: linear-gradient(
-    135deg,
-    #182f28,
-    #2f5d46
-  );
-  border-radius: 16px;
-  color: white;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
+  gap: 2rem 3rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  background: var(--evergreen-dark);
+  border-radius: 14px;
+  color: white;
 }
 
 .district-page .route-number {
@@ -1239,8 +1665,9 @@ td.rank { color: var(--muted); width: 2.5rem; }
 }
 
 .district-page .district-hero h1 {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  line-height: 1;
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
 }
 
 .district-page .district-hero p {
@@ -1249,31 +1676,71 @@ td.rank { color: var(--muted); width: 2.5rem; }
   margin-top: 1rem;
 }
 
+.district-identity .eyebrow {
+  display: block;
+  color: var(--evergreen-light);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+}
+
+.district-total {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--evergreen-light);
+  padding-top: 2rem;
+}
+
+.district-total > span {
+  display: block;
+  color: var(--evergreen-light);
+  margin-bottom: 0.75rem;
+}
+
+.district-total strong {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.district-page .district-total p {
+  margin-bottom: 0;
+}
+
+/* Legislator cards */
+
 /* Legislator cards */
 
 .district-page .people {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 1rem;
 }
 
 .district-page .person {
-  padding: 1.75rem;
+  padding: 1.5rem;
   background: var(--paper);
-  border-radius: 10px;
-  transition: transform 0.2s ease,
-              box-shadow 0.2s ease;
+  border-top: none;
+  border-left: 4px solid var(--other);
+  border-radius: 0 6px 6px 0;
 }
 
-.district-page .person:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(24, 37, 43, 0.08);
+.district-page .person.party-D {
+  border-left-color: var(--dem);
+}
+
+.district-page .person.party-R {
+  border-left-color: var(--rep);
 }
 
 .district-page .person .name {
   display: block;
-  font-size: 1.8rem;
-  line-height: 1.15;
-  margin: 1rem 0 0.75rem;
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  line-height: 1.1;
+  margin: 0.5rem 0 0.75rem;
   text-decoration: none;
   color: var(--ink);
   overflow-wrap: anywhere;
@@ -1285,12 +1752,33 @@ td.rank { color: var(--muted); width: 2.5rem; }
 }
 
 .district-page .person .party {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 
 .district-page .person .detail {
+  margin-top: 0.5rem;
   color: var(--muted);
-  line-height: 1.5;
+}
+
+.legislator-chamber {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.profile-link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.profile-link:hover {
+  text-decoration: underline;
 }
 
 /* Total campaign contributions */
@@ -1336,13 +1824,13 @@ td.rank { color: var(--muted); width: 2.5rem; }
 
 /* Network heading */
 
-.network-page > h1 {
+.network-page>h1 {
   color: var(--evergreen-dark);
   font-size: clamp(3rem, 7vw, 5.5rem);
   letter-spacing: -0.025em;
 }
 
-.network-page > .lede {
+.network-page>.lede {
   font-size: 1.2rem;
   max-width: 75ch;
   margin: 1.25rem 0 2rem;
@@ -1383,8 +1871,8 @@ td.rank { color: var(--muted); width: 2.5rem; }
    SHARED TABLE STYLING
    ======================================== */
 
-.district-page > section,
-.network-page > section {
+.district-page>section,
+.network-page>section {
   overflow-x: auto;
 }
 
@@ -1464,8 +1952,8 @@ td.rank { color: var(--muted); width: 2.5rem; }
     font-size: 2.5rem;
   }
 
-  .district-page > section,
-  .network-page > section {
+  .district-page>section,
+  .network-page>section {
     padding: 1.25rem;
   }
 
@@ -1484,4 +1972,85 @@ td.rank { color: var(--muted); width: 2.5rem; }
     flex-direction: column;
   }
 
+}
+
+
+/* District editorial sections */
+
+.district-page > .district-editorial,
+.district-page > .editorial-panel {
+  padding: clamp(2rem, 5vw, 4rem);
+}
+
+.district-page .editorial-heading h2 {
+  font-size: clamp(2.75rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.district-editorial > .editorial-heading {
+  margin-bottom: 2rem;
+}
+
+.district-page .district-intro {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  max-width: 68ch;
+}
+
+.district-page > .dark-panel {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+
+.district-page .dark-panel p {
+  color: #cbd3cc;
+}
+
+.district-page .dark-panel th {
+  background: transparent;
+  color: var(--evergreen-light);
+}
+
+.district-page .dark-panel td {
+  color: #dce8df;
+}
+
+.district-page .dark-panel th,
+.district-page .dark-panel td {
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+.district-page .dark-panel td.amount {
+  color: white;
+}
+
+.district-page .dark-panel .donor-type {
+  color: #cbd3cc;
+}
+
+.district-page .dark-panel a {
+  color: var(--evergreen-light);
+}
+
+.district-page .dark-panel tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 760px) {
+  .district-page > .district-editorial,
+  .district-page > .editorial-panel {
+    padding: 1.5rem;
+  }
+
+  .district-page .editorial-heading h2 {
+    font-size: 2.75rem;
+  }
+
+  .district-page .district-hero {
+    gap: 1.5rem;
+  }
 }

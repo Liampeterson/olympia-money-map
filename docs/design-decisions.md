@@ -360,8 +360,12 @@ rest of the window. The title ("Follow the money in Olympia"), the three headlin
 **How:** `site/js/map.js` measures where the map starts (`measureMapTop()`, into the CSS variable
 `--map-top`) and the map is sized to the bottom of the window from there. On phones the map keeps a fixed
 62% of the screen height, with the legend and panel below it.
-**Where:** `site/index.html`; "Home layout" in `site/css/map.css`. For Yousef: the sections below the map
-are styled in `map.css` (scoped to the home page) until he moves them into the site styles.
+**Where:** `site/index.html`; "Home layout" in `site/css/map.css`.
+**Merged with Yousef's redesign (2026-12-08):** the sections below the map are his, styled in
+`site/css/style.css`: the green "Who funds your legislators?" block with the three counts, "01 District
+directory." and "02 Why this project matters." His "Find your district." heading above the map was left
+out to keep the map at the top; its wording lives on in the search label. The search box stays the
+suggestion list (not a `<datalist>`), because it lists cities, ZIP codes and legislators.
 
 ### The page scrolls past the map
 *2026-12-06 · Angel · decided*
