@@ -87,7 +87,6 @@ function editorialSection(number, heading, content, dark = false) {
     class: dark ? "editorial-panel dark-panel" : "editorial-panel"
   },
     el("div", { class: "editorial-heading" },
-      el("span", { class: "editorial-number" }, number),
       el("h2", {}, heading)
     ),
     el("div", { class: "editorial-content" }, content)
@@ -247,7 +246,6 @@ function editorialSection(number, heading, content, dark = false) {
       },
 
         el("div", { class: "editorial-heading" },
-          el("span", { class: "editorial-number" }, "04"),
           el("h2", {}, "Donor network.")
         ),
 

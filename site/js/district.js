@@ -232,7 +232,6 @@ function donorRows(donors, members) {
 
 function districtHeading(number, heading) {
   return el("div", { class: "editorial-heading" },
-    el("span", { class: "editorial-number" }, number),
     el("h2", {}, heading)
   );
 }
