@@ -6,6 +6,7 @@ const SNAPSHOT_NOTE =
 
 const NAV = [
   { page: "map", href: "index.html", label: "Find your district" },
+  { page: "directory", href: "directory.html", label: "District directory" },
   { page: "network", href: "network.html", label: "Network explorer" },
   { page: "about", href: "about.html", label: "About" },
 ];
