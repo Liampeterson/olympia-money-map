@@ -276,7 +276,6 @@ function buildPage(pulled) {
       el("div", { class: "explore-heading" },
 
         el("div", { class: "editorial-heading" },
-          el("span", { class: "editorial-number" }, "01"),
           el("h2", {}, "Explore the network.")
         ),
 
@@ -359,8 +358,6 @@ function methodsSection(pulled) {
 
     el("div", { class: "editorial-heading" },
 
-      el("span", { class: "editorial-number" }, "02"),
-
       el("h2", { id: "methods-heading" },
         "Understanding the network."
       )
@@ -372,17 +369,17 @@ function methodsSection(pulled) {
         "How these measures are calculated."
       ),
 
-    parts.map(([id, title, text]) =>
-      el("details", {
-        id,
-        class: "net-method"
-      },
-        el("summary", {}, title),
-        el("p", {}, text)
+      parts.map(([id, title, text]) =>
+        el("details", {
+          id,
+          class: "net-method"
+        },
+          el("summary", {}, title),
+          el("p", {}, text)
+        )
       )
     )
-  )
-);
+  );
 }
 
 // Which subsection explains each "Size by" choice

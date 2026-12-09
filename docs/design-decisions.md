@@ -362,10 +362,12 @@ rest of the window. The title ("Follow the money in Olympia"), the three headlin
 62% of the screen height, with the legend and panel below it.
 **Where:** `site/index.html`; "Home layout" in `site/css/map.css`.
 **Merged with Yousef's redesign (2026-12-08):** the sections below the map are his, styled in
-`site/css/style.css`: the green "Who funds your legislators?" block with the three counts, "01 District
-directory." and "02 Why this project matters." His "Find your district." heading above the map was left
+`site/css/style.css`: the green "Who funds your legislators?" block with the three counts, a link to his
+District directory page (`directory.html`) and "Why this project matters." His "Find your district." heading above the map was left
 out to keep the map at the top; its wording lives on in the search label. The search box stays the
-suggestion list (not a `<datalist>`), because it lists cities, ZIP codes and legislators.
+suggestion list (not a `<datalist>`), because it lists cities, ZIP codes and legislators. His
+side-by-side fix for the panel (`#homepage-map-layout`) was for the old framed map and is not needed here:
+the map runs full width and the panel floats on it.
 
 ### The page scrolls past the map
 *2026-12-06 · Angel · decided*
