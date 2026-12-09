@@ -109,9 +109,11 @@ function watchHeaderHeight(header) {
   new ResizeObserver(set).observe(header);
 }
 
-// Title cards (the big green card at the top of each page) fill the screen on load, and shrink and
-// fade a little as the visitor scrolls past them. Pages that draw their card after loading data
-// get it picked up when it appears.
+// Title cards (the big green card at the top of each page) are the only thing on screen when a
+// page loads: edge to edge and the full height of the window (style.css, .has-title-card). The
+// header slides in once the visitor has scrolled most of the way past the card, the data-snapshot
+// note moves to just below the card, and a "← Back to …" link above the card moves inside it.
+// Pages that draw their card after loading data get it picked up when it appears.
 const TITLE_CARDS = ".home-hero, .network-hero, .about-hero, .directory-hero, .district-hero, .profile-hero";
 
 function watchTitleCard() {
@@ -122,7 +124,17 @@ function watchTitleCard() {
     if (!card || card.dataset.titleCard) return false;
     card.dataset.titleCard = "on";
     card.classList.add("title-card");
-    fitTitleCard(card);
+    // Hide the header at once (no slide) when the card first appears; scrolling slides it after that
+    document.body.classList.add("has-title-card", "title-card-settling");
+    setTimeout(() => document.body.classList.remove("title-card-settling"), 600);
+
+    // Nothing above the card: the back link goes inside it, the snapshot note right after it
+    const back = card.previousElementSibling;
+    if (back && back.matches("a.back")) { back.classList.add("title-back"); card.prepend(back); }
+    const banner = document.querySelector(".banner");
+    if (banner) card.after(banner);
+
+    revealHeaderAfter(card);
     animateTitleCard(card);
     return true;
   };
@@ -131,19 +143,21 @@ function watchTitleCard() {
   watch.observe(app, { childList: true, subtree: true });
 }
 
-// Fill the rest of the screen below the header and banner, leaving a small gap at the bottom
-function fitTitleCard(card) {
-  const fit = () => {
-    const top = card.getBoundingClientRect().top + window.scrollY;
-    card.style.setProperty("--title-card-h", `${Math.max(window.innerHeight - top - 24, 360)}px`);
-  };
-  fit();
-  // Measure again once fonts, the logo and late content have settled, and whenever the header resizes
-  window.addEventListener("resize", fit);
-  window.addEventListener("load", fit);
-  document.fonts?.ready.then(fit);
+// The header stays hidden while the card fills the screen and slides in once 60% of the card has
+// scrolled away. Keyboard users who tab into it always see it.
+function revealHeaderAfter(card) {
   const header = document.querySelector(".site-header");
-  if (header) new ResizeObserver(fit).observe(header);
+  if (!header) return;
+  let focused = false;
+  const update = () => {
+    const hidden = !focused && window.scrollY < card.offsetHeight * 0.6;
+    document.body.classList.toggle("header-hidden", hidden);
+  };
+  header.addEventListener("focusin", () => { focused = true; update(); });
+  header.addEventListener("focusout", () => { focused = false; update(); });
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 }
 
 // --scroll-out goes from 0 (card fully in view) to 1 (scrolled past); style.css turns it into

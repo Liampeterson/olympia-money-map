@@ -2138,11 +2138,46 @@ html { scroll-padding-top: calc(var(--header-h, 5rem) + 1rem); }
   background: rgba(255, 255, 255, 0.14);
 }
 
-/* ---------- Title cards: fill the screen on load, ease away on scroll ---------- */
-/* --title-card-h and --scroll-out are set by common.js (watchTitleCard) */
+/* ---------- Title cards: the only thing on screen on load, ease away on scroll ---------- */
+/* common.js (watchTitleCard) adds .title-card and body.has-title-card, toggles body.header-hidden
+   and sets --scroll-out */
 
-.title-card {
-  min-height: var(--title-card-h, auto);
+/* Header floats over the page and stays hidden until the card is mostly scrolled away */
+body.has-title-card .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  transition: transform 0.3s ease, visibility 0.3s;
+}
+
+body.has-title-card.header-hidden .site-header {
+  transform: translateY(-100%);
+  visibility: hidden;
+}
+
+body.title-card-settling .site-header { transition: none; }
+
+/* The full-width card must not cause sideways scrolling */
+body.has-title-card { overflow-x: clip; }
+
+body.has-title-card main { padding-top: 0; }
+
+/* The data-snapshot note, moved to just below the card */
+body.has-title-card main > .banner {
+  margin: 0 calc(50% - 50vw) var(--space-3);
+}
+
+body.has-title-card .title-card {
+  /* Full window, edge to edge; content kept to a readable width in the middle */
+  box-sizing: border-box;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100vw;
+  margin: 0 calc(50% - 50vw);
+  border-radius: 0;
+  padding-inline: max(clamp(1.5rem, 7vw, 6rem), calc(50vw - 640px));
   transform-origin: 50% 0;
   transform: translateY(calc(var(--scroll-out, 0) * 3rem)) scale(calc(1 - var(--scroll-out, 0) * 0.06));
   opacity: calc(1 - var(--scroll-out, 0) * 0.6);
@@ -2165,8 +2200,21 @@ html { scroll-padding-top: calc(var(--header-h, 5rem) + 1rem); }
   align-content: center;
 }
 
+/* "← Back to …" link, moved inside the card's top-left corner */
+body.has-title-card .title-card > .title-back {
+  position: absolute;
+  top: 1.5rem;
+  left: max(clamp(1.5rem, 7vw, 6rem), calc(50vw - 640px));
+  margin: 0;
+  color: var(--evergreen-light);
+  z-index: 1;
+}
+
+body.has-title-card .title-card > .title-back:hover { color: #fff; }
+
 @media (prefers-reduced-motion: reduce) {
   .title-card { transform: none; opacity: 1; }
+  body.has-title-card .site-header { transition: none; }
 }
 
 /* ---------- Home: bigger "Find your district" button ---------- */
