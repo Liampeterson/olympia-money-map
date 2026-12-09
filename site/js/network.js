@@ -382,8 +382,9 @@ function openMethod(id) {
   details.querySelector("summary").focus({ preventScroll: true });
 }
 
+// "How is this calculated?" for a "Size by" measure key, or for a methods subsection id directly
 function methodLink(key) {
-  const id = METHOD_FOR[key];
+  const id = METHOD_FOR[key] || key;
   const a = el("a", { href: `#${id}`, class: "net-method-link" }, "How is this calculated?");
   a.addEventListener("click", (e) => { e.preventDefault(); openMethod(id); });
   return a;
@@ -425,7 +426,9 @@ function renderAll() {
   }
   document.getElementById("net-tabpanel").setAttribute("aria-labelledby", `tab-${state.view}`);
   ui.explainer.textContent = explainer(view);
-  ui.headline.textContent = view.headlineText;
+  // The legislator example mentions a tie score, so it links to how ties are scored
+  ui.headline.replaceChildren(view.headlineText,
+    ...(view.kind === "legislators" ? [" ", methodLink("methods-score")] : []));
   renderControls();
   renderLegend();
   renderGraph();
