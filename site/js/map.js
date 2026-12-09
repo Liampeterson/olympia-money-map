@@ -701,27 +701,34 @@ require([
     return opening;
   }
 
-  // Resolves once at least `share` of the element is inside the window
+  // Resolves once `share` of the element is on screen, or, for an element taller than the window, that
+  // share of the window is filled by it (so short screens count too)
   function whenOnScreen(element, share = 0.35) {
+    const steps = Array.from({ length: 21 }, (_, i) => i / 20);
     return new Promise((resolve) => {
       const watch = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.intersectionRatio >= share)) {
+        const entry = entries[entries.length - 1];
+        const enough = share * Math.min(entry.boundingClientRect.height, window.innerHeight);
+        if (entry.isIntersecting && entry.intersectionRect.height >= enough) {
           watch.disconnect();
           resolve();
         }
-      }, { threshold: share });
+      }, { threshold: steps });
       watch.observe(element);
     });
   }
 
-  // "Find your district" scrolls down to the map and plays the opening again (unless the visitor has
-  // already picked something on the map, which the opening would only hide for a moment)
+  // "Find your district" scrolls down to the search bar and the map, and plays the opening again (unless
+  // the visitor has already picked something on the map, which the opening would only hide for a moment)
   function wireFindButton() {
     const button = document.querySelector('a[href="#explore"]');
     if (!button) return;
-    button.addEventListener("click", () => {
+    button.addEventListener("click", (event) => {
+      // Scroll to the search bar rather than the section's heading, so the map is in view on short screens too
+      event.preventDefault();
+      document.querySelector(".map-tools").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
       if (!state.layerView || state.selected || state.place || state.focus) return;
-      whenOnScreen(document.getElementById("map"), 0.6).then(() => playOpening());
+      whenOnScreen(document.getElementById("map"), 0.5).then(() => playOpening());
     });
   }
 
