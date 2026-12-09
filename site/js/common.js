@@ -48,18 +48,19 @@ function renderChrome(activePage) {
     )
   );
 
-  const header = el("header", { class: "site-header" },
-    el("div", { class: "header-container" },
-      brand,
-      nav
-    )
-  );
-
   const banner = el("div", { class: "banner", role: "note" },
     el("div", { class: "banner-container" },
       el("span", { class: "snapshot-label" }, "Data Snapshot"),
       el("span", {}, SNAPSHOT_NOTE)
     )
+  );
+
+  const header = el("header", { class: "site-header" },
+    el("div", { class: "header-container" },
+      brand,
+      nav
+    ),
+    banner  // the data-snapshot note stays at the top with the menu
   );
 
   const footer = el("footer", { class: "site-footer" },
@@ -93,7 +94,6 @@ function renderChrome(activePage) {
     )
   );
 
-  document.body.prepend(banner);
   document.body.prepend(header);
   document.body.append(footer);
 
@@ -112,8 +112,8 @@ function watchHeaderHeight(header) {
 
 // Title cards (the big green card at the top of each page) fill the screen below the header when
 // a page loads (style.css, .has-title-card), with a bouncing arrow at the bottom that scrolls past
-// them. The data-snapshot note moves to just below the card, and a "← Back to …" link above the
-// card moves inside it. Pages that draw their card after loading data get it picked up when it appears.
+// them. A "← Back to …" link above the card moves inside it. Pages that draw their card after loading data get it picked up when it appears.
+// The data-snapshot note is part of the sticky header, so it stays at the top of the screen.
 const TITLE_CARDS = ".home-hero, .network-hero, .about-hero, .directory-hero, .district-hero, .profile-hero";
 
 function watchTitleCard() {
@@ -126,11 +126,9 @@ function watchTitleCard() {
     card.classList.add("title-card");
     document.body.classList.add("has-title-card");
 
-    // Nothing between the header and the card: the back link goes inside it, the snapshot note after it
+    // Nothing between the header and the card: the back link goes inside it
     const back = card.previousElementSibling;
     if (back && back.matches("a.back")) { back.classList.add("title-back"); card.prepend(back); }
-    const banner = document.querySelector(".banner");
-    if (banner) card.after(banner);
 
     card.append(scrollArrow(card));
     addTitleBackdrop(card);
@@ -142,6 +140,11 @@ function watchTitleCard() {
   watch.observe(app, { childList: true, subtree: true });
 }
 
+// How far the green runs past the bottom of the card while fading out (the fade itself is
+// TITLE_FADE px tall, in style.css as --title-fade too)
+const TITLE_FADE = 260;
+const TITLE_FADE_PAST = 160;
+
 // The card's dark green is a separate layer behind the background network (z-index -2, under the
 // network's -1), so the network shows at full strength behind the card's text. It follows the card's
 // position and size.
@@ -150,7 +153,7 @@ function addTitleBackdrop(card) {
   document.body.append(backdrop);
   const sync = () => {
     backdrop.style.top = `${card.offsetTop}px`;
-    backdrop.style.height = `${card.offsetHeight}px`;
+    backdrop.style.height = `${card.offsetHeight + TITLE_FADE_PAST}px`;  // fades out below the card
   };
   sync();
   new ResizeObserver(sync).observe(card);
@@ -262,14 +265,23 @@ function startBackgroundNetwork() {
     return Math.hypot(mouse.x - (a.x + t * dx), mouse.y - (a.y + t * dy));
   }
 
-  // Is a point on the dark title backdrop? Links and nodes there are drawn lighter so they show.
+  // How much of the dark title backdrop is under a point: 1 on the green, 0 on the page, and in
+  // between through the fade at its bottom. Links and nodes are drawn lighter where it's dark.
   let dark = null;
-  const onDark = (x, y) => dark && x >= dark.left && x <= dark.right && y >= dark.top && y <= dark.bottom;
+  const darkness = (x, y) => {
+    if (!dark || x < dark.left || x > dark.right || y < dark.top || y > dark.bottom) return 0;
+    const fadeTop = dark.bottom - TITLE_FADE * dark.scale;
+    return y <= fadeTop ? 1 : Math.max(0, (dark.bottom - y) / (dark.bottom - fadeTop));
+  };
+  const mixRGB = (a, b, t) => a.split(",").map((v, k) => Math.round(+v + (+b.split(",")[k] - +v) * t)).join(", ");
 
   function draw(t) {
     place(t);
     const backdrop = document.querySelector(".title-backdrop");
-    dark = backdrop ? backdrop.getBoundingClientRect() : null;
+    if (backdrop) {
+      const r = backdrop.getBoundingClientRect();
+      dark = { left: r.left, right: r.right, top: r.top, bottom: r.bottom, scale: r.height / (backdrop.offsetHeight || 1) };
+    } else dark = null;
     hovered = -1;
     if (mouse) {
       let best = HOVER_RADIUS;
@@ -282,8 +294,8 @@ function startBackgroundNetwork() {
 
     for (const [i, j] of links) {
       const a = nodes[i], b = nodes[j];
-      const light = onDark((a.x + b.x) / 2, (a.y + b.y) / 2);
-      let alpha = light ? 0.14 : 0.16, color = light ? "255, 255, 255" : LINK, lineWidth = 1;
+      const dk = darkness((a.x + b.x) / 2, (a.y + b.y) / 2);
+      let alpha = 0.16 - 0.02 * dk, color = mixRGB(LINK, "255, 255, 255", dk), lineWidth = 1;
       if (hovered === i || hovered === j) {
         alpha = 0.85; color = GREEN; lineWidth = 1.8;          // the lit node's links
       } else if (mouse) {
@@ -308,7 +320,9 @@ function startBackgroundNetwork() {
         ctx.fill();
         ctx.shadowBlur = 0;
       } else {
-        ctx.fillStyle = onDark(n.x, n.y) ? `rgba(${n.color === BLUE ? "120, 160, 230" : "230, 120, 110"}, 0.75)` : `rgba(${n.color}, 0.5)`;
+        const dk = darkness(n.x, n.y);
+        const lightColor = n.color === BLUE ? "120, 160, 230" : "230, 120, 110";
+        ctx.fillStyle = `rgba(${mixRGB(n.color, lightColor, dk)}, ${0.5 + 0.25 * dk})`;
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();
       }

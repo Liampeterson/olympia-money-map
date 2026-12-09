@@ -898,3 +898,68 @@
 }
 #personal-network > .section-label { display: block; }
 #personal-network .pn-legend { justify-content: center; }
+
+/* ---------- Hero: "Legislators" and "Donors" as two linked nodes ---------- */
+
+.network-hero .network-overview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  border-top: 0;
+  margin-top: 2.5rem;
+  padding-top: 0;
+}
+
+.overview-node {
+  flex: 0 0 auto;
+  width: clamp(12rem, 22vw, 16rem);
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.75rem;
+  border: 2px solid var(--evergreen-light);
+  border-radius: 50%;
+  background: rgba(24, 47, 40, 0.55);
+  box-shadow: 0 0 0 6px rgba(156, 200, 176, 0.12);
+}
+
+.network-hero .overview-node h2 {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  margin-bottom: 0.4rem;
+}
+
+.network-hero .overview-node p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* The link between the two nodes */
+.overview-link {
+  flex: 0 1 9rem;
+  min-width: 3rem;
+  height: 3px;
+  background: var(--evergreen-light);
+  opacity: 0.85;
+}
+
+/* Narrow screens: the nodes stack, joined by a vertical link */
+@media (max-width: 640px) {
+  .network-hero .network-overview { flex-direction: column; }
+  .overview-link { flex: 0 0 2.5rem; width: 3px; height: auto; min-width: 0; }
+  .overview-node { width: 13rem; }
+}
+
+/* ---------- Explorer card: the example tie, small and italic under the legend ---------- */
+
+.network-explorer .net-headline {
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0.25rem 0 var(--space-2);
+}

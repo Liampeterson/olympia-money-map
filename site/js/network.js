@@ -117,7 +117,7 @@ function headline(view) {
     const best = cross.reduce((a, b) => (b.score > a.score ? b : a), cross[0]);
     if (!best) return "No ties across party lines are drawn.";
     const a = byId.get(best.source), b = byId.get(best.target);
-    return `The strongest tie across party lines: ${a.name} (${a.party}) and ${b.name} (${b.party}) share ${fmtInt(best.shared_donors)} organizational donors.`;
+    return `Example: ${a.name} (${a.party}) and ${b.name} (${b.party}) share ${fmtInt(best.shared_donors)} organizational donors.`;
   }
   const both = nodes.filter((n) => n.dem_share > 0 && n.dem_share < 1).length;
   const bridges = [...nodes].sort((a, b) => b.betweenness - a.betweenness).slice(0, 3).map((n) => n.title);
@@ -238,7 +238,7 @@ function buildPage(pulled) {
   ui.searchInput.addEventListener("input", () => { state.query = ui.searchInput.value; renderResults(); });
   ui.detail = el("div", { class: "net-detail", "aria-live": "polite" });
 
-  const card = el("div", { class: "net-card" }, ui.headline, ui.legend, wrap, ui.note);
+  const card = el("div", { class: "net-card" }, ui.legend, ui.headline, wrap, ui.note);
   const panel = el("aside", { class: "net-panel", "aria-label": "Controls and details" }, ui.controls, search, ui.detail);
 
   ui.methods = methodsSection(pulled);
@@ -253,14 +253,17 @@ function buildPage(pulled) {
         "Explore the relationships between Washington State legislators and the organizations that fund their campaigns."
       ),
 
+      // The two views drawn as two linked nodes: a circle each, joined by a line
       el("div", { class: "network-overview" },
 
-        el("div", {},
+        el("div", { class: "overview-node" },
           el("h2", {}, "Legislators"),
           el("p", {}, "Connected by the organizational donors they share.")
         ),
 
-        el("div", {},
+        el("span", { class: "overview-link", "aria-hidden": "true" }),
+
+        el("div", { class: "overview-node" },
           el("h2", {}, "Donors"),
           el("p", {}, "Connected by the legislators they fund together.")
         )

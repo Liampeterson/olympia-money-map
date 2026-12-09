@@ -2107,9 +2107,10 @@ td.rank {
    Site polish (ux/site-polish)
    ========================================================================== */
 
-/* ---------- Header: stays at the top of the screen ---------- */
+/* ---------- Header: stays at the top of the screen, with the data-snapshot note under the menu ---------- */
 
 .site-header {
+  display: block;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -2147,10 +2148,8 @@ body.has-title-card { overflow-x: clip; }
 
 body.has-title-card main { padding-top: 0; }
 
-/* The data-snapshot note, moved to just below the card */
-body.has-title-card main > .banner {
-  margin: 0 calc(50% - 50vw) var(--space-3);
-}
+/* Content after the card starts a little below it */
+body.has-title-card .title-card + * { margin-top: var(--space-3); }
 
 body.has-title-card .title-card {
   /* Edge to edge, from under the header to the bottom of the window; content kept to a readable
@@ -2167,9 +2166,10 @@ body.has-title-card .title-card {
   background: transparent;  /* the green is .title-backdrop, behind the background network */
 }
 
-/* The card and its green backdrop ease away together as the visitor scrolls past */
-body.has-title-card .title-card,
-.title-backdrop {
+/* The card and its green backdrop ease away together as the visitor scrolls past. The card's
+   content also shrinks a little; the backdrop only slides and fades, so it always spans the full
+   width and never shows hard side edges. */
+body.has-title-card .title-card {
   transform-origin: 50% 0;
   transform: translateY(calc(var(--scroll-out, 0) * 3rem)) scale(calc(1 - var(--scroll-out, 0) * 0.06));
   opacity: calc(1 - var(--scroll-out, 0) * 0.6);
@@ -2177,11 +2177,23 @@ body.has-title-card .title-card,
 }
 
 .title-backdrop {
+  transform: translateY(calc(var(--scroll-out, 0) * 3rem));
+  opacity: calc(1 - var(--scroll-out, 0) * 0.6);
+  will-change: transform, opacity;
+}
+
+.title-backdrop {
+  /* Runs 140px past the card (common.js) and fades out over its last 220px (TITLE_FADE), so the
+     card's bottom edge dissolves into the page instead of ending in a hard line */
+  --title-fade: 260px;
   position: absolute;
   left: 0;
   right: 0;
   z-index: -2;
   background: linear-gradient(135deg, #182f28, #2f5d46);
+  /* An eased fade (several stops) so there's no visible line where it starts */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--title-fade)), rgba(0, 0, 0, 0.92) calc(100% - var(--title-fade) * 0.8), rgba(0, 0, 0, 0.72) calc(100% - var(--title-fade) * 0.6), rgba(0, 0, 0, 0.45) calc(100% - var(--title-fade) * 0.4), rgba(0, 0, 0, 0.18) calc(100% - var(--title-fade) * 0.2), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--title-fade)), rgba(0, 0, 0, 0.92) calc(100% - var(--title-fade) * 0.8), rgba(0, 0, 0, 0.72) calc(100% - var(--title-fade) * 0.6), rgba(0, 0, 0, 0.45) calc(100% - var(--title-fade) * 0.4), rgba(0, 0, 0, 0.18) calc(100% - var(--title-fade) * 0.2), transparent);
   pointer-events: none;
 }
 
