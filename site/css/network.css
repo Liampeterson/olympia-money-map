@@ -13,29 +13,23 @@
   background: linear-gradient(135deg, #182f28, #2f5d46);
   border-radius: 16px;
   color: white;
-}
-
-.network-hero .eyebrow {
-  display: block;
-  color: var(--evergreen-light);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
+  text-align: center;
 }
 
 .network-hero h1 {
-  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-size: clamp(4rem, 10vw, 8.5rem);
   line-height: 0.95;
   letter-spacing: -0.035em;
+  max-width: 14ch;
+  margin-inline: auto;
 }
 
 .network-hero>p {
   font-size: 1.25rem;
   color: #dce8df;
-  margin: 2rem 0;
+  margin: 2rem auto;
   line-height: 1.65;
+  max-width: 60ch;
 }
 
 .network-overview {
@@ -59,10 +53,19 @@
 }
 
 
+/* Under the view buttons: what this view shows (larger), then what's included (smaller) */
+.network-explorer .net-explainer {
+  color: var(--ink);
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 75ch;
+  margin: var(--space-3) 0 var(--space-1);
+}
+
 .net-intro {
   color: var(--muted);
-  max-width: 72ch;
-  margin-top: var(--space-2);
+  max-width: 75ch;
+  margin: 0;
 }
 
 /* ---------- Tabs and reset ---------- */
@@ -73,19 +76,21 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-1) var(--space-2);
-  margin-top: var(--space-3);
+  margin-top: 0;
 }
 
 .net-tabs {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
 .net-tab {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 1.5rem;
-  padding: 0.75rem 1.5rem;
+  font-size: 2rem;
+  line-height: 1.1;
+  padding: 1rem 2.5rem;
+  min-width: 11rem;
   background: var(--paper);
   border: 1px solid var(--rule);
   border-radius: 6px;
@@ -149,7 +154,6 @@
   padding: 1.5rem;
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-top: 4px solid var(--evergreen);
   border-radius: 8px;
 }
 
@@ -832,8 +836,14 @@
   }
 
   .net-tab {
-    font-size: 1.25rem;
-    padding: 0.6rem 1rem;
+    font-size: 1.5rem;
+    padding: 0.75rem 1.25rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .net-tabs {
+    flex: 1;
   }
 }
 
@@ -849,4 +859,107 @@
   .net-toplist .net-row {
     grid-template-columns: 1.25rem minmax(0, 1fr) 2rem 3rem;
   }
+}
+
+/* ---------- Site polish: centered view buttons and text at the top of the explorer card ---------- */
+
+.network-explorer .net-bar {
+  justify-content: center;
+  position: relative;
+}
+
+/* Reset sits at the right edge on wide screens, under the buttons on narrow ones */
+@media (min-width: 761px) {
+  .network-explorer .net-bar .net-button {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.network-explorer .net-explainer,
+.network-explorer .net-intro {
+  text-align: center;
+  margin-inline: auto;
+}
+
+.net-headline { text-align: center; }
+.net-card .net-legend { justify-content: center; }
+.net-card .net-note { text-align: center; }
+
+/* Profile page: the donor-network section's title and intro centered like the other card titles */
+#personal-network > h2,
+#personal-network > .section-label,
+#personal-network .pn-intro,
+#personal-network .pn-empty {
+  text-align: center;
+  margin-inline: auto;
+}
+#personal-network > .section-label { display: block; }
+#personal-network .pn-legend { justify-content: center; }
+
+/* ---------- Hero: "Legislators" and "Donors" as two linked nodes ---------- */
+
+.network-hero .network-overview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  border-top: 0;
+  margin-top: 2.5rem;
+  padding-top: 0;
+}
+
+.overview-node {
+  flex: 0 0 auto;
+  width: clamp(12rem, 22vw, 16rem);
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.75rem;
+  border: 2px solid var(--evergreen-light);
+  border-radius: 50%;
+  background: rgba(24, 47, 40, 0.55);
+  box-shadow: 0 0 0 6px rgba(156, 200, 176, 0.12);
+}
+
+.network-hero .overview-node h2 {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  margin-bottom: 0.4rem;
+}
+
+.network-hero .overview-node p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* The link between the two nodes */
+.overview-link {
+  flex: 0 1 9rem;
+  min-width: 3rem;
+  height: 3px;
+  background: var(--evergreen-light);
+  opacity: 0.85;
+}
+
+/* Narrow screens: the nodes stack, joined by a vertical link */
+@media (max-width: 640px) {
+  .network-hero .network-overview { flex-direction: column; }
+  .overview-link { flex: 0 0 2.5rem; width: 3px; height: auto; min-width: 0; }
+  .overview-node { width: 13rem; }
+}
+
+/* ---------- Explorer card: the example tie, small and italic under the legend ---------- */
+
+.network-explorer .net-headline {
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0.25rem 0 var(--space-2);
 }

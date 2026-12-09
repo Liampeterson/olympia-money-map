@@ -504,10 +504,6 @@ function districtHeading(number, heading) {
 
         el("div", { class: "district-identity" },
 
-          el("span", { class: "eyebrow" },
-            "Washington State Legislature"
-          ),
-
           el("h1", {}, `Legislative District ${n}`),
 
           el("p", {},
@@ -534,7 +530,7 @@ function districtHeading(number, heading) {
 
       el("section", { class: "district-editorial" },
 
-        districtHeading("01", "Your legislators."),
+        districtHeading("01", "Your legislators"),
 
         el("p", { class: "district-intro" },
           "Explore your elected officials, where their campaign money came from, and who else their donors fund."
@@ -594,7 +590,7 @@ function districtHeading(number, heading) {
               class: "district-editorial"
             },
 
-              districtHeading("02", "Where the money came from."),
+              districtHeading("02", "Where the money came from"),
 
               el("p", { class: "district-intro" },
                 "Each slice is one type of donor. Hover a slice to see its amount; click it, or its name in the table, for a report on who gave that money and who got it."
@@ -610,7 +606,7 @@ function districtHeading(number, heading) {
               class: "district-editorial dark-panel"
             },
 
-              districtHeading("03", "Top organizational donors."),
+              districtHeading("03", "Top organizational donors"),
 
               el("p", { class: "district-intro" },
                 "Organizations, PACs and committees that gave to at least one of the district's legislators."
@@ -633,7 +629,7 @@ function districtHeading(number, heading) {
 
         : el("section", { class: "district-editorial" },
 
-            districtHeading("02", "Campaign contributions."),
+            districtHeading("02", "Campaign contributions"),
 
             el("p", { class: "placeholder" },
               `The money data for District ${n} isn't ready yet. Check back soon.`
@@ -644,7 +640,7 @@ function districtHeading(number, heading) {
 
       el("section", { class: "editorial-panel" },
 
-        districtHeading("04", "Neighboring districts."),
+        districtHeading("04", "Neighboring districts"),
 
         el("div", { class: "editorial-content" },
 

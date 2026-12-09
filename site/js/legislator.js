@@ -125,10 +125,6 @@ function editorialSection(number, heading, content, dark = false) {
 
         el("div", { class: "profile-identity" },
 
-          el("span", { class: "eyebrow" },
-            `Washington State Legislature / District ${data.district}`
-          ),
-
           el("h1", {}, data.name),
 
           el("div", { class: "profile-meta" },
@@ -164,7 +160,7 @@ function editorialSection(number, heading, content, dark = false) {
 
       // Funding sources
 
-      editorialSection("01", "Where the money came from.", [
+      editorialSection("01", "Where the money came from", [
 
         fundingChart(data.by_type),
 
@@ -179,7 +175,7 @@ function editorialSection(number, heading, content, dark = false) {
 
       // Largest organizational donors
 
-      editorialSection("02", "Top organizational donors.", [
+      editorialSection("02", "Top organizational donors", [
 
         el("p", {},
           "Campaign contributions reported to the Washington Public Disclosure Commission."
@@ -195,7 +191,7 @@ function editorialSection(number, heading, content, dark = false) {
 
       // Shared funding connections
 
-      editorialSection("03", "Legislators who share donors.", [
+      editorialSection("03", "Legislators who share donors", [
 
         el("p", { class: "editorial-lead" },
           "Legislators linked by the donors they share."
@@ -246,7 +242,7 @@ function editorialSection(number, heading, content, dark = false) {
       },
 
         el("div", { class: "editorial-heading" },
-          el("h2", {}, "Donor network.")
+          el("h2", {}, "Donor network")
         ),
 
         el("div", {

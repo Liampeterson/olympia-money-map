@@ -117,7 +117,7 @@ function headline(view) {
     const best = cross.reduce((a, b) => (b.score > a.score ? b : a), cross[0]);
     if (!best) return "No ties across party lines are drawn.";
     const a = byId.get(best.source), b = byId.get(best.target);
-    return `The strongest tie across party lines: ${a.name} (${a.party}) and ${b.name} (${b.party}) share ${fmtInt(best.shared_donors)} organizational donors.`;
+    return `Example: ${a.name} (${a.party}) and ${b.name} (${b.party}) share ${fmtInt(best.shared_donors)} organizational donors, so they have a shared score of ${best.score.toFixed(2)}.`;
   }
   const both = nodes.filter((n) => n.dem_share > 0 && n.dem_share < 1).length;
   const bridges = [...nodes].sort((a, b) => b.betweenness - a.betweenness).slice(0, 3).map((n) => n.title);
@@ -238,7 +238,7 @@ function buildPage(pulled) {
   ui.searchInput.addEventListener("input", () => { state.query = ui.searchInput.value; renderResults(); });
   ui.detail = el("div", { class: "net-detail", "aria-live": "polite" });
 
-  const card = el("div", { class: "net-card" }, ui.explainer, ui.headline, ui.legend, wrap, ui.note);
+  const card = el("div", { class: "net-card" }, ui.legend, ui.headline, wrap, ui.note);
   const panel = el("aside", { class: "net-panel", "aria-label": "Controls and details" }, ui.controls, search, ui.detail);
 
   ui.methods = methodsSection(pulled);
@@ -247,53 +247,42 @@ function buildPage(pulled) {
 
     el("div", { class: "network-hero" },
 
-      el("span", { class: "eyebrow" },
-        "Olympia Money Map / Network Explorer"
-      ),
-
-      el("h1", {}, "Follow the money."),
+      el("h1", {}, "Donor Network Explorer Tool"),
 
       el("p", {},
         "Explore the relationships between Washington State legislators and the organizations that fund their campaigns."
       ),
 
+      // The two views drawn as two linked nodes: a circle each, joined by a line
       el("div", { class: "network-overview" },
 
-        el("div", {},
+        el("div", { class: "overview-node" },
           el("h2", {}, "Legislators"),
           el("p", {}, "Connected by the organizational donors they share.")
         ),
 
-        el("div", {},
+        el("span", { class: "overview-link", "aria-hidden": "true" }),
+
+        el("div", { class: "overview-node" },
           el("h2", {}, "Donors"),
           el("p", {}, "Connected by the legislators they fund together.")
         )
       )
     ),
 
-    el("section", { class: "network-explorer" },
+    el("section", { class: "network-explorer", "aria-label": "Network explorer" },
 
-      el("div", { class: "explore-heading" },
-
-        el("div", { class: "editorial-heading" },
-          el("h2", {}, "Explore the network.")
-        ),
-
-        el("div", { class: "editorial-content" },
-
-          el("p", { class: "net-intro" },
-            `Organizations that gave to the 147 members of the Washington Legislature seated for the 2026 session, from Public Disclosure Commission reports (pulled ${pulled}).`
-          ),
-
-          el("p", {},
-            "Individual donors and party or caucus committees are left out. Both views are built from the same contribution records."
-          )
-        )
-      ),
-
+      // View buttons first, then what the current view shows, then what's included
       el("div", { class: "net-bar" },
         tablist,
         reset
+      ),
+
+      ui.explainer,
+
+      el("p", { class: "net-intro" },
+        `Organizations that gave to the 147 members of the Washington Legislature seated for the 2026 session, from Public Disclosure Commission reports (pulled ${pulled}). ` +
+        "Individual donors and party or caucus committees are left out. Both views are built from the same contribution records."
       ),
 
       el("div", {
@@ -359,7 +348,7 @@ function methodsSection(pulled) {
     el("div", { class: "editorial-heading" },
 
       el("h2", { id: "methods-heading" },
-        "Understanding the network."
+        "Understanding the network"
       )
     ),
 
@@ -393,8 +382,9 @@ function openMethod(id) {
   details.querySelector("summary").focus({ preventScroll: true });
 }
 
+// "How is this calculated?" for a "Size by" measure key, or for a methods subsection id directly
 function methodLink(key) {
-  const id = METHOD_FOR[key];
+  const id = METHOD_FOR[key] || key;
   const a = el("a", { href: `#${id}`, class: "net-method-link" }, "How is this calculated?");
   a.addEventListener("click", (e) => { e.preventDefault(); openMethod(id); });
   return a;
@@ -436,7 +426,9 @@ function renderAll() {
   }
   document.getElementById("net-tabpanel").setAttribute("aria-labelledby", `tab-${state.view}`);
   ui.explainer.textContent = explainer(view);
-  ui.headline.textContent = view.headlineText;
+  // The legislator example mentions a tie score, so it links to how ties are scored
+  ui.headline.replaceChildren(view.headlineText,
+    ...(view.kind === "legislators" ? [" ", methodLink("methods-score")] : []));
   renderControls();
   renderLegend();
   renderGraph();

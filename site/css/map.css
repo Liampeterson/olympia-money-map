@@ -15,8 +15,8 @@ main.home { max-width: 1280px; }
   gap: 1.25rem;
   padding: 1.5rem;
   background: var(--paper);
-  border-top: 3px solid var(--evergreen);
-  border-radius: 0 0 6px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
 }
 
 .find label, .shade-by legend {
@@ -363,14 +363,13 @@ button.map-quick:hover { background: var(--note); }
 /* Beside the map, as tall as it at most, and scrolling on its own when a district's donors run long */
 .district-panel {
   position: sticky;
-  top: var(--space-2);
+  top: calc(var(--header-h, 0px) + var(--space-2));  /* below the sticky site header */
   max-height: min(78vh, 760px);
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 1.25rem;
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-top: 4px solid var(--evergreen);
   border-radius: 8px;
 }
 .district-panel h3 { font-size: 1.25rem; margin: 0 0 0.2rem; }
