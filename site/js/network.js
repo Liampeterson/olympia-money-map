@@ -238,7 +238,7 @@ function buildPage(pulled) {
   ui.searchInput.addEventListener("input", () => { state.query = ui.searchInput.value; renderResults(); });
   ui.detail = el("div", { class: "net-detail", "aria-live": "polite" });
 
-  const card = el("div", { class: "net-card" }, ui.explainer, ui.headline, ui.legend, wrap, ui.note);
+  const card = el("div", { class: "net-card" }, ui.headline, ui.legend, wrap, ui.note);
   const panel = el("aside", { class: "net-panel", "aria-label": "Controls and details" }, ui.controls, search, ui.detail);
 
   ui.methods = methodsSection(pulled);
@@ -247,11 +247,7 @@ function buildPage(pulled) {
 
     el("div", { class: "network-hero" },
 
-      el("span", { class: "eyebrow" },
-        "Olympia Money Map / Network Explorer"
-      ),
-
-      el("h1", {}, "Follow the money."),
+      el("h1", {}, "Donor Network Explorer Tool"),
 
       el("p", {},
         "Explore the relationships between Washington State legislators and the organizations that fund their campaigns."
@@ -271,29 +267,19 @@ function buildPage(pulled) {
       )
     ),
 
-    el("section", { class: "network-explorer" },
+    el("section", { class: "network-explorer", "aria-label": "Network explorer" },
 
-      el("div", { class: "explore-heading" },
-
-        el("div", { class: "editorial-heading" },
-          el("h2", {}, "Explore the network.")
-        ),
-
-        el("div", { class: "editorial-content" },
-
-          el("p", { class: "net-intro" },
-            `Organizations that gave to the 147 members of the Washington Legislature seated for the 2026 session, from Public Disclosure Commission reports (pulled ${pulled}).`
-          ),
-
-          el("p", {},
-            "Individual donors and party or caucus committees are left out. Both views are built from the same contribution records."
-          )
-        )
-      ),
-
+      // View buttons first, then what the current view shows, then what's included
       el("div", { class: "net-bar" },
         tablist,
         reset
+      ),
+
+      ui.explainer,
+
+      el("p", { class: "net-intro" },
+        `Organizations that gave to the 147 members of the Washington Legislature seated for the 2026 session, from Public Disclosure Commission reports (pulled ${pulled}). ` +
+        "Individual donors and party or caucus committees are left out. Both views are built from the same contribution records."
       ),
 
       el("div", {

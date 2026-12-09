@@ -125,10 +125,6 @@ function editorialSection(number, heading, content, dark = false) {
 
         el("div", { class: "profile-identity" },
 
-          el("span", { class: "eyebrow" },
-            `Washington State Legislature / District ${data.district}`
-          ),
-
           el("h1", {}, data.name),
 
           el("div", { class: "profile-meta" },

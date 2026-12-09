@@ -504,10 +504,6 @@ function districtHeading(number, heading) {
 
         el("div", { class: "district-identity" },
 
-          el("span", { class: "eyebrow" },
-            "Washington State Legislature"
-          ),
-
           el("h1", {}, `Legislative District ${n}`),
 
           el("p", {},
