@@ -199,7 +199,7 @@ require([
   "esri/geometry/Extent",
   "esri/rest/locator",
 ], (esriConfig, EsriMap, MapView, SceneView, Basemap, TileLayer, FeatureLayer, ElevationLayer, Ground, Graphic,
-    Color, Extent, locator) => {
+  Color, Extent, locator) => {
 
   if (CFG.apiKey) esriConfig.apiKey = CFG.apiKey;
 
@@ -428,11 +428,11 @@ require([
     const common = { container: "map", map: state.map, popupEnabled: false };
     const view = kind === "3d"
       ? new SceneView({
-          ...common,
-          qualityProfile: "high",
-          environment: { atmosphereEnabled: true, starsEnabled: false, lighting: { type: "virtual" } },
-          camera: { position: { longitude: -120.6, latitude: 40.8, z: 1300000 }, tilt: 35, heading: 0 },
-        })
+        ...common,
+        qualityProfile: "high",
+        environment: { atmosphereEnabled: true, starsEnabled: false, lighting: { type: "virtual" } },
+        camera: { position: { longitude: -120.6, latitude: 40.8, z: 1300000 }, tilt: 35, heading: 0 },
+      })
       : new MapView({ ...common, extent: WA_EXTENT, constraints: { minZoom: 5, snapToZoom: false } });
     state.view = view;
     // Keep what the camera frames clear of the buttons in the corners (wide screens only)
@@ -465,7 +465,7 @@ require([
   function goToTarget(target, { instant = false, seconds = CFG.zoomSeconds, tilt, heading } = {}) {
     const goal = is3d() ? { target, tilt: tilt ?? CFG.tilt, heading: heading ?? CFG.heading } : { target };
     const animate = !instant && !prefersReducedMotion();
-    return state.view.goTo(goal, { animate, duration: seconds * 1000, easing: "in-out-cubic" }).catch(() => {});
+    return state.view.goTo(goal, { animate, duration: seconds * 1000, easing: "in-out-cubic" }).catch(() => { });
   }
 
   function goHome(options = {}) {
@@ -502,7 +502,7 @@ require([
       if (go === "full") {
         const frame = document.querySelector(".map-layout");
         if (document.fullscreenElement) document.exitFullscreen();
-        else frame.requestFullscreen().catch(() => {});
+        else frame.requestFullscreen().catch(() => { });
       }
     });
     view.ui.add(buttons, "top-left");
@@ -566,7 +566,7 @@ require([
           if (n !== state.previewed) preview(n);
           moveTip(n, event);
         })
-        .catch(() => {})
+        .catch(() => { })
         .finally(() => { busy = false; });
     });
     view.on("pointer-leave", () => { preview(null); moveTip(null); });
@@ -786,11 +786,11 @@ require([
     const [longitude, latitude] = state.youAreHere;
     const symbol = is3d()
       ? {
-          type: "point-3d",
-          symbolLayers: [{ type: "icon", resource: { primitive: "circle" }, material: { color: CFG.colors.youAreHere }, size: 16, outline: { color: "white", size: 2 } }],
-          verticalOffset: { screenLength: 60 },
-          callout: { type: "line", color: "white", size: 1.5, border: { color: CFG.colors.youAreHere } },
-        }
+        type: "point-3d",
+        symbolLayers: [{ type: "icon", resource: { primitive: "circle" }, material: { color: CFG.colors.youAreHere }, size: 16, outline: { color: "white", size: 2 } }],
+        verticalOffset: { screenLength: 60 },
+        callout: { type: "line", color: "white", size: 1.5, border: { color: CFG.colors.youAreHere } },
+      }
       : { type: "simple-marker", color: CFG.colors.youAreHere, size: 14, outline: { color: "white", width: 2 } };
     view.graphics.add(new Graphic({ geometry: { type: "point", longitude, latitude }, symbol, attributes: { kind: "you" } }));
   }
@@ -922,8 +922,8 @@ require([
     const lineKey = (color, text, dashed) => el("li", {}, el("span", { class: `line-key${dashed ? " dashed" : ""}`, style: `color: ${color}` }), text);
     const height = extruded()
       ? el("p", { class: "legend-height" },
-          el("span", { class: "height-icon", "aria-hidden": "true" }),
-          `Height shows ${state.extrude === "money" ? "money raised" : "the share from individual donors"}: twice as tall means twice as much.`)
+        el("span", { class: "height-icon", "aria-hidden": "true" }),
+        `Height shows ${state.extrude === "money" ? "money raised" : "the share from individual donors"}: twice as tall means twice as much.`)
       : null;
     const f = state.focus;
 
@@ -969,8 +969,8 @@ require([
       const items = stepColors(cuts).map((color, i) => swatch(color,
         cuts.length === 0 ? "Districts with data"
           : i === 0 ? `Under ${fmt(cuts[0])}`
-          : i === cuts.length ? `${fmt(cuts[i - 1])} or more`
-          : `${fmt(cuts[i - 1])} to ${fmt(cuts[i])}`));
+            : i === cuts.length ? `${fmt(cuts[i - 1])} or more`
+              : `${fmt(cuts[i - 1])} to ${fmt(cuts[i])}`));
       fill(legend,
         el("p", { class: "legend-title" },
           isMoney ? "Money raised by the district's three campaigns" : "Share of the money that came from individual donors",
@@ -1010,7 +1010,7 @@ require([
       partyTag(leg.party),
       interactive
         ? el("button", { type: "button", class: "chip", "data-ties": leg.id, "aria-pressed": String(tiesOn) },
-            tiesOn ? "Hide donor ties" : "Donor ties")
+          tiesOn ? "Hide donor ties" : "Donor ties")
         : null
     );
   }
@@ -1020,8 +1020,10 @@ require([
     const reach = state.donors.get(donor.donor_id);
     const funded = new Set(donor.funded || []);
     return el("li", {},
-      el("button", { type: "button", class: "donor-button", "data-donor": donor.donor_id, "aria-pressed": String(on),
-                     "data-funded": [...funded].join(" ") },
+      el("button", {
+        type: "button", class: "donor-button", "data-donor": donor.donor_id, "aria-pressed": String(on),
+        "data-funded": [...funded].join(" ")
+      },
         el("span", { class: "donor-line" },
           el("span", { class: "donor-name" }, donor.name),
           el("span", { class: "donor-amount" }, money(donor.amount))),
@@ -1096,16 +1098,16 @@ require([
         : el("p", { class: "panel-empty" }, "Legislators for this district aren't in the data yet."),
       total !== null
         ? el("div", { class: "panel-money" },
-            el("p", { class: "panel-label" }, "Raised by these three campaigns"),
-            el("p", { class: "panel-figure" }, money(total)),
-            splitBar(d.money.by_type),
-            el("p", { class: "panel-note" }, share !== null ? `${percent(share)} came from individual donors.` : ""))
+          el("p", { class: "panel-label" }, "Raised by these three campaigns"),
+          el("p", { class: "panel-figure" }, money(total)),
+          splitBar(d.money.by_type),
+          el("p", { class: "panel-note" }, share !== null ? `${percent(share)} came from individual donors.` : ""))
         : null,
       isSelected && donors.length
         ? el("div", { class: "panel-donors" },
-            el("h3", {}, "Top donors"),
-            el("p", { class: "panel-note" }, "Dots show which of the three each one gave to. Click a donor to see where else it gives."),
-            el("ul", { class: "donor-list" }, donors.map((donor) => donorRow(donor, d.legislators))))
+          el("h3", {}, "Top donors"),
+          el("p", { class: "panel-note" }, "Dots show which of the three each one gave to. Click a donor to see where else it gives."),
+          el("ul", { class: "donor-list" }, donors.map((donor) => donorRow(donor, d.legislators))))
         : null,
       el("a", { class: "button", href: `district.html?d=${n}` }, `Open the District ${n} profile`),
       isSelected
@@ -1169,6 +1171,10 @@ require([
   // ---------- List view (the keyboard and screen-reader route to every district) ----------
 
   function renderList() {
+    const container = document.getElementById("district-list");
+
+    if (!container) return;
+
     const tiles = [...state.districts.values()].map((d) =>
       el("li", { class: "district-tile" },
         el("a", { href: `district.html?d=${d.n}`, "aria-label": `District ${d.n}` },
@@ -1180,7 +1186,7 @@ require([
         )
       )
     );
-    document.getElementById("district-list").replaceChildren(el("ul", { class: "district-grid" }, tiles));
+    container.replaceChildren(el("ul", { class: "district-grid" }, tiles));
   }
 
   function fillSearchOptions() {
