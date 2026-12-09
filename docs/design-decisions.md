@@ -350,24 +350,20 @@ leave the map readable and work like a bar chart standing on it, a common look i
 `terrain3d: true`).
 **Where:** `heightStyle`, `spike`, `terrain3d`, `quality3d`, `basemap: "relief"` in `site/js/map-config.js`.
 
-### The map comes first on the home page
-*2026-12-07 · Angel · decided*
+### The home page uses Yousef's layout, with the full map in it
+*2026-12-08 · Angel · decided (replaces "The map comes first on the home page", 2026-12-07)*
 
-**Decision:** under the site header, the home page opens on the search bar and the map, which fills the
-rest of the window. The title ("Follow the money in Olympia"), the three headline numbers, the list of all
-49 districts and "Our purpose" follow below the map.
-**Why:** the map is what visitors come for; before, it started about 600 px down, under text.
-**How:** `site/js/map.js` measures where the map starts (`measureMapTop()`, into the CSS variable
-`--map-top`) and the map is sized to the bottom of the window from there. On phones the map keeps a fixed
-62% of the screen height, with the legend and panel below it.
-**Where:** `site/index.html`; "Home layout" in `site/css/map.css`.
-**Merged with Yousef's redesign (2026-12-08):** the sections below the map are his, styled in
-`site/css/style.css`: the green "Who funds your legislators?" block with the three counts, a link to his
-District directory page (`directory.html`) and "Why this project matters." His "Find your district." heading above the map was left
-out to keep the map at the top; its wording lives on in the search label. The search box stays the
-suggestion list (not a `<datalist>`), because it lists cities, ZIP codes and legislators. His
-side-by-side fix for the panel (`#homepage-map-layout`) was for the old framed map and is not needed here:
-the map runs full width and the panel floats on it.
+**Decision:** the home page is Yousef's design: the green "Who funds your legislators?" block, the
+"Find your district." card with the search bar, the map and the panel beside it, the link to the district
+directory and "Why this project matters." Everything the map does is kept: the place suggestions in the
+search box, the opening animation, 2D and 3D, donor ties, the tour and the donut reports.
+**Why:** Angel preferred Yousef's page; the map's features are what matter on it.
+**How:** the map is below the title block, so the opening animation waits until at least a third of the
+map is on screen (`whenOnScreen()` in `site/js/map.js`), and the "Find your district ↓" button plays it
+again (`wireFindButton()`). A link back to a district (`index.html?d=22`) scrolls straight to the map. The
+search box stays the suggestion list (not a `<datalist>`), because it lists cities, ZIP codes and
+legislators. The panel is a column beside the map, so the map no longer leaves room for a floating panel.
+**Where:** `site/index.html`; "Home layout", the map and the side panel in `site/css/map.css`.
 
 ### The page scrolls past the map
 *2026-12-06 · Angel · decided*

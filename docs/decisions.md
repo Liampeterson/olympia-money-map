@@ -28,3 +28,4 @@ One line per decision, newest at the bottom. The reasons and alternatives behind
 | 2026-12-07 | **Home page is map-first:** under the header come the search bar and the map, filling the window; the title, numbers, district list and purpose are below it. |
 | 2026-12-08 | **Home page merged with Yousef's redesign:** the map stays first; his green title block, district directory and "Why this project matters" follow it. |
 | 2026-12-08 | **District list moves to its own page (Yousef):** the home page links to `directory.html` under the map instead of listing all 49 districts. |
+| 2026-12-08 | **Home page back to Yousef's layout, with the full map:** the opening animation plays when the map scrolls into view and again from "Find your district ↓". |

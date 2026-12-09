@@ -24,100 +24,184 @@
 <body>
 
   <main id="app" class="home home-page">
-    <!-- The map comes first and fills the window; everything else is below it -->
-    <section id="explore" class="explore-section" aria-label="Find your district on the map">
+
+    <section class="home-hero">
+      <div class="hero-content">
+
+        <span class="eyebrow">
+          Washington State / 2025–26 Legislature
+        </span>
+
+        <h1>Who funds your legislators?</h1>
+
+        <p>
+          A public website that shows who funds Washington State
+          legislators and how shared donors connect them.
+        </p>
+
+        <a href="#explore" class="primary-button">
+          Find your district ↓
+        </a>
+
+      </div>
+
+      <div class="overview-grid">
+
+        <div class="overview-card">
+          <strong>49</strong>
+          <span>Legislative districts</span>
+        </div>
+
+        <div class="overview-card">
+          <strong>98</strong>
+          <span>Representatives</span>
+        </div>
+
+        <div class="overview-card">
+          <strong>49</strong>
+          <span>Senators</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="explore" class="explore-section">
+
+      <div class="explore-heading">
+
+        <div class="editorial-heading">
+          <h2>Find your district.</h2>
+        </div>
+
+        <div class="editorial-content">
+          <p>
+            Pick your district to see your senator and two
+            representatives, where their campaign money came
+            from, and who else their donors fund.
+          </p>
+
+          <p>
+            Search by address, district number or legislator
+            name, or select a district directly on the map.
+          </p>
+        </div>
+
+      </div>
 
       <div class="map-tools">
+
         <form id="find-form" class="find" role="search">
+
           <label for="find-input">Search for a district</label>
+
           <div class="find-row">
+
             <div class="find-box">
               <input id="find-input" type="search" autocomplete="off" spellcheck="false"
                 role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="find-suggestions"
                 placeholder="City, ZIP code, address or legislator">
               <ul id="find-suggestions" class="suggestions" role="listbox" aria-label="Suggestions" hidden></ul>
             </div>
+
             <button type="submit">Find</button>
-            <button type="button" id="locate" class="secondary">Use my location</button>
-            <button type="button" id="tour" class="secondary" aria-pressed="false">Take a tour</button>
+
+            <button type="button" id="locate" class="secondary">
+              Use my location
+            </button>
+
+            <button type="button" id="tour" class="secondary" aria-pressed="false">
+              Take a tour
+            </button>
+
           </div>
         </form>
+
         <fieldset class="shade-by">
           <legend>Shade districts by</legend>
           <div class="segmented" id="shade-options"></div>
         </fieldset>
+
       </div>
+
       <p id="find-status" class="find-status" role="status"></p>
 
       <div class="map-layout">
+
         <div class="map-frame">
+
           <div class="map-stage">
-            <div id="map" class="map" role="region" aria-label="Interactive map of Washington's 49 legislative districts. To choose a district with the keyboard, use the search box or visit the district directory."></div>
+
+            <div id="map" class="map" role="region"
+              aria-label="Interactive map of Washington's 49 legislative districts. To choose a district with the keyboard, use the search box or visit the district directory.">
+            </div>
+
             <div id="map-tip" class="map-tip" hidden></div>
-            <div id="map-loading" class="map-loading" role="status"><span class="spinner" aria-hidden="true"></span>Loading the map…</div>
+
+            <div id="map-loading" class="map-loading" role="status">
+              <span class="spinner" aria-hidden="true"></span>
+              Loading the map…
+            </div>
+
           </div>
+
           <div id="map-legend" class="map-legend"></div>
+
         </div>
+
         <aside id="district-panel" class="district-panel" aria-live="polite"></aside>
-      </div>
-    </section>
 
-    <section class="home-hero">
-      <div class="hero-content">
-        <span class="eyebrow">Washington State / 2025–26 Legislature</span>
-        <h1>Who funds your legislators?</h1>
-        <p>
-          A public website that shows who funds Washington State legislators and how shared donors connect them.
-          Their campaigns raised $29.9 million; see who gave it, district by district.
-        </p>
       </div>
 
-      <div class="overview-grid">
-        <div class="overview-card">
-          <strong>49</strong>
-          <span>Legislative districts</span>
-        </div>
-        <div class="overview-card">
-          <strong>98</strong>
-          <span>Representatives</span>
-        </div>
-        <div class="overview-card">
-          <strong>49</strong>
-          <span>Senators</span>
-        </div>
-      </div>
     </section>
 
     <section class="directory-shortcut">
+
       <div>
         <h2>Explore all legislative districts</h2>
         <p>Browse elected officials and campaign contributions across Washington.</p>
       </div>
-      <a href="directory.html" class="directory-button">Browse all 49 districts →</a>
+
+      <a href="directory.html" class="directory-button">
+        Browse all 49 districts →
+      </a>
+
     </section>
 
     <section class="editorial-panel dark-panel">
+
       <div class="editorial-heading">
         <h2>Why this project matters.</h2>
       </div>
+
       <div class="editorial-content">
+
         <p class="editorial-lead">
-          While campaign finance data is technically publicly available in Washington state,
-          it remains largely opaque and inaccessible to the average citizen.
+          While campaign finance data is technically publicly
+          available in Washington state, it remains largely
+          opaque and inaccessible to the average citizen.
         </p>
+
         <p>
-          Our goal is to aggregate this information in one place. This tool is our way of combining
-          technical skills to help solve a social issue, and promote legislative transparency.
+          Our goal is to aggregate this information in one place.
+          This tool is our way of combining technical skills to
+          help solve a social issue, and promote legislative
+          transparency.
         </p>
-        <p>
-          Organizations are named; individual donors are only counted, never named. We don't endorse
-          candidates or parties, and a donation is not proof of influence.
-        </p>
+
         <div class="about-actions">
-          <a href="about.html" class="about-network-button">About the project →</a>
-          <a href="network.html" class="about-network-button">Explore the network →</a>
+
+          <a href="about.html" class="about-network-button">
+            About the project →
+          </a>
+
+          <a href="network.html" class="about-network-button">
+            Explore the network →
+          </a>
+
         </div>
+
       </div>
+
     </section>
 
   </main>

@@ -570,7 +570,6 @@ require([
     const view = views[kind];
     view.container.hidden = false;
     state.view = view;
-    view.padding = framePadding();
     if (fresh) {
       setHighlightColor(view);
       addControls(view);
@@ -590,13 +589,14 @@ require([
 
     await view.when();
     state.layerView = await view.whenLayerView(state.layer);
-    view.padding = framePadding(); // again, now the legend has its content
     const home = fresh ? await keepInWashington(view) : null;
     // Let the basemap draw before the districts draw themselves in, so the two don't compete
     if (fillIn) await Promise.race([reactiveUtils.whenOnce(() => !view.updating), wait(2500)]);
     hideLoading();
-    if (drawIn) drawStateIn({ fade: fadeIn });
-    if (fillIn) drawDistrictsIn();
+    // The map sits under the page's title block, so the opening waits until visitors can see the map
+    if (drawIn || fillIn) {
+      whenOnScreen(document.getElementById("map")).then(() => playOpening({ border: drawIn, districts: fillIn, fade: fadeIn }));
+    }
     growSpikes();
 
     highlightHover();
@@ -689,6 +689,41 @@ require([
   }
 
   // ---------- Opening animation ----------
+
+  // The state border draws itself, then (2D) the districts, from both edges of the state to the middle.
+  // It plays when the map first comes into view, and again from the "Find your district" button.
+  let opening = null;
+  function playOpening({ border = animated("border"), districts = !is3d() && animated("districts"), fade = false } = {}) {
+    if (opening) return opening; // already playing
+    if (districts) hideDistricts();
+    opening = Promise.all([border && drawStateIn({ fade }), districts && drawDistrictsIn()])
+      .finally(() => { opening = null; });
+    return opening;
+  }
+
+  // Resolves once at least `share` of the element is inside the window
+  function whenOnScreen(element, share = 0.35) {
+    return new Promise((resolve) => {
+      const watch = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.intersectionRatio >= share)) {
+          watch.disconnect();
+          resolve();
+        }
+      }, { threshold: share });
+      watch.observe(element);
+    });
+  }
+
+  // "Find your district" scrolls down to the map and plays the opening again (unless the visitor has
+  // already picked something on the map, which the opening would only hide for a moment)
+  function wireFindButton() {
+    const button = document.querySelector('a[href="#explore"]');
+    if (!button) return;
+    button.addEventListener("click", () => {
+      if (!state.layerView || state.selected || state.place || state.focus) return;
+      whenOnScreen(document.getElementById("map"), 0.6).then(() => playOpening());
+    });
+  }
 
   // The state border draws itself clockwise (and, if `fade`, the districts fade in under it)
   async function drawStateIn({ fade = false } = {}) {
@@ -823,19 +858,6 @@ require([
     ctx.globalAlpha = 1;
   }
 
-  // Leave room for the floating column on the right (panel above, legend below), so "fit the state"
-  // means fit it in the part of the map you can actually see
-  function framePadding() {
-    const map = document.getElementById("map");
-    const panel = document.getElementById("district-panel");
-    const legend = document.getElementById("map-legend");
-    // The panel stops above the legend; CSS reads the legend's height from this variable
-    document.querySelector(".map-layout").style.setProperty("--legend-space", `${legend.offsetHeight}px`);
-    if (map.clientWidth <= CFG.phoneWidth) return { top: 0, left: 0, right: 0, bottom: 0 };
-    const floating = getComputedStyle(panel).position === "absolute";
-    return { top: 0, left: 0, right: floating ? panel.offsetWidth + 24 : 0, bottom: 0 };
-  }
-
   // Visitors stay in Washington: they can zoom out only a little past the whole state (CFG.zoomOutLimit)
   // and the map won't move its center outside the state. Returns the "whole state" camera (3D).
   async function keepInWashington(view) {
@@ -866,21 +888,7 @@ require([
     return home;
   }
 
-  // The panel floats over the map on wide screens and moves below it on narrow ones
-  const resized = new ResizeObserver(() => {
-    if (state.view && !state.view.destroyed) state.view.padding = framePadding();
-  });
-  for (const id of ["map", "map-legend"]) resized.observe(document.getElementById(id));
-
-  // The map fills the window below the search bar. CSS sizes it from --map-top: where the map starts on
-  // the page, which depends on the header and on how the search bar wraps.
-  function measureMapTop() {
-    const top = document.getElementById("map").getBoundingClientRect().top + window.scrollY;
-    document.documentElement.style.setProperty("--map-top", `${Math.round(top)}px`);
-  }
-  window.addEventListener("resize", measureMapTop);
-
-  // A full-width map would catch every scroll on the way down the page. Until the visitor clicks the map,
+  // A large map would catch every scroll on the way down the page. Until the visitor clicks the map,
   // the wheel scrolls the page and a hint says how to zoom; after a click (or with Ctrl) it zooms the map.
   function wireWheel() {
     if (!CFG.wheelZoomNeedsClick) return;
@@ -1907,13 +1915,14 @@ require([
         : window.innerWidth < CFG.phoneWidth ? "2d" : CFG.view;
 
       renderShadeOptions();
-      measureMapTop();
-      document.fonts.ready.then(measureMapTop); // the header's height changes once its fonts arrive
+      // A link back to a district (index.html?d=22) goes straight to the map
+      if (state.selected) document.getElementById("explore").scrollIntoView();
       renderList();
       renderPanel();
       wirePanel();
       wireSearch();
       wireWheel();
+      wireFindButton();
       document.getElementById("locate").addEventListener("click", locate);
       document.getElementById("tour").addEventListener("click", runTour);
 

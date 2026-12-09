@@ -3,29 +3,22 @@
 
 /* ---------- Home layout ---------- */
 
-/* The map comes first: the search bar, then the map filling the rest of the window. The title, numbers,
-   district list and purpose follow below it. */
-main.home { max-width: 1280px; padding-top: var(--space-2); }
-/* The map runs edge to edge, wider than main; clip the sideways overflow 100vw causes with a scrollbar */
-html:has(main.home) { overflow-x: clip; }
-/* The map section is not a card like the sections below it: the map runs edge to edge */
-.home .explore-section { margin-top: 0; padding: 0; background: none; border: 0; border-radius: 0; }
-.home .home-hero { margin-top: var(--space-4); }
+/* Yousef's layout: the title block, then the "Find your district." card with the search bar, the map and
+   the panel beside it. The cards themselves are styled in style.css. */
+main.home { max-width: 1280px; }
 
+/* The search bar, with the shading buttons under it */
 .map-tools {
   display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-3);
-  /* Yousef's panel look, kept to one row so the map stays near the top */
-  padding: var(--space-2) var(--space-3);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.25rem;
+  padding: 1.5rem;
   background: var(--paper);
   border-top: 3px solid var(--evergreen);
   border-radius: 0 0 6px 6px;
 }
 
-.find { flex: 1 1 26rem; }
 .find label, .shade-by legend {
   display: block;
   font-weight: 600;
@@ -130,21 +123,23 @@ html:has(main.home) { overflow-x: clip; }
 
 .find-status { min-height: 1.55em; margin: var(--space-1) 0 0; color: var(--muted); max-width: none; }
 
-/* Edge to edge: the map spans the whole window; the panel and legend float on top of it */
+/* The map, with the legend under it, and the panel in a column beside it */
 .map-layout {
-  --panel-width: 22rem;
-  --float-gap: 1rem;
-  position: relative;
-  width: 100vw;
-  margin: var(--space-1) 0 0 calc(50% - 50vw);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: var(--space-1);
 }
 
 .map-frame { position: relative; min-width: 0; }
 
-/* Fills the window from where the map starts (map.js measures that into --map-top) to the bottom */
 .map {
-  height: max(460px, calc(100svh - var(--map-top, 240px)));
-  border-block: 1px solid var(--rule);
+  height: min(78vh, 760px);
+  min-height: 450px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
   background: var(--paper); /* the same color as the cover outside Washington (map-config.js: outside) */
   font-family: var(--font);
 }
@@ -233,8 +228,9 @@ button.map-quick:hover { background: var(--note); }
 .view-toggle button:focus-visible, .map-style select:focus-visible, button.map-quick:focus-visible { outline: 3px solid var(--evergreen); outline-offset: 1px; }
 
 /* Fullscreen: the same layout, filling the screen */
-.map-layout:fullscreen { background: var(--paper); margin: 0; }
-.map-layout:fullscreen .map { height: 100vh; border: 0; }
+.map-layout:fullscreen { background: var(--paper); margin: 0; padding: var(--space-2); }
+.map-layout:fullscreen .map { height: calc(100vh - 2 * var(--space-2)); }
+.map-layout:fullscreen .district-panel { max-height: calc(100vh - 2 * var(--space-2)); }
 
 .legend-height { display: flex; align-items: center; gap: 0.5rem; margin: 0.4rem 0 0; color: var(--muted); max-width: none; }
 .height-icon {
@@ -332,19 +328,10 @@ button.map-quick:hover { background: var(--note); }
 
 /* ---------- Legend ---------- */
 
-/* The legend floats bottom-right, under the panel, in the column the map camera keeps clear */
+/* The legend sits under the map */
 .map-legend {
-  position: absolute;
-  right: var(--float-gap);
-  bottom: var(--float-gap);
-  width: var(--panel-width);
-  box-sizing: border-box;
-  padding: 0.7rem 0.9rem;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(24, 37, 43, 0.12);
-  font-size: 0.9rem;
+  margin-top: var(--space-1);
+  font-size: 0.92rem;
 }
 .map-legend:empty { display: none; }
 .legend-title { margin: 0 0 0.3rem; font-weight: 600; max-width: none; }
@@ -373,19 +360,18 @@ button.map-quick:hover { background: var(--note); }
 
 /* ---------- Side panel ---------- */
 
+/* Beside the map, as tall as it at most, and scrolling on its own when a district's donors run long */
 .district-panel {
-  position: absolute;
-  top: var(--float-gap);
-  right: var(--float-gap);
-  width: var(--panel-width);
-  max-height: calc(100% - 3 * var(--float-gap) - var(--legend-space, 0px));
+  position: sticky;
+  top: var(--space-2);
+  max-height: min(78vh, 760px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: var(--space-3);
-  background: rgba(255, 255, 255, 0.97);
+  padding: 1.25rem;
+  background: var(--paper);
   border: 1px solid var(--rule);
-  border-radius: 10px;
-  box-shadow: 0 6px 24px rgba(24, 37, 43, 0.16);
+  border-top: 4px solid var(--evergreen);
+  border-radius: 8px;
 }
 .district-panel h3 { font-size: 1.25rem; margin: 0 0 0.2rem; }
 .district-panel h2 { font-size: 1.6rem; margin: 0 0 var(--space-1); }
@@ -718,9 +704,9 @@ button.map-quick:hover { background: var(--note); }
 
 @media (max-width: 900px) {
   /* Narrow screens: map on top, then the legend and panel underneath it */
+  .map-layout { grid-template-columns: minmax(0, 1fr); }
   .map { height: 62vh; min-height: 340px; }
-  .map-legend { position: static; width: auto; margin: var(--space-1) clamp(1rem, 4vw, 2.5rem) 0; box-shadow: none; }
-  .district-panel { position: static; width: auto; max-height: none; margin: var(--space-2) clamp(1rem, 4vw, 2.5rem) 0; box-shadow: none; }
+  .district-panel { position: static; max-height: none; }
   .district-overview, .donut-block { grid-template-columns: 1fr; }
   .recipients li { grid-template-columns: 1fr auto; }
   .recipient-bar { grid-column: 1 / -1; grid-row: 2; }
@@ -729,6 +715,7 @@ button.map-quick:hover { background: var(--note); }
 
 @media (max-width: 560px) {
   .map-tools { padding: var(--space-2) 0.75rem; }
+  .home .explore-section { padding: 1rem; }
   .map-style { width: 10rem; padding: 0.5rem; }
   .find-row button { flex: 1 1 auto; }
   .segmented { display: flex; }

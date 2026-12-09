@@ -147,7 +147,7 @@ window.MAP_CONFIG = {
   // Visitors who turn on "reduce motion" in their system settings get no animation and instant moves.
 
   // The mouse wheel scrolls the page until the visitor clicks the map; after that it zooms the map
-  // (Ctrl + wheel always zooms). This stops the full-width map from trapping the page scroll.
+  // (Ctrl + wheel always zooms). This stops the large map from trapping the page scroll.
   wheelZoomNeedsClick: true,
 
   // ---------- Tour ----------
