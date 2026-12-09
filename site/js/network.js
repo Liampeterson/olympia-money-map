@@ -117,7 +117,7 @@ function headline(view) {
     const best = cross.reduce((a, b) => (b.score > a.score ? b : a), cross[0]);
     if (!best) return "No ties across party lines are drawn.";
     const a = byId.get(best.source), b = byId.get(best.target);
-    return `Example: ${a.name} (${a.party}) and ${b.name} (${b.party}) share ${fmtInt(best.shared_donors)} organizational donors.`;
+    return `Example: ${a.name} (${a.party}) and ${b.name} (${b.party}) share ${fmtInt(best.shared_donors)} organizational donors, so they have a shared score of ${best.score.toFixed(2)}.`;
   }
   const both = nodes.filter((n) => n.dem_share > 0 && n.dem_share < 1).length;
   const bridges = [...nodes].sort((a, b) => b.betweenness - a.betweenness).slice(0, 3).map((n) => n.title);
